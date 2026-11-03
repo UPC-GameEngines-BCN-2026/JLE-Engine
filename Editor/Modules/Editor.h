@@ -13,6 +13,7 @@
 
 #include "../../Engine/settings.h"
 
+#include "../../Engine/Texture.h"
 class GameObject;
 
 class Editor : public Module {
@@ -60,6 +61,9 @@ private:
 
     //OpenFile Explorer to Import/Change Textures
     void FileExplorerTextures();
+
+    //Pending Changes of Texture by the buttons
+    void ChangeSavedTexture();
 public:
     // Window Resolution
     const int SCREEN_WIDTH = 1920;
@@ -70,7 +74,11 @@ public:
 
 private:
     std::string fileToLoad3D;
+
+    //Changing texture by button variables
+    Texture* textureToChange = nullptr;
     std::string fileTextureToChange;
+
     std::vector<std::string> windows;
     ImVec2 currentWindowSize;
     ImVec2 prevWindowsSize{ 1920, 1080 };
