@@ -76,9 +76,9 @@ bool Editor::Awake() {
     ImGui_ImplOpenGL3_Init();
 
     flags = ImGuiWindowFlags_NoCollapse;// | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse;
-    
+
     ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_DockingEnable;
-   
+
     editorSettings = FileReader::GetEditorSettings(); //get editor settings before updating
 
     if (SDL_EventEnabled(SDL_EVENT_DROP_FILE))
@@ -89,10 +89,16 @@ bool Editor::Awake() {
 }
 
 bool Editor::PreUpdate() {
+    //Load drag and dropped model
     if (!fileToLoad3D.empty()) {
         ProcessDropFile(fileToLoad3D);
         fileToLoad3D.clear();
     }
+    //Load from change Texture button
+    if (!fileTextureToChange.empty() && textureToChange != nullptr) {
+        ChangeSavedTexture();
+    }
+
     const bool* keyboard = SDL_GetKeyboardState(nullptr);
     if (keyboard[SDL_SCANCODE_X]) {
         return false;
@@ -135,7 +141,7 @@ bool Editor::PostUpdate() {
         flags |= ImGuiWindowFlags_NoMove;
     }
     if (editorSettings.showScene) {
-        
+
         ImGui::Begin("Scene", nullptr, flags);
         AddWindow("Scene");
         ImVec2 cursorScreenPos = ImGui::GetCursorScreenPos();
@@ -156,7 +162,7 @@ bool Editor::PostUpdate() {
         App::GetInstance().log.DrawConsole();
     }
 
-        // Header Menu Bar
+    // Header Menu Bar
     if (ImGui::BeginMainMenuBar()) {
         if (ImGui::BeginMenu("File")) {
             if (ImGui::MenuItem("Exit")) {
@@ -209,7 +215,7 @@ bool Editor::PostUpdate() {
         ImGui::EndMainMenuBar();
     }
 
-        //about us window with license and credits
+    //about us window with license and credits
     if (editorSettings.showAbout)
     {
         ImGui::Begin("About", &editorSettings.showAbout);
@@ -252,7 +258,7 @@ bool Editor::PostUpdate() {
         ImGui::End();
     }
 
-        //Configuration window
+    //Configuration window
     if (editorSettings.showConfig) {
         ImGui::Begin("Configuration window", nullptr, flags);
         AddWindow("Configuration window");
@@ -391,7 +397,7 @@ bool Editor::PostUpdate() {
         }
         ImGui::End();
     }
-		//Inspector window
+    //Inspector window
     if (editorSettings.showInspector) {
         if (ImGui::Begin("Inspector")) {
             //need the scene to get the currently selected gameobject
@@ -471,28 +477,18 @@ bool Editor::PostUpdate() {
                             }
                             materialComponent->changeToCheckers = materialComponent->checkersTexture;
                         }
-                        for (int i = 0; i < materialComponent->m_Textures.size();i++) {
-                        //for (const auto& texture : materialComponent->m_Textures) {
+                        for (int i = 0; i < materialComponent->m_Textures.size(); i++) {
+                            //for (const auto& texture : materialComponent->m_Textures) {
                             ImGui::PushID(i);
                             if (ImGui::Button("Change Texture")) {
                                 FileExplorerTextures();
+                                textureToChange = materialComponent->m_Textures[i];
                             }
                             ImGui::PopID();
-                            if (!fileTextureToChange.empty()) {
-                                bool hasTexture = false;
-                                App::GetInstance().textureLoader->ChangeTexture(materialComponent->m_Textures, i, fileTextureToChange, hasTexture);
-                                if (!hasTexture) {
-                                    LOG("ERROR WHEN RECEIVING THE TEXTURE");
-                                }
-                                else {
-                                    LOG("Texture charged: " + fileTextureToChange);
-                                }
-                                fileTextureToChange.clear();
-                            }
                             if (materialComponent->m_Textures[i] == NULL) {
                                 ImGui::Text("No Texture path in this channel");
                                 ImGui::Separator();
-                                continue; 
+                                continue;
                             }
                             ImGui::Text("Texture path: %s", materialComponent->m_Textures[i]->m_fileName.c_str());
                             ImGui::Text("Texture size: %i", materialComponent->m_Textures[i]->byteSize, " bytes");
@@ -630,10 +626,10 @@ void Editor::ShowGameObjectHierarchy(GameObject* gameObject)
 
 void Editor::ProcessDropFile(const std::string fileFullPath) {
     std::filesystem::path fileName = fileFullPath;
-    if (fileName.extension() == ".fbx" || 
+    if (fileName.extension() == ".fbx" ||
         fileName.extension() == ".obj") {
 
-        LOG("Loading 3D Model: "+ fileName.filename().string());
+        LOG("Loading 3D Model: " + fileName.filename().string());
         auto newGameObject = std::make_unique<GameObject>();
         newGameObject->name = fileName.filename().string().substr(0, fileName.filename().string().size() - fileName.extension().string().size());
         newGameObject->CreateComponents({ ComponentType::MESH, ComponentType::TRANSFORM, ComponentType::MATERIAL });
@@ -651,8 +647,8 @@ void Editor::ProcessDropFile(const std::string fileFullPath) {
         }
         App::GetInstance().scene->AddGameObject(std::move(newGameObject));
     }
-    else if (fileName.extension() == ".png" || 
-            fileName.extension() == ".dds") {
+    else if (fileName.extension() == ".png" ||
+        fileName.extension() == ".dds") {
 
         auto target = App::GetInstance().scene->GetSelectedGameObject();
         if (!target) {
@@ -661,7 +657,7 @@ void Editor::ProcessDropFile(const std::string fileFullPath) {
         }
         auto* materialComponent = static_cast<MaterialComponent*>(target->GetComponent(ComponentType::MATERIAL));
         if (!materialComponent) {
-            LOG("No texture to update"); 
+            LOG("No texture to update");
         }
         else {
             App::GetInstance().textureLoader->ChangeTexture(materialComponent->m_Textures, 0, fileFullPath, materialComponent->hasTexture);
@@ -714,4 +710,17 @@ void Editor::FileExplorerTextures() {
         },
         nullptr, nullptr, filters, 1, nullptr, false
     );
+}
+
+void Editor::ChangeSavedTexture() {
+    bool hasTexture = false;
+    App::GetInstance().textureLoader->LoadFromFile(textureToChange, fileTextureToChange, hasTexture);
+    if (!hasTexture) {
+        LOG("ERROR WHEN RECEIVING THE TEXTURE");
+    }
+    else {
+        LOG("Texture changed to: " + fileTextureToChange);
+    }
+    textureToChange = nullptr;
+    fileTextureToChange.clear();
 }
