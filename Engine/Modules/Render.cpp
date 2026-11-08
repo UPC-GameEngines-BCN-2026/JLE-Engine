@@ -26,35 +26,6 @@
 //Grid
 #include "../Grid/Grid.h"
 
-//TODO: Create .frag and .vert files to save the fragment and shader code
-// Setup VS and PS in GLSL
-const char* vertexShaderSource = "\n"
-"#version 460 core\n"
-"layout (location = 0) in vec3 inPos;\n"
-"layout (location = 1) in vec3 inColor;\n"
-"layout (location = 2) in vec2 inTexCoord;\n"
-"out vec3 vertexColor;\n"
-"out vec2 TexCoord;\n"
-"uniform mat4 modelViewProj;\n"
-"void main()\n"
-"{\n"
-"gl_Position = modelViewProj * vec4(inPos, 1.0);\n"
-"vertexColor = inColor;\n"
-"TexCoord = inTexCoord;\n"
-"}\0";
-
-const char* fragmentShaderSource = "\n"
-"#version 460 core\n"
-"in vec3 vertexColor;\n"
-"in vec2 TexCoord;\n"
-"uniform float isOutline;\n"
-"uniform sampler2D tex;\n"
-"out vec4 FragColor;\n"
-"void main()\n"
-"{\n"
-"   FragColor = vec4(vertexColor, 1.0f) * texture(tex, TexCoord) + vec4(isOutline, isOutline, isOutline, isOutline);\n"
-"}\0";
-
 Render::Render() : Module() {
 	name = "render";
 }
@@ -84,23 +55,23 @@ bool Render::Awake() {
     renderSettings = FileReader::GetRenderSettings();
 	glViewport(0, 0, renderSettings.windowsSizeX, renderSettings.windowsSizeY);
 
-    // Create & compile vertex and fragment shaders
-    vertexShader = glCreateShader(GL_VERTEX_SHADER);
+ //   // Create & compile vertex and fragment shaders TODO: Make this in the ShaderManager
+ //   vertexShader = glCreateShader(GL_VERTEX_SHADER);
 
-    fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
+ //   fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
 
-    // Create Program and bind shaders
-    shaderProgram = glCreateProgram();
+ //   // Create Program and bind shaders
+ //   shaderProgram = glCreateProgram();
 
-	glShaderSource(vertexShader, 1, &vertexShaderSource, NULL); //TODO: get these from files
-	glCompileShader(vertexShader);
+	//glShaderSource(vertexShader, 1, &vertexShaderSource, NULL); //TODO: get these from files
+	//glCompileShader(vertexShader);
 
-	glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
-	glCompileShader(fragmentShader);
+	//glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
+	//glCompileShader(fragmentShader);
 
-	glAttachShader(shaderProgram, vertexShader);
-	glAttachShader(shaderProgram, fragmentShader);
-	glLinkProgram(shaderProgram);
+	//glAttachShader(shaderProgram, vertexShader);
+	//glAttachShader(shaderProgram, fragmentShader);
+	//glLinkProgram(shaderProgram);
     
 	// Delete shaders since we've created a program already and they are contained there
 	glDeleteShader(vertexShader);

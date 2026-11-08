@@ -5,12 +5,23 @@
 #include <filesystem>
 #include <fstream>
 
-void ShaderManager::CreateShaderObject(ShaderType type, std::string& shaderPath)
+void ShaderManager::CreateShaderObject(ShaderType type, std::string& shaderFileName)
 {
 	//TODO: check if binary already exists, if true: assign the binary to it? if false: create the shader object and its binary
+	std::string binaryPath = shadersPath + "/ShadersBinaries/" + shaderFileName;
+	std::filesystem::path path = binaryPath.c_str();
+
+	std::ifstream binaryCode(path);
+	if (binaryCode.is_open()) {
+		//attach binary to shader??
+		return;
+	}
+
 	const char* shaderSource = nullptr;
 
-	std::filesystem::path shaderPath = shaderPath.c_str();
+	std::string codePath = shadersPath + "/ShadersCode/ " + shaderFileName;
+	std::filesystem::path shaderPath = codePath.c_str();
+
 	std::ifstream shaderCode(shaderPath);
 	if (shaderCode.is_open()) {
 		std::string strShaderSource;
@@ -54,7 +65,7 @@ void ShaderManager::CreateShaderObject(ShaderType type, std::string& shaderPath)
 		glDeleteShader(shader);
 	}
 
-	activeShaders.emplace_back(ShaderObject(type, shader, shaderPath));
+	activeShaders.emplace_back(ShaderObject(type, shader, codePath));
 
 	//saving the binaries??
 	for (const auto& shader : activeShaders) {

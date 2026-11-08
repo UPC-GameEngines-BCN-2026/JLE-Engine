@@ -40,4 +40,6 @@ private:
 
 	const char* vertexShader;
 	const char* fragShader;
+
+	std::string shadersPath = "../../Data/ShadersData/";
 };
