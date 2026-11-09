@@ -11,7 +11,7 @@
 
 class GameObject {
 public:
-	GameObject();/* {
+	/*GameObject() {
 		id = uuid::generate_uuid_v4();
 	}
 	GameObject(std::string name) {
@@ -22,6 +22,7 @@ public:
 		this->name = name;
 		this->id = id;
 	}*/
+	GameObject();
 
 	~GameObject();
 
