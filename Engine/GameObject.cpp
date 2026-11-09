@@ -3,13 +3,26 @@
 #include "../Engine/Components/MaterialComponent.h"
 #include "../Engine/Components/MeshComponent.h"
 #include "../Engine/Components/TransformComponent.h"
+#include "uuid.h"
 
 // ImGui
 #include "imgui.h"
 
 #define COLOR_TEXTURE_UNIT GL_TEXTURE0
 
-GameObject::GameObject() {}
+GameObject::GameObject() {
+	id = uuid::generate_uuid_v4();
+}
+
+GameObject::GameObject(std::string name) {
+	this->name = name;
+	id = uuid::generate_uuid_v4();
+}
+
+GameObject::GameObject(std::string name, std::string id) {
+	this->name = name;
+	this->id = id;
+}
 
 GameObject::~GameObject() {}
 
