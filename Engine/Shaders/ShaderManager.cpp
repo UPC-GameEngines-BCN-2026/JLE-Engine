@@ -5,7 +5,7 @@
 #include <filesystem>
 #include <fstream>
 
-void ShaderManager::CreateShaderObject(ShaderType type, std::string& shaderFileName)
+void ShaderManager::CreateShaderObject(ShaderType& type, const std::string& shaderFileName)
 {
 	//TODO: check if binary already exists, if true: assign the binary to it? if false: create the shader object and its binary
 	std::string binaryPath = shadersPath + "/ShadersBinaries/" + shaderFileName;
@@ -13,7 +13,13 @@ void ShaderManager::CreateShaderObject(ShaderType type, std::string& shaderFileN
 
 	std::ifstream binaryCode(path);
 	if (binaryCode.is_open()) {
-		//attach binary to shader??
+		std::string binary;
+		binaryCode >> binary;
+		void* binaryCode = binary.data();
+
+		GLuint program = glCreateProgram();
+		
+		glProgramBinary(program, GLenum(), binaryCode, binary.size());
 		return;
 	}
 
@@ -67,14 +73,35 @@ void ShaderManager::CreateShaderObject(ShaderType type, std::string& shaderFileN
 
 	activeShaders.emplace_back(ShaderObject(type, shader, codePath));
 
-	//saving the binaries??
-	for (const auto& shader : activeShaders) {
-		GLsizei binarySize;
-		glGetProgramiv(shader.shader, GL_PROGRAM_BINARY_LENGTH, &binarySize);
-		void* binaryShader;
-		glGetProgramBinary(shader.shader, binarySize, GLsizei(), GLsizei(), binaryShader);
-		//fstream to Data
+	//create shader program
+	if (activeShaders.empty()) {
+		LOG("ShaderObject: no active shaders to create a shader program.");
+		return;
 	}
+
+	//TODO :make it so it uses the binaries
+	shaderProgram = glCreateProgram();
+	for (const auto& shader : activeShaders) {
+		glAttachShader(shaderProgram, shader.shader);
+	}
+	glLinkProgram(shaderProgram);
+
+	char infoLog[512];
+	GLint success;
+	glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
+	if (!success) {
+		glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
+		LOG("Shader link error: %s", infoLog);
+	}
+
+	//saving the binary
+	GLsizei binarySize;
+	glGetProgramiv(shaderProgram, GL_PROGRAM_BINARY_LENGTH, &binarySize);
+	GLenum binaryFormat;
+	GLsizei binaryLength;
+	void* binaryShader;
+	glGetProgramBinary(shaderProgram, binarySize, &binaryLength, &binaryFormat, binaryShader);
+	//fstream to Data
 
 	/*std::ofstream outFile("data.bin", std::ios::binary);
 	outFile.write(reinterpret_cast<char*>(binaryShader, binaryShader * sizeof(int));
@@ -89,6 +116,7 @@ void ShaderManager::CreateShaderProgram()
 		return;
 	}
 
+	//make it so it uses the binaries
 	shaderProgram = glCreateProgram();
 	for (const auto& shader : activeShaders) {
 		glAttachShader(shaderProgram, shader.shader);

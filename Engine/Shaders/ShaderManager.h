@@ -26,7 +26,7 @@ public:
 	ShaderManager() {}
 	~ShaderManager() {}
 
-	void CreateShaderObject(ShaderType type, std::string& shaderPath);
+	void CreateShaderObject(ShaderType& type, const std::string& shaderPath);
 	void CreateShaderProgram();
 
 private:
