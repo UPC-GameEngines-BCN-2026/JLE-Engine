@@ -44,6 +44,8 @@ public:
     void Set3DFileToLoad(std::string name) { fileToLoad3D = name; }
     void SetTextureToLoad(std::string name) { fileTextureToChange = name; }
 private:
+
+    void SetStyle();
     //Called to rescale a window
     void RescaleWindow(std::string window);
 
