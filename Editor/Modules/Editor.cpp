@@ -588,6 +588,9 @@ void Editor::SetStyle() {
     style.Colors[ImGuiCol_PlotHistogram] = ImVec4(0.00f, 1.00f, 1.00f, 1.00f);
     style.Colors[ImGuiCol_PlotHistogramHovered] = ImVec4(0.00f, 1.00f, 1.00f, 1.00f);
     style.Colors[ImGuiCol_TextSelectedBg] = ImVec4(0.00f, 1.00f, 1.00f, 0.22f);
+
+    //ImGuiIO& io = ImGui::GetIO();
+    //io.Fonts->AddFontFromFileTTF("../../Data/Fonts/VT323-Regular.ttf", 16);
 }
 
 
