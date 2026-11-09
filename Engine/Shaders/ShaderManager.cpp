@@ -5,30 +5,29 @@
 #include <filesystem>
 #include <fstream>
 
-void ShaderManager::CreateShaderObject(GLenum& shaderType, const std::string& shaderFileName)
+void ShaderManager::InitShaderPrograms()
 {
-	//TODO: check if binary already exists, if true: assign the binary to it. if false: create the shader object and its binary
-	std::string binaryPath = shadersPath + "/ShadersBinaries/" + shaderFileName;
-	std::filesystem::path path = binaryPath.c_str();
+	std::string name = "default"; //Important: this will be used for files (creating and getting)
+	GLuint program;
+	ShaderProgram default(name, program, { CreateShaderObject(GL_VERTEX_SHADER, "vertexShaderBin.bin"), CreateShaderObject(GL_FRAGMENT_SHADER, "fragShaderBin.bin")});
+	shaderPrograms.emplace_back(default);
+}
 
-	GLuint program = glCreateProgram();
-	if(AttachBinaryProgram(program, binaryPath)) return;
+void ShaderManager::InitShaderProgram(ShaderProgram& shaderProgram)
+{
+	for (ShaderProgram& shaderProgram : shaderPrograms) {
+		CreateShaderProgram(shaderProgram);
+	}
+}
 
+ShaderObject ShaderManager::CreateShaderObject(GLenum shaderType, const std::string& shaderFileName)
+{
 	const char* shaderSource = nullptr;
 
 	std::string codePath = shadersPath + "/ShadersCode/ " + shaderFileName;
 	std::filesystem::path shaderPath = codePath.c_str();
 
-	std::ifstream shaderCode(shaderPath);
-	if (shaderCode.is_open()) {
-		std::string strShaderSource;
-		shaderCode >> strShaderSource;
-		shaderSource = strShaderSource.c_str();
-	}
-	else {
-		LOG("Couldn't open the shader file with path: %s", shaderPath.c_str());
-		return;
-	}
+	shaderSource = GetShaderSource(shaderFileName);
 
 	GLuint shader = glCreateShader(shaderType);
 	glShaderSource(shader, 1, &shaderSource, NULL);
@@ -44,63 +43,50 @@ void ShaderManager::CreateShaderObject(GLenum& shaderType, const std::string& sh
 		glDeleteShader(shader);
 	}
 
-	activeShaders.emplace_back(ShaderObject(shaderType, shader, codePath));
+	ShaderObject shaderObject = ShaderObject(shaderType, shader, codePath);
+	return shaderObject;
+}
 
-	//create shader program
-	if (activeShaders.empty()) {
-		LOG("ShaderObject: no active shaders to create a shader program.");
-		return;
-	}
+void ShaderManager::CreateShaderProgram(ShaderProgram& shaderProgram)
+{
+	shaderProgram.program = glCreateProgram();
 
-	//TODO :make it so it uses the binaries
-	shaderProgram = glCreateProgram();
-	for (const auto& shader : activeShaders) {
-		glAttachShader(shaderProgram, shader.shader);
-	}
-	glLinkProgram(shaderProgram);
-
-	char infoLog[512];
-	GLint success;
-	glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
-	if (!success) {
-		glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
-		LOG("Shader link error: %s", infoLog);
-	}
-
+	if (AttachBinaryProgram(shaderProgram.program, shaderProgram.name.c_str())) return;
 	
-}
-
-void ShaderManager::CreateShaderProgram(GLuint& program) //TODO: add the paths to the shaderSources to attach them.
-{
-	if (activeShaders.empty()) {
+	if (shaderProgram.shaders.empty()) {
 		LOG("ShaderObject: no active shaders to create a shader program.");
 		return;
 	}
-
-	//make it so it uses the binaries
-	shaderProgram = glCreateProgram();
-	for (const auto& shader : activeShaders) {
-		glAttachShader(shaderProgram, shader.shader);
+	
+	for (const auto& shader : shaderProgram.shaders) {
+		glAttachShader(shaderProgram.program, shader.shader);
 	}
-	glLinkProgram(shaderProgram);
+	glLinkProgram(shaderProgram.program);
 
 	char infoLog[512];
 	GLint success;
-	glGetProgramiv(shaderProgram, GL_LINK_STATUS, &success);
+	glGetProgramiv(shaderProgram.program, GL_LINK_STATUS, &success);
 	if (!success) {
-		glGetProgramInfoLog(shaderProgram, 512, NULL, infoLog);
+		glGetProgramInfoLog(shaderProgram.program, 512, NULL, infoLog);
 		LOG("Shader link error: %s", infoLog);
+		return;
 	}
+
+	SaveBinaryProgram(shaderProgram.program, shaderProgram.name);
 }
 
-bool ShaderManager::AttachBinaryProgram(GLuint& program,const std::filesystem::path& path)
+bool ShaderManager::AttachBinaryProgram(GLuint& program, const std::string& binaryFile)
 {
+	//check if binary already exists, if true: assign the binary to it. if false: create the shader object and its binary
+	std::string binaryPath = shadersPath + "/ProgramBinaries/" + binaryFile;
+	std::filesystem::path path = binaryPath.c_str();
+
 	std::ifstream binaryCode(path);
 	if (binaryCode.is_open()) {
 		std::string binary;
 		binaryCode >> binary;
 		void* binaryCode = binary.data();
-
+		///TODO: find the binaryFormat
 		glProgramBinary(program, GLenum(), binaryCode, binary.size());
 		return true;
 	}
@@ -115,10 +101,9 @@ void ShaderManager::SaveBinaryProgram(GLuint& program, const std::string& fileNa
 	glGetProgramiv(program, GL_PROGRAM_BINARY_LENGTH, &binarySize);
 	GLenum binaryFormat;
 	GLsizei binaryLength;
-	void* binaryShader;
+	void* binaryShader = nullptr;
 	glGetProgramBinary(program, binarySize, &binaryLength, &binaryFormat, binaryShader);
 	
-	//fstream to Data
 	std::string binaryPath = shadersPath + "ShadersBinaries/" + fileName;
 	std::ofstream binaryFile(binaryPath);
 	if (!binaryFile.is_open()) {
@@ -127,4 +112,23 @@ void ShaderManager::SaveBinaryProgram(GLuint& program, const std::string& fileNa
 	}
 	binaryFile.write((const char*)binaryShader, binarySize);
 	binaryFile.close();
+}
+
+const char* ShaderManager::GetShaderSource(const std::string& fileName)
+{
+	const char* shaderSource = nullptr;
+
+	std::string sourcePath = shadersPath + "ShadersCode/" + fileName;
+	std::filesystem::path path = sourcePath.c_str();
+
+	std::ifstream shaderCode(path);
+	if (shaderCode.is_open()) {
+		std::string strShaderSource;
+		shaderCode >> strShaderSource;
+		shaderSource = strShaderSource.c_str();
+	}
+	else {
+		LOG("Couldn't open the shader file with path: %s", shaderPath.c_str());
+	}
+	return shaderSource;
 }

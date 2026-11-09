@@ -10,10 +10,6 @@ enum class ShaderType {
 	FRAG
 };
 
-struct ShaderPrograms {
-	static GLuint default;
-};
-
 struct ShaderObject {
 	GLenum type;
 	GLuint shader;
@@ -26,29 +22,39 @@ struct ShaderObject {
 	}
 };
 
+struct ShaderProgram {
+	std::string name;
+	GLuint program;
+	std::vector<ShaderObject> shaders;
+
+	ShaderProgram(const std::string& name, const GLuint& program, const std::vector<ShaderObject>& shaders) {
+		this->name = name;
+		this->program = program;
+		this->shaders = shaders;
+	}
+};
+
 class ShaderManager {
 public:
 	ShaderManager() {}
 	~ShaderManager() {}
 
-	void CreateShaderObject(GLenum& shaderType, const std::string& shaderPath);
-	void CreateShaderProgram(GLuint& program);
+	void InitShaderPrograms();
+
+	void InitShaderProgram(ShaderProgram& shaderProgram);
+
+	ShaderObject CreateShaderObject(GLenum shaderType, const std::string& shaderPath);
+	void CreateShaderProgram(ShaderProgram& shaderProgram);
 
 private:
-	/*void GetVertexShader(const char* vertexShader);
-	void GetFragShader(const char* fragShader);*/
-
-	bool AttachBinaryProgram(GLuint& program, const std::filesystem::path& path);
+	bool AttachBinaryProgram(GLuint& program, const std::string& binaryFile);
 
 	void SaveBinaryProgram(GLuint& program, const std::string& fileName);
 
+	const char* GetShaderSource(const std::string& fileName);
+
 private:
-	GLuint shaderProgram; //TODO: make the process affect every ShaderProgram
-
-	std::vector<ShaderObject> activeShaders;
-
-	const char* vertexShader;
-	const char* fragShader;
+	std::vector<ShaderProgram> shaderPrograms;
 
 	std::string shadersPath = "../../Data/ShadersData/";
 };
