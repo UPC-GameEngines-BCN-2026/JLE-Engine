@@ -2,7 +2,7 @@
 #include <iostream>
 #include "../Engine/Component.h"
 #include <vector>
-//#include "uuid.h"
+#include "uuid.h"
 
 // GLM
 #include <glm/glm.hpp>
