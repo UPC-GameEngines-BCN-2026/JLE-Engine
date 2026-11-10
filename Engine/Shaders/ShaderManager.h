@@ -27,6 +27,8 @@ struct ShaderProgram {
 	GLuint program;
 	std::vector<ShaderObject> shaders;
 
+	ShaderProgram() {}
+
 	ShaderProgram(const std::string& name, const GLuint& program, const std::vector<ShaderObject>& shaders) {
 		this->name = name;
 		this->program = program;
@@ -39,22 +41,26 @@ public:
 	ShaderManager() {}
 	~ShaderManager() {}
 
-	void InitShaderPrograms();
+	void Init();
 
-	void InitShaderProgram(ShaderProgram& shaderProgram);
+	const ShaderProgram GetCurrentProgram() { return currentProgram; }
+
+private:
+	void InitShaderPrograms();
 
 	ShaderObject CreateShaderObject(GLenum shaderType, const std::string& shaderPath);
 	void CreateShaderProgram(ShaderProgram& shaderProgram);
 
-private:
 	bool AttachBinaryProgram(GLuint& program, const std::string& binaryFile);
 
 	void SaveBinaryProgram(GLuint& program, const std::string& fileName);
 
-	const char* GetShaderSource(const std::string& fileName);
+	std::string GetShaderSource(const std::string& fileName);
 
 private:
-	std::vector<ShaderProgram> shaderPrograms;
+	std::vector<ShaderProgram*> shaderPrograms;
 
-	std::string shadersPath = "../../Data/ShadersData/";
+	ShaderProgram currentProgram;
+
+	std::string shadersPath = "Data/ShadersData/";
 };

@@ -15,4 +15,3 @@ void main()
 	vertexColor = inColor;
 	TexCoord = inTexCoord;
 }
-\0

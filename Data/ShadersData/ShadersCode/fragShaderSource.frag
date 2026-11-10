@@ -12,4 +12,3 @@ void main()
 {
    FragColor = vec4(vertexColor, 1.0f) * texture(tex, TexCoord) + vec4(isOutline, isOutline, isOutline, isOutline);
 }
-\0

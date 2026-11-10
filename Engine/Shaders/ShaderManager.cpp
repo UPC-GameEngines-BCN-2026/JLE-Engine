@@ -4,42 +4,45 @@
 #include "../../Editor/Log.h"
 #include <filesystem>
 #include <fstream>
+#include <sstream>
 
-void ShaderManager::InitShaderPrograms()
+void ShaderManager::Init()
 {
 	std::string name = "default"; //Important: this will be used for files (creating and getting)
 	GLuint program;
-	ShaderProgram default(name, program, { CreateShaderObject(GL_VERTEX_SHADER, "vertexShaderBin.bin"), CreateShaderObject(GL_FRAGMENT_SHADER, "fragShaderBin.bin")});
-	shaderPrograms.emplace_back(default);
+	ShaderProgram default(name, program, { CreateShaderObject(GL_VERTEX_SHADER, "vertexShaderSource.vert"), CreateShaderObject(GL_FRAGMENT_SHADER, "fragShaderSource.frag")});
+	shaderPrograms.emplace_back(&default);
+	
+	InitShaderPrograms();
+	currentProgram = default;
 }
 
-void ShaderManager::InitShaderProgram(ShaderProgram& shaderProgram)
+void ShaderManager::InitShaderPrograms()
 {
-	for (ShaderProgram& shaderProgram : shaderPrograms) {
-		CreateShaderProgram(shaderProgram);
+	for (ShaderProgram* shaderProgram : shaderPrograms) {
+		CreateShaderProgram(*shaderProgram);
 	}
 }
 
 ShaderObject ShaderManager::CreateShaderObject(GLenum shaderType, const std::string& shaderFileName)
 {
-	const char* shaderSource = nullptr;
-
-	std::string codePath = shadersPath + "/ShadersCode/ " + shaderFileName;
+	std::string codePath = shadersPath + "ShadersCode/" + shaderFileName;
 	std::filesystem::path shaderPath = codePath.c_str();
 
-	shaderSource = GetShaderSource(shaderFileName);
+	std::string shaderSourceStr = GetShaderSource(shaderFileName);
+	const char* shaderSource = shaderSourceStr.c_str();
 
 	GLuint shader = glCreateShader(shaderType);
 	glShaderSource(shader, 1, &shaderSource, NULL);
 	glCompileShader(shader);
 
 	GLint success;
-	GLchar infoLog[512];
+	GLchar infoLog[1024];
 	glGetShaderiv(shader, GL_COMPILE_STATUS, &success);
 	if (success == 0)
 	{
-		glGetShaderInfoLog(shader, 512, NULL, infoLog);
-		LOG("Shader compilation error: %s", infoLog);
+		glGetShaderInfoLog(shader, 1024, NULL, infoLog);
+		LOG(std::string("Shader compilation error: ") + infoLog);
 		glDeleteShader(shader);
 	}
 
@@ -78,7 +81,7 @@ void ShaderManager::CreateShaderProgram(ShaderProgram& shaderProgram)
 bool ShaderManager::AttachBinaryProgram(GLuint& program, const std::string& binaryFile)
 {
 	//check if binary already exists, if true: assign the binary to it. if false: create the shader object and its binary
-	std::string binaryPath = shadersPath + "/ProgramBinaries/" + binaryFile;
+	std::string binaryPath = shadersPath + "ProgramBinaries/" + binaryFile;
 	std::filesystem::path path = binaryPath.c_str();
 
 	std::ifstream binaryCode(path);
@@ -107,28 +110,25 @@ void ShaderManager::SaveBinaryProgram(GLuint& program, const std::string& fileNa
 	std::string binaryPath = shadersPath + "ShadersBinaries/" + fileName;
 	std::ofstream binaryFile(binaryPath);
 	if (!binaryFile.is_open()) {
-		LOG("Binary file could not be saved as path: %s", binaryPath.c_str());
+		LOG("Binary file could not be saved with path: %s", binaryPath.c_str());
 		return;
 	}
 	binaryFile.write((const char*)binaryShader, binarySize);
 	binaryFile.close();
 }
 
-const char* ShaderManager::GetShaderSource(const std::string& fileName)
+std::string ShaderManager::GetShaderSource(const std::string& fileName)
 {
-	const char* shaderSource = nullptr;
-
 	std::string sourcePath = shadersPath + "ShadersCode/" + fileName;
 	std::filesystem::path path = sourcePath.c_str();
 
 	std::ifstream shaderCode(path);
-	if (shaderCode.is_open()) {
-		std::string strShaderSource;
-		shaderCode >> strShaderSource;
-		shaderSource = strShaderSource.c_str();
+	if (!shaderCode.is_open()) {
+		LOG("Couldn't open the shader file with path: %s", sourcePath.c_str());
+		return std::string("null");
 	}
-	else {
-		LOG("Couldn't open the shader file with path: %s", shaderPath.c_str());
-	}
-	return shaderSource;
+
+	std::stringstream shaderSource;
+	shaderSource << shaderCode.rdbuf();
+	return shaderSource.str();
 }

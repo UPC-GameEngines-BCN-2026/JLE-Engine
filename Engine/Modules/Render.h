@@ -24,6 +24,9 @@
 
 #include "ImGuizmo.h"
 
+// Shaders
+#include "../Shaders/ShaderManager.h"
+
 class MeshComponent;
 class Grid;
 
@@ -92,6 +95,7 @@ public:
 private:
     SDL_GLContext glContext;
 
+    ShaderManager shaderManager;
     // Create & compile vertex and fragment shaders
     GLuint vertexShader;
 
