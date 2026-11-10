@@ -21,6 +21,7 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#define GLM_ENABLE_EXPERIMENTAL
 #include <glm/gtx/euler_angles.hpp>
 
 // ImGui
@@ -173,17 +174,19 @@ bool Editor::PostUpdate() {
 
                 model = glm::scale(model, transform->scale);
 
-                ImGuizmo::Manipulate(glm::value_ptr(App::GetInstance().render->viewMatrix),glm::value_ptr(App::GetInstance().render->projectionMatrix),currentOperation, ImGuizmo::LOCAL,glm::value_ptr(model));
+                ImGuizmo::Manipulate(glm::value_ptr(App::GetInstance().render->viewMatrix),glm::value_ptr(App::GetInstance().render->projectionMatrix),currentOperation, ImGuizmo::WORLD,glm::value_ptr(model));
 
-                float position[3];
-                float rotation[3];
-                float scale[3];
+                transform->position = glm::vec3(model[3]);
+                
+                glm::mat4 rotationMatrix = glm::mat4(1.0f);
+                rotationMatrix[0] = glm::vec4(glm::vec3(model[0]) / transform->scale.x, 0.0f);
+                rotationMatrix[1] = glm::vec4(glm::vec3(model[1]) / transform->scale.y, 0.0f);
+                rotationMatrix[2] = glm::vec4(glm::vec3(model[2]) / transform->scale.z, 0.0f);
+                float x, y, z;
+                glm::extractEulerAngleXYZ(rotationMatrix, x, y, z); //THIS IS AN EXPERIMENTAL GLM FUNCTION
+                transform->rotation = glm::degrees(glm::vec3(x, y, z));
 
-                ImGuizmo::DecomposeMatrixToComponents(glm::value_ptr(model),position,rotation,scale); //IT NEEDS TO BE AN ARRAY IT CANNOT BE A VEC
-
-                transform->position = glm::vec3(position[0], position[1], position[2]);
-                transform->rotation = glm::vec3(rotation[0], rotation[1], rotation[2]);
-                transform->scale = glm::vec3(scale[0], scale[1], scale[2]);
+                transform->scale = glm::vec3(glm::length(glm::vec3(model[0])),glm::length(glm::vec3(model[1])),glm::length(glm::vec3(model[2])));
 			}
 		}
         glEnable(GL_DEPTH_TEST);
