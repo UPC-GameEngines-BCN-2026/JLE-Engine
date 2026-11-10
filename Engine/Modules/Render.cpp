@@ -29,9 +29,6 @@
 //Grid
 #include "../Grid/Grid.h"
 
-//TODO: Create .frag and .vert files to save the fragment and shader code
-// Setup VS and PS in GLSL
-
 Render::Render() : Module() {
 	name = "render";
 }
@@ -61,29 +58,9 @@ bool Render::Awake() {
     renderSettings = FileReader::GetRenderSettings();
 	glViewport(0, 0, renderSettings.windowsSizeX, renderSettings.windowsSizeY);
 
-    // Create & compile vertex and fragment shaders
-    vertexShader = glCreateShader(GL_VERTEX_SHADER);
-
-    fragmentShader = glCreateShader(GL_FRAGMENT_SHADER);
-
-    // Create Program and bind shaders
-    shaderProgram = glCreateProgram();
-    std::string source = GetShaderSource("Engine/Shaders/vertex.glsl");
-    const char* vertexShaderSource = source.c_str();
-	glShaderSource(vertexShader, 1, &vertexShaderSource, NULL); //TODO: get these from files
-	glCompileShader(vertexShader);
-    source = GetShaderSource("Engine/Shaders/fragment.glsl");
-    const char* fragmentShaderSource = source.c_str();
-	glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
-	glCompileShader(fragmentShader);
-
-	glAttachShader(shaderProgram, vertexShader);
-	glAttachShader(shaderProgram, fragmentShader);
-	glLinkProgram(shaderProgram);
-    
-	// Delete shaders since we've created a program already and they are contained there
-	glDeleteShader(vertexShader);
-	glDeleteShader(fragmentShader);
+    //init shaders
+    shaderManager.Init();
+    shaderProgram = shaderManager.GetCurrentProgram().program;
 
     // Create ModelViewProjection matrix
     modelViewProjLocation = glGetUniformLocation(shaderProgram, "modelViewProj");
