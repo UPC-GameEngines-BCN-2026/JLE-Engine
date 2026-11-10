@@ -10,6 +10,7 @@
 class Editor;
 class ModelLoader;
 class TextureLoader;
+class Importer;
 
 // Modules
 class Render;
@@ -86,6 +87,7 @@ public:
 	std::shared_ptr<Editor> editor;
 	std::shared_ptr<ModelLoader> modelLoader;
 	std::shared_ptr<TextureLoader> textureLoader;
+	std::shared_ptr<Importer> importer;
 
 	//Modules
 	std::shared_ptr<Render> render;

@@ -8,6 +8,7 @@
 #include "Modules/Editor.h"
 #include "Modules/ModelLoader.h"
 #include "Modules/TextureLoader.h"
+#include "Modules/Importer.h"
 
 //Modules includes
 #include "../Engine/Modules/Windows.h"
@@ -23,6 +24,7 @@ App::App() {
 	editor = std::make_shared<Editor>();
 	modelLoader = std::make_shared<ModelLoader>();
 	textureLoader = std::make_shared<TextureLoader>();
+	importer = std::make_shared<Importer>();
 
 	//Modules
 	windows = std::make_shared<Windows>();
@@ -44,6 +46,7 @@ App::App() {
 	AddModule(std::static_pointer_cast<Module>(editor));
 	AddModule(std::static_pointer_cast<Module>(modelLoader));
 	AddModule(std::static_pointer_cast<Module>(textureLoader));
+	AddModule(std::static_pointer_cast<Module>(importer));
 
 }
 
