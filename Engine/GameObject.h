@@ -11,20 +11,23 @@
 class GameObject {
 public:
 	GameObject();
-	GameObject(std::string name) { this->name = name; }
+	GameObject(std::string name);
+	GameObject(std::string name, std::string id);
+
 	~GameObject();
 
 	void CreateComponents(const std::vector<ComponentType>& newComponents);
 	glm::vec3 GetPosition();
 
 	void Update();
-	
+
 	void Render();
 
 	void RenderWireframe();
 	void RenderNormalsPerTriangle();
 	void RenderVertexNormals();
 
+	std::string GetID() { return this->id; }
 public:
 	Component* GetComponent(ComponentType type);
 	void GetAllGameObjects(std::vector<GameObject*>& vec); //call only with the rootGameObject
@@ -40,5 +43,6 @@ public:
 	GameObject* parent = nullptr;
 
 private:
+	std::string id = "0";
 	Component& CreateComponent(ComponentType type);
 };

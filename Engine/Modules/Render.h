@@ -7,7 +7,7 @@
 #include <iostream>
 #include <memory>
 #include "../settings.h"
-
+#include <string>
 // OpenGL
 #include <glad/glad.h>
 #include <SDL3/SDL.h>
@@ -91,7 +91,8 @@ public:
     FrameBufferObject frameBufferObject;
     ImVec2 sceneWindowSize; //This is from ImGui it may not belong here
     bool shouldRefreshSceneWindow = false;
-
+private:
+    std::string GetShaderSource(const char* path);
 private:
     SDL_GLContext glContext;
 

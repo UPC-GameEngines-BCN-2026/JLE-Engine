@@ -7,6 +7,9 @@
 
 #include <iostream>
 #include <memory>
+#include <fstream>
+#include <sstream>
+#include <string>
 
 // OpenGL
 #include <glad/glad.h>
@@ -267,4 +270,15 @@ MeshComponent Render::CreateMesh(float* vertices, Uint32 vertexBytes, int* indic
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 
     return meshComponent;
+}
+
+std::string Render::GetShaderSource(const char* path) {
+    std::string line;
+    std::string content;
+    std::ifstream shader(path);
+    while (getline(shader, line)) {
+        content += line + "\n";
+    }
+    shader.close();
+    return content;
 }
