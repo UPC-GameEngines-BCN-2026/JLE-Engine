@@ -1,7 +1,6 @@
 #include "Input.h"
 #include "../../Editor/App.h"
 #include "../../Editor/Log.h"
-#include "../../Editor/Modules/Editor.h"
 #include "Render.h"
 #include "Scene.h"
 #include "../GameObject.h"
@@ -107,19 +106,6 @@ bool Input::PreUpdate() {
             camera.position += camera.y_axis * speed;
         }
 
-    }
-    //Guizmo toggles for different controllers
-    else {
-        Editor& editor = *App::GetInstance().editor;
-        if (keyboard[SDL_SCANCODE_W]) {
-            editor.currentOperation = ImGuizmo::TRANSLATE;
-        }
-        if (keyboard[SDL_SCANCODE_E]) {
-            editor.currentOperation = ImGuizmo::ROTATE;
-        }
-        if (keyboard[SDL_SCANCODE_R]) {
-            editor.currentOperation = ImGuizmo::SCALE;
-        }
     }
 
     //Focus on selected object when F is pressed
