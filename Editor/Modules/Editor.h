@@ -6,6 +6,7 @@
 #include "../../Engine/Module.h"
 #include "imgui.h"
 #include "imgui_internal.h"
+#include "ImGuizmo.h"
 #include <SDL3/SDL.h>
 
 #include <dxgi1_4.h> //<----- needed to see VRAM values
@@ -44,6 +45,9 @@ public:
     void Set3DFileToLoad(std::string name) { fileToLoad3D = name; }
     void SetTextureToLoad(std::string name) { fileTextureToChange = name; }
 private:
+    //Has imgui style in it
+    void SetStyle();
+
     //Called to rescale a window
     void RescaleWindow(std::string window);
 
@@ -71,6 +75,8 @@ public:
 
     //ImGui flags
     ImGuiWindowFlags flags;
+
+    ImGuizmo::OPERATION currentOperation = ImGuizmo::TRANSLATE;
 
 private:
     std::string fileToLoad3D;

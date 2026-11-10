@@ -27,6 +27,11 @@ This is a game engine made for our Videogame engine course for 3D videogames.
 * \[Alt] + \[Left Mouse Button]: to orbit around the selected object.
 * \[Middle Mouse Button]: to pan the camera.
 
+#### Transform Controls:
+* \[W]: Translate Gizmo 
+* \[E]: Rotation Gizmo 
+* \[R]: Scale Gizmo 
+
 #### Other Controls:
 
 * \[X]: Quit
