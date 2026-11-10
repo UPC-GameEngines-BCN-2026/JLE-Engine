@@ -21,6 +21,7 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
+#include <glm/gtx/euler_angles.hpp>
 
 // ImGui
 #include "imgui.h"
@@ -80,7 +81,7 @@ bool Editor::Awake() {
     ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_DockingEnable;
 
     editorSettings = FileReader::GetEditorSettings(); //get editor settings before updating
-    SetStyle();
+	SetStyle();
 
     if (SDL_EventEnabled(SDL_EVENT_DROP_FILE))
         LOG("SDL_EVENT_DROP_FILE is enabled");
@@ -154,7 +155,37 @@ bool Editor::PostUpdate() {
         glDisable(GL_DEPTH_TEST);
         ImGuizmo::SetRect(cursorScreenPos.x, cursorScreenPos.y, newSceneWindowSize.x, newSceneWindowSize.y);
         ImGuizmo::SetDrawlist();
-        ImGuizmo::Manipulate(glm::value_ptr(App::GetInstance().render->viewMatrix), glm::value_ptr(App::GetInstance().render->projectionMatrix), ImGuizmo::TRANSLATE, ImGuizmo::WORLD, glm::value_ptr(App::GetInstance().render->modelMatrix));
+
+        //Guizmo transforms
+        GameObject* selectedObject = App::GetInstance().scene->GetSelectedGameObject();
+        if (selectedObject != nullptr) {
+            auto* transform = static_cast<TransformComponent*>(selectedObject->GetComponent(ComponentType::TRANSFORM));
+            if (transform != nullptr) {
+                glm::mat4 model = glm::mat4(1.0f);
+
+                model = glm::translate(model, transform->position);
+
+                model = glm::rotate(model, glm::radians(transform->rotation.x), glm::vec3(1, 0, 0));
+
+                model = glm::rotate(model, glm::radians(transform->rotation.y), glm::vec3(0, 1, 0));
+
+                model = glm::rotate(model, glm::radians(transform->rotation.z), glm::vec3(0, 0, 1));
+
+                model = glm::scale(model, transform->scale);
+
+                ImGuizmo::Manipulate(glm::value_ptr(App::GetInstance().render->viewMatrix),glm::value_ptr(App::GetInstance().render->projectionMatrix),currentOperation, ImGuizmo::LOCAL,glm::value_ptr(model));
+
+                float position[3];
+                float rotation[3];
+                float scale[3];
+
+                ImGuizmo::DecomposeMatrixToComponents(glm::value_ptr(model),position,rotation,scale); //IT NEEDS TO BE AN ARRAY IT CANNOT BE A VEC
+
+                transform->position = glm::vec3(position[0], position[1], position[2]);
+                transform->rotation = glm::vec3(rotation[0], rotation[1], rotation[2]);
+                transform->scale = glm::vec3(scale[0], scale[1], scale[2]);
+			}
+		}
         glEnable(GL_DEPTH_TEST);
         ImGui::End();
     }
@@ -547,6 +578,8 @@ void Editor::ResizeWindows(ImVec2 windowSize) {
 }
 
 //privates
+
+//Changes appearance of Editor
 void Editor::SetStyle() {
     ImGuiStyle& style = ImGui::GetStyle();
     style.Alpha = 1.0;
