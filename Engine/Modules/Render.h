@@ -91,8 +91,7 @@ public:
     FrameBufferObject frameBufferObject;
     ImVec2 sceneWindowSize; //This is from ImGui it may not belong here
     bool shouldRefreshSceneWindow = false;
-private:
-    std::string GetShaderSource(const char* path);
+
 private:
     SDL_GLContext glContext;
 

@@ -271,14 +271,3 @@ MeshComponent Render::CreateMesh(float* vertices, Uint32 vertexBytes, int* indic
 
     return meshComponent;
 }
-
-std::string Render::GetShaderSource(const char* path) {
-    std::string line;
-    std::string content;
-    std::ifstream shader(path);
-    while (getline(shader, line)) {
-        content += line + "\n";
-    }
-    shader.close();
-    return content;
-}
