@@ -2,7 +2,6 @@
 #include <iostream>
 #include "../Engine/Component.h"
 #include <vector>
-//#include "uuid.h"
 
 // GLM
 #include <glm/glm.hpp>
@@ -11,18 +10,9 @@
 
 class GameObject {
 public:
-	/*GameObject() {
-		id = uuid::generate_uuid_v4();
-	}
-	GameObject(std::string name) {
-		this->name = name;
-		id = uuid::generate_uuid_v4();
-	}
-	GameObject(std::string name, std::string id) {
-		this->name = name;
-		this->id = id;
-	}*/
 	GameObject();
+	GameObject(std::string name);
+	GameObject(std::string name, std::string id);
 
 	~GameObject();
 

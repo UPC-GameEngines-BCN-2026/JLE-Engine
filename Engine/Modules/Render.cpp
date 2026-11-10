@@ -7,6 +7,9 @@
 
 #include <iostream>
 #include <memory>
+#include <fstream>
+#include <sstream>
+#include <string>
 
 // OpenGL
 #include <glad/glad.h>
@@ -28,32 +31,6 @@
 
 //TODO: Create .frag and .vert files to save the fragment and shader code
 // Setup VS and PS in GLSL
-const char* vertexShaderSource = "\n"
-"#version 460 core\n"
-"layout (location = 0) in vec3 inPos;\n"
-"layout (location = 1) in vec3 inColor;\n"
-"layout (location = 2) in vec2 inTexCoord;\n"
-"out vec3 vertexColor;\n"
-"out vec2 TexCoord;\n"
-"uniform mat4 modelViewProj;\n"
-"void main()\n"
-"{\n"
-"gl_Position = modelViewProj * vec4(inPos, 1.0);\n"
-"vertexColor = inColor;\n"
-"TexCoord = inTexCoord;\n"
-"}\0";
-
-const char* fragmentShaderSource = "\n"
-"#version 460 core\n"
-"in vec3 vertexColor;\n"
-"in vec2 TexCoord;\n"
-"uniform float isOutline;\n"
-"uniform sampler2D tex;\n"
-"out vec4 FragColor;\n"
-"void main()\n"
-"{\n"
-"   FragColor = vec4(vertexColor, 1.0f) * texture(tex, TexCoord) + vec4(isOutline, isOutline, isOutline, isOutline);\n"
-"}\0";
 
 Render::Render() : Module() {
 	name = "render";
@@ -91,10 +68,12 @@ bool Render::Awake() {
 
     // Create Program and bind shaders
     shaderProgram = glCreateProgram();
-
+    std::string source = GetShaderSource("Engine/Shaders/vertex.glsl");
+    const char* vertexShaderSource = source.c_str();
 	glShaderSource(vertexShader, 1, &vertexShaderSource, NULL); //TODO: get these from files
 	glCompileShader(vertexShader);
-
+    source = GetShaderSource("Engine/Shaders/fragment.glsl");
+    const char* fragmentShaderSource = source.c_str();
 	glShaderSource(fragmentShader, 1, &fragmentShaderSource, NULL);
 	glCompileShader(fragmentShader);
 
@@ -314,4 +293,15 @@ MeshComponent Render::CreateMesh(float* vertices, Uint32 vertexBytes, int* indic
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 
     return meshComponent;
+}
+
+std::string Render::GetShaderSource(const char* path) {
+    std::string line;
+    std::string content;
+    std::ifstream shader(path);
+    while (getline(shader, line)) {
+        content += line + "\n";
+    }
+    shader.close();
+    return content;
 }
