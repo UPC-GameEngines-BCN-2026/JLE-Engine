@@ -105,7 +105,7 @@ void ShaderManager::SaveBinaryProgram(GLuint& program, const std::string& fileNa
 	GLenum binaryFormat;
 	GLsizei binaryLength;
 	void* binaryShader = nullptr;
-	glGetProgramBinary(program, binarySize, &binaryLength, &binaryFormat, binaryShader);
+	//glGetProgramBinary(program, binarySize, &binaryLength, &binaryFormat, binaryShader);
 	
 	std::string binaryPath = shadersPath + "ShadersBinaries/" + fileName;
 	std::ofstream binaryFile(binaryPath);
