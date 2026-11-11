@@ -51,7 +51,7 @@ private:
 	ShaderObject CreateShaderObject(GLenum shaderType, const std::string& shaderPath);
 	void CreateShaderProgram(ShaderProgram& shaderProgram);
 
-	bool AttachBinaryProgram(GLuint& program, const std::string& binaryFile);
+	bool AttachBinaryProgram(GLuint& program, const std::string& binaryFilePath);
 
 	void SaveBinaryProgram(GLuint& program, const std::string& fileName);
 

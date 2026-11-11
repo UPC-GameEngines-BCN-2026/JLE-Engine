@@ -75,45 +75,62 @@ void ShaderManager::CreateShaderProgram(ShaderProgram& shaderProgram)
 		return;
 	}
 
+	LOG("Shaders compiled and shader program created.");
 	SaveBinaryProgram(shaderProgram.program, shaderProgram.name);
 }
 
-bool ShaderManager::AttachBinaryProgram(GLuint& program, const std::string& binaryFile)
+bool ShaderManager::AttachBinaryProgram(GLuint& program, const std::string& binaryFilePath)
 {
-	//check if binary already exists, if true: assign the binary to it. if false: create the shader object and its binary
-	std::string binaryPath = shadersPath + "ProgramBinaries/" + binaryFile;
+	std::string binaryPath = shadersPath + "ProgramBinaries/" + binaryFilePath;
 	std::filesystem::path path = binaryPath.c_str();
 
-	std::ifstream binaryCode(path);
-	if (binaryCode.is_open()) {
-		std::string binary;
-		binaryCode >> binary;
-		void* binaryCode = binary.data();
-		///TODO: find the binaryFormat
-		glProgramBinary(program, GLenum(), binaryCode, binary.size());
+	std::ifstream binaryFile(path, std::ios::binary);
+	if (binaryFile.is_open()) {
+		std::streamsize fileSize = std::filesystem::file_size(path);
+
+		GLenum binaryFormat;
+		binaryFile.read(reinterpret_cast<char*>(&binaryFormat), sizeof(binaryFormat));
+
+		std::vector<char> binary;
+		binary.resize(fileSize - sizeof(binaryFormat));
+		binaryFile.read(binary.data(), binary.size());
+
+		glProgramBinary(program, binaryFormat, binary.data(), binary.size());
+
+		GLint success = 0;
+		glGetProgramiv(program, GL_LINK_STATUS, &success);
+		if (!success) {
+			return false;
+		}
+
+		LOG("Loaded saved binary program");
 		return true;
 	}
-	else {
-		return false;
-	}
+	
+	return false;
 }
 
 void ShaderManager::SaveBinaryProgram(GLuint& program, const std::string& fileName)
 {
 	GLsizei binarySize;
 	glGetProgramiv(program, GL_PROGRAM_BINARY_LENGTH, &binarySize);
+	if (binarySize == 0) {
+		LOG("Could not save binary program: '%s'", fileName);
+	}
+
 	GLenum binaryFormat;
 	GLsizei binaryLength;
-	void* binaryShader = nullptr;
-	glGetProgramBinary(program, binarySize, &binaryLength, &binaryFormat, binaryShader);
+	std::vector<char> binaryShader(binarySize);
+	glGetProgramBinary(program, binarySize, &binaryLength, &binaryFormat, binaryShader.data());
 	
-	std::string binaryPath = shadersPath + "ShadersBinaries/" + fileName;
-	std::ofstream binaryFile(binaryPath);
+	std::string binaryPath = shadersPath + "ProgramBinaries/" + fileName;
+	std::ofstream binaryFile(binaryPath, std::ios::binary);
 	if (!binaryFile.is_open()) {
 		LOG("Binary file could not be saved with path: %s", binaryPath.c_str());
 		return;
 	}
-	binaryFile.write((const char*)binaryShader, binarySize);
+	binaryFile.write(reinterpret_cast<const char*>(&binaryFormat), sizeof(binaryFormat));
+	binaryFile.write(binaryShader.data(), binarySize);
 	binaryFile.close();
 }
 
