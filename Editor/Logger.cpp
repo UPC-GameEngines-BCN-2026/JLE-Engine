@@ -16,6 +16,15 @@
 
 void Log::LogMessage(std::string message) {
 	msgLog.push_back(message);
+    while (msgLog.size() > 300) {
+        msgLog.erase(msgLog.begin());
+    }
+}
+void Log::LogMessage(const char* message, ...) {
+    msgLog.push_back(std::string(message));
+    while (msgLog.size() > 300) {
+        msgLog.erase(msgLog.begin());
+    }
 }
 
 void Log::Clear() {

@@ -9,6 +9,7 @@ public:
 
 	//Add a message to the log
 	void LogMessage(std::string message);
+	void LogMessage(const char* message, ...);
 
 	//Clean the log
 	void Clear();

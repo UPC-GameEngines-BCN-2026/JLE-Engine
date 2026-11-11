@@ -120,6 +120,7 @@ void ShaderManager::SaveBinaryProgram(GLuint& program, const std::string& fileNa
 
 	GLenum binaryFormat;
 	GLsizei binaryLength;
+
 	std::vector<char> binaryShader(binarySize);
 	glGetProgramBinary(program, binarySize, &binaryLength, &binaryFormat, binaryShader.data());
 	

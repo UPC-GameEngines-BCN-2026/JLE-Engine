@@ -8,6 +8,9 @@
 #include "../../Editor/App.h"
 #include "../../Editor/Modules/ModelLoader.h"
 #include "../../Editor/Modules/TextureLoader.h"
+//temp include
+#include "../../Editor/Modules/Importer.h"
+
 #include "Render.h"
 
 #include "../Primitives/Cube.h"
@@ -117,6 +120,7 @@ bool Scene::Start() {
 		App::GetInstance().textureLoader->ChangeTexture(materialComponent2->m_Textures, 0, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent2->hasTexture);
 	}
 	App::GetInstance().scene->AddGameObject(std::move(newGameObject2));
+	App::GetInstance().importer->ImportMeshToCustomFile(meshComponent2->mesh, "Sr.China");
 	return true;
 }
 
