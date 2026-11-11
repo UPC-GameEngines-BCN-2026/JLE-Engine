@@ -23,6 +23,7 @@ public:
 	static void SetWindowSettings(const WindowSettings& windowSettings);
 
 	//Custom files>> We need to be able to call load/save methods on the Engine side
+	static Mesh GetMeshFromCustomFile(const char* path);
 private:
 	static json GetFile(const char* path);
 
