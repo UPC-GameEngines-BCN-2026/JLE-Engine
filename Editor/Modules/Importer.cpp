@@ -29,95 +29,50 @@ bool Importer::Awake() {
 void Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::string name) {
 	std::string path = "Library/" + name + ".jleMesh";
 	std::ofstream meshFile(path);
-	meshFile << "{" << std::endl;
-	meshFile << TAB << '"' << "MeshCount" << '"' << ": " << mesh.m_Meshes.size() << ", " << std::endl;
-	meshFile << TAB << '"' << "VertexCount" << '"' << ": " << mesh.m_Positions.size() << ", " << std::endl;
-	meshFile << TAB << '"' << "TexCount" << '"' << ": " << mesh.m_TextCoords.size() << ", " << std::endl;
-	meshFile << TAB << '"' << "IndexCount" << '"' << ": " << mesh.m_Indices.size() << ", " << std::endl;
-	meshFile << TAB << '"' << "TriangleNormalsCount" << '"' << ": " << mesh.m_triangleNormals.size() << ", " << std::endl;
-	meshFile << TAB << '"' << "VertexNormalsCount" << '"' << ": " << mesh.m_vertexNormals.size() << ", " << std::endl;
-	meshFile << TAB << '"' << "Meshes" << '"' << ": [" << std::endl;
-	for (int a = 0; a < mesh.m_Meshes.size(); a++) {
-		meshFile << TAB << TAB << "{" << std::endl;
-		meshFile << TAB << TAB << TAB << '"' << "numIndices" << '"' << ": " << mesh.m_Meshes[a].numIndices << "," << std::endl;
-		meshFile << TAB << TAB << TAB << '"' << "baseVertex" << '"' << ": " << mesh.m_Meshes[a].baseVertex << "," << std::endl;
-		meshFile << TAB << TAB << TAB << '"' << "baseIndex" << '"' << ": " << mesh.m_Meshes[a].baseIndex << "," << std::endl;
-		meshFile << TAB << TAB << TAB << '"' << "materialIndex" << '"' << ": " << mesh.m_Meshes[a].materialIndex << std::endl;
-		meshFile << TAB << TAB << "}";
-		if (a == mesh.m_Meshes.size() - 1) {
-			meshFile << std::endl;
-		}
-		else {
-			meshFile << "," << std::endl;
-		}
-	}
-	meshFile << TAB << "]," << std::endl;
-	meshFile << TAB << '"' << "VertexPosition" << '"' << ": [" << std::endl;
-	for (int a = 0; a < mesh.m_Positions.size(); a++) {
-		meshFile << TAB << TAB << "{";
-		meshFile << "[" << mesh.m_Positions[a].x << "," << mesh.m_Positions[a].y << "," << mesh.m_Positions[a].z << "]";
-		meshFile << "}";
-		if (a == mesh.m_Positions.size() - 1) {
-			meshFile << std::endl;
-		}
-		else {
-			meshFile << "," << std::endl;
-		}
-	}
-	meshFile << TAB << "]," << std::endl;
-	meshFile << TAB << '"' << "TextureCoordinates" << '"' << ": [" << std::endl;
-	for (int a = 0; a < mesh.m_TextCoords.size(); a++) {
-		meshFile << TAB << TAB << "{";
-		meshFile << "[" << mesh.m_TextCoords[a].x << "," << mesh.m_TextCoords[a].y << "]";
-		meshFile << "}";
-		if (a == mesh.m_TextCoords.size() - 1) {
-			meshFile << std::endl;
-		}
-		else {
-			meshFile << "," << std::endl;
-		}
-	}
-	meshFile << TAB << "]," << std::endl;
-	meshFile << TAB << '"' << "Indices" << '"' << ": [";
-	for (int a = 0; a < mesh.m_Indices.size(); a++) {
-		meshFile << mesh.m_Indices[a];
-		if (a == mesh.m_Indices.size() - 1) {
-
-		}
-		else {
-			meshFile << ",";
-		}
-	}
-	meshFile << "]," << std::endl;
-	meshFile << TAB << '"' << "TriangleNormals" << '"' << ": [" << std::endl;
-	for (int a = 0; a < mesh.m_triangleNormals.size(); a++) {
-		meshFile << TAB << TAB << "{" << std::endl;
-		meshFile << TAB << TAB << TAB << '"' << "normal" << '"' << ": [" << mesh.m_triangleNormals[a].normal.x << "," << mesh.m_triangleNormals[a].normal.y << "," << mesh.m_triangleNormals[a].normal.z << "]," << std::endl;
-		meshFile << TAB << TAB << TAB << '"' << "position" << '"' << ": [" << mesh.m_triangleNormals[a].position.x << "," << mesh.m_triangleNormals[a].position.y << "," << mesh.m_triangleNormals[a].position.z << "]," << std::endl;
-		meshFile << TAB << TAB << TAB << '"' << "length" << '"' << ": " << mesh.m_triangleNormals[a].length << std::endl;
-		meshFile << TAB << TAB << "}";
-		if (a == mesh.m_triangleNormals.size() - 1) {
-			meshFile << std::endl;
-		}
-		else {
-			meshFile << "," << std::endl;
-		}
-	}
-	meshFile << TAB << "]," << std::endl;
-	meshFile << TAB << '"' << "VertexNormals" << '"' << ": [" << std::endl;
-	for (int a = 0; a < mesh.m_vertexNormals.size(); a++) {
-		meshFile << TAB << TAB << "{";
-		meshFile << "[" << mesh.m_vertexNormals[a].x << "," << mesh.m_vertexNormals[a].y << "," << mesh.m_vertexNormals[a].z << "]";
-		meshFile << "}";
-		if (a == mesh.m_vertexNormals.size() - 1) {
-			meshFile << std::endl;
-		}
-		else {
-			meshFile << "," << std::endl;
-		}
-	}
-	meshFile << TAB << "]" << std::endl;
-	meshFile << "}" << std::endl;
+    int meshCount = mesh.m_Meshes.size();
+    int vertexCount = mesh.m_Positions.size();
+    int texCount = mesh.m_TextCoords.size();
+    int indexCount = mesh.m_Indices.size();
+    int triangleNormalsCount = mesh.m_triangleNormals.size();
+    int vertexNormalsCount = mesh.m_vertexNormals.size();
+    meshFile.write((const char*)(&meshCount), sizeof(meshCount));
+    meshFile.write((const char*)(&vertexCount), sizeof(vertexCount));
+    meshFile.write((const char*)(&texCount), sizeof(texCount));
+    meshFile.write((const char*)(&indexCount), sizeof(indexCount));
+    meshFile.write((const char*)(&triangleNormalsCount), sizeof(triangleNormalsCount));
+    meshFile.write((const char*)(&vertexNormalsCount), sizeof(vertexNormalsCount));
+    for (int a = 0; a < mesh.m_Meshes.size(); a++) {
+        meshFile.write((const char*)(&mesh.m_Meshes[a].numIndices), sizeof(mesh.m_Meshes[a].numIndices));
+        meshFile.write((const char*)(&mesh.m_Meshes[a].baseVertex), sizeof(mesh.m_Meshes[a].baseVertex));
+        meshFile.write((const char*)(&mesh.m_Meshes[a].baseIndex), sizeof(mesh.m_Meshes[a].baseIndex));
+        meshFile.write((const char*)(&mesh.m_Meshes[a].materialIndex), sizeof(mesh.m_Meshes[a].materialIndex));
+    }
+    for (int a = 0; a < mesh.m_Positions.size(); a++) {
+        meshFile.write((const char*)(&mesh.m_Positions[a].x), sizeof(mesh.m_Positions[a].x));
+        meshFile.write((const char*)(&mesh.m_Positions[a].y), sizeof(mesh.m_Positions[a].y));
+        meshFile.write((const char*)(&mesh.m_Positions[a].z), sizeof(mesh.m_Positions[a].z));
+    }
+    for (int a = 0; a < mesh.m_TextCoords.size(); a++) {
+        meshFile.write((const char*)(&mesh.m_TextCoords[a].x), sizeof(mesh.m_TextCoords[a].x));
+        meshFile.write((const char*)(&mesh.m_TextCoords[a].y), sizeof(mesh.m_TextCoords[a].y));
+    }
+    for (int a = 0; a < mesh.m_Indices.size(); a++) {
+        meshFile.write((const char*)(&mesh.m_Indices[a]), sizeof(mesh.m_Indices[a]));
+    }
+    for (int a = 0; a < mesh.m_triangleNormals.size(); a++) {
+        meshFile.write((const char*)(&mesh.m_triangleNormals[a].normal.x), sizeof(mesh.m_triangleNormals[a].normal.x));
+        meshFile.write((const char*)(&mesh.m_triangleNormals[a].normal.y), sizeof(mesh.m_triangleNormals[a].normal.y));
+        meshFile.write((const char*)(&mesh.m_triangleNormals[a].normal.z), sizeof(mesh.m_triangleNormals[a].normal.z));
+        meshFile.write((const char*)(&mesh.m_triangleNormals[a].position.x), sizeof(mesh.m_triangleNormals[a].position.x));
+        meshFile.write((const char*)(&mesh.m_triangleNormals[a].position.y), sizeof(mesh.m_triangleNormals[a].position.y));
+        meshFile.write((const char*)(&mesh.m_triangleNormals[a].position.z), sizeof(mesh.m_triangleNormals[a].position.z));
+        meshFile.write((const char*)(&mesh.m_triangleNormals[a].length), sizeof(mesh.m_triangleNormals[a].length));
+    }
+    for (int a = 0; a < mesh.m_vertexNormals.size(); a++) {
+        meshFile.write((const char*)(&mesh.m_vertexNormals[a].x), sizeof(mesh.m_vertexNormals[a].x));
+        meshFile.write((const char*)(&mesh.m_vertexNormals[a].y), sizeof(mesh.m_vertexNormals[a].y));
+        meshFile.write((const char*)(&mesh.m_vertexNormals[a].z), sizeof(mesh.m_vertexNormals[a].z));
+    }
 	meshFile.close();
 	LOG("Imported to custom mesh file: " + name);
 }
