@@ -41,7 +41,11 @@ struct FaceNormal {
 	glm::vec3 normal;
 	glm::vec3 position;
 	float length;
-
+	FaceNormal() {
+		normal = { 0,0,0 };
+		position = { 0,0,0 };
+		length = 0;
+	}
 	FaceNormal(const glm::vec3& normal, const glm::vec3& position, const float& length) {
 		this->normal = normal;
 		this->position = position;

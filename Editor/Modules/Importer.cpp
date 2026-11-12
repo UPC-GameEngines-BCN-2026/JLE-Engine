@@ -29,12 +29,12 @@ bool Importer::Awake() {
 void Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::string name) {
 	std::string path = "Library/" + name + ".jleMesh";
 	std::ofstream meshFile(path);
-    int meshCount = mesh.m_Meshes.size();
-    int vertexCount = mesh.m_Positions.size();
-    int texCount = mesh.m_TextCoords.size();
-    int indexCount = mesh.m_Indices.size();
-    int triangleNormalsCount = mesh.m_triangleNormals.size();
-    int vertexNormalsCount = mesh.m_vertexNormals.size();
+    unsigned int meshCount = mesh.m_Meshes.size();
+    unsigned int vertexCount = mesh.m_Positions.size();
+    unsigned int texCount = mesh.m_TextCoords.size();
+    unsigned int indexCount = mesh.m_Indices.size();
+    unsigned int triangleNormalsCount = mesh.m_triangleNormals.size();
+    unsigned int vertexNormalsCount = mesh.m_vertexNormals.size();
     meshFile.write((const char*)(&meshCount), sizeof(meshCount));
     meshFile.write((const char*)(&vertexCount), sizeof(vertexCount));
     meshFile.write((const char*)(&texCount), sizeof(texCount));

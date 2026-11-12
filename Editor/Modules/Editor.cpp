@@ -233,13 +233,13 @@ bool Editor::PostUpdate() {
         }
         if (ImGui::BeginMenu("Help")) {
             if (ImGui::MenuItem("Github Documentation")) {
-                SDL_OpenURL("https://github.com/ErikArgemi/JLE-Engine#gameenginetemplate");
+                SDL_OpenURL("https://github.com/UPC-GameEngines-BCN-2026/JLE-Engine#jle-engine");
             }
             if (ImGui::MenuItem("Report a Bug")) {
-                SDL_OpenURL("https://github.com/ErikArgemi/JLE-Engine/issues");
+                SDL_OpenURL("https://github.com/UPC-GameEngines-BCN-2026/JLE-Engine/issues");
             }
             if (ImGui::MenuItem("Download Latest:")) {
-                SDL_OpenURL("https://github.com/ErikArgemi/JLE-Engine/releases");
+                SDL_OpenURL("https://github.com/UPC-GameEngines-BCN-2026/JLE-Engine/releases");
             }
             if (ImGui::MenuItem("About")) {
                 editorSettings.showAbout = true;
