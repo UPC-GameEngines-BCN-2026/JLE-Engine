@@ -1,4 +1,7 @@
 #include "FileReader.h"
+#include "../Editor/Log.h"
+#include "Mesh.h"
+#include <iostream>
 #include <fstream>
 
 json FileReader::GetFile(const char* path) {
@@ -86,4 +89,56 @@ void FileReader::SetWindowSettings(const WindowSettings& windowSettings)
 
 	std::ofstream out(path);
 	out << std::setw(4) << windowSettingsFile << std::endl;
+}
+Mesh FileReader::GetMeshFromCustomFile(const char* path) {
+	Mesh mesh;
+	unsigned int meshCount, vertexCount, texCount, indexCount, triangleNormalsCount, vertexNormalsCount;
+	std::ifstream meshFile(path);
+	meshFile.read((char*)(&meshCount), sizeof(meshCount));
+	meshFile.read((char*)(&vertexCount), sizeof(vertexCount));
+	meshFile.read((char*)(&texCount), sizeof(texCount));
+	meshFile.read((char*)(&indexCount), sizeof(indexCount));
+	meshFile.read((char*)(&triangleNormalsCount), sizeof(triangleNormalsCount));
+	meshFile.read((char*)(&vertexNormalsCount), sizeof(vertexNormalsCount));
+	mesh.m_Meshes.resize(meshCount);
+	mesh.m_Positions.resize(vertexCount);
+	mesh.m_TextCoords.resize(texCount);
+	mesh.m_Indices.resize(indexCount);
+	mesh.m_triangleNormals.resize(triangleNormalsCount);
+	mesh.m_vertexNormals.resize(vertexNormalsCount);
+	for (int a = 0; a < mesh.m_Meshes.size(); a++) {
+		meshFile.read((char*)(&mesh.m_Meshes[a].numIndices), sizeof(mesh.m_Meshes[a].numIndices));
+		meshFile.read((char*)(&mesh.m_Meshes[a].baseVertex), sizeof(mesh.m_Meshes[a].baseVertex));
+		meshFile.read((char*)(&mesh.m_Meshes[a].baseIndex), sizeof(mesh.m_Meshes[a].baseIndex));
+		meshFile.read((char*)(&mesh.m_Meshes[a].materialIndex), sizeof(mesh.m_Meshes[a].materialIndex));
+	}
+	for (int a = 0; a < mesh.m_Positions.size(); a++) {
+		meshFile.read((char*)(&mesh.m_Positions[a].x), sizeof(mesh.m_Positions[a].x));
+		meshFile.read((char*)(&mesh.m_Positions[a].y), sizeof(mesh.m_Positions[a].y));
+		meshFile.read((char*)(&mesh.m_Positions[a].z), sizeof(mesh.m_Positions[a].z));
+	}
+	for (int a = 0; a < mesh.m_TextCoords.size(); a++) {
+		meshFile.read((char*)(&mesh.m_TextCoords[a].x), sizeof(mesh.m_TextCoords[a].x));
+		meshFile.read((char*)(&mesh.m_TextCoords[a].y), sizeof(mesh.m_TextCoords[a].y));
+	}
+	for (int a = 0; a < mesh.m_Indices.size(); a++) {
+		meshFile.read((char*)(&mesh.m_Indices[a]), sizeof(mesh.m_Indices[a]));
+	}
+	for (int a = 0; a < mesh.m_triangleNormals.size(); a++) {
+		meshFile.read((char*)(&mesh.m_triangleNormals[a].normal.x), sizeof(mesh.m_triangleNormals[a].normal.x));
+		meshFile.read((char*)(&mesh.m_triangleNormals[a].normal.y), sizeof(mesh.m_triangleNormals[a].normal.y));
+		meshFile.read((char*)(&mesh.m_triangleNormals[a].normal.z), sizeof(mesh.m_triangleNormals[a].normal.z));
+		meshFile.read((char*)(&mesh.m_triangleNormals[a].position.x), sizeof(mesh.m_triangleNormals[a].position.x));
+		meshFile.read((char*)(&mesh.m_triangleNormals[a].position.y), sizeof(mesh.m_triangleNormals[a].position.y));
+		meshFile.read((char*)(&mesh.m_triangleNormals[a].position.z), sizeof(mesh.m_triangleNormals[a].position.z));
+		meshFile.read((char*)(&mesh.m_triangleNormals[a].length), sizeof(mesh.m_triangleNormals[a].length));
+	}
+	for (int a = 0; a < mesh.m_vertexNormals.size(); a++) {
+		meshFile.read((char*)(&mesh.m_vertexNormals[a].x), sizeof(mesh.m_vertexNormals[a].x));
+		meshFile.read((char*)(&mesh.m_vertexNormals[a].y), sizeof(mesh.m_vertexNormals[a].y));
+		meshFile.read((char*)(&mesh.m_vertexNormals[a].z), sizeof(mesh.m_vertexNormals[a].z));
+	}
+	meshFile.close();
+	LOG("Read from custom mesh file: " + std::string(path));
+	return mesh;
 }
