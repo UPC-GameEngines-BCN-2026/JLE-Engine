@@ -4,6 +4,7 @@
 #include <vector>
 #include <glad/glad.h>
 #include <filesystem>
+#include "../Module.h"
 
 enum class ShaderType {
 	VERTEX = 0,
@@ -36,14 +37,17 @@ struct ShaderProgram {
 	}
 };
 
-class ShaderManager {
+class ShaderManager : public Module {
 public:
 	ShaderManager() {}
 	~ShaderManager() {}
 
-	void Init();
+	bool Awake();
+
+	bool Start();
 
 	const ShaderProgram GetCurrentProgram() { return currentProgram; }
+	const ShaderProgram GetDefaultShaderProgram() { return defaultShaderProgram; }
 
 private:
 	void InitShaderPrograms();
@@ -60,6 +64,7 @@ private:
 private:
 	std::vector<ShaderProgram*> shaderPrograms;
 
+	ShaderProgram defaultShaderProgram;
 	ShaderProgram currentProgram;
 
 	std::string shadersPath = "Data/ShadersData/";

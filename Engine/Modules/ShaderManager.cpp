@@ -1,20 +1,25 @@
 #pragma once
 
-#include "ShaderManager.h"
+#include "../Modules/ShaderManager.h"
 #include "../../Editor/Log.h"
 #include <filesystem>
 #include <fstream>
 #include <sstream>
 
-void ShaderManager::Init()
+bool ShaderManager::Awake()
 {
+	return true;
+}
+
+bool ShaderManager::Start() {
 	std::string name = "default"; //Important: this will be used for files (creating and getting)
 	GLuint program;
-	ShaderProgram default(name, program, { CreateShaderObject(GL_VERTEX_SHADER, "vertexShaderSource.vert"), CreateShaderObject(GL_FRAGMENT_SHADER, "fragShaderSource.frag")});
-	shaderPrograms.emplace_back(&default);
-	
+	defaultShaderProgram = ShaderProgram(name, program, { CreateShaderObject(GL_VERTEX_SHADER, "vertexShaderSource.vert"), CreateShaderObject(GL_FRAGMENT_SHADER, "fragShaderSource.frag") });
+	shaderPrograms.emplace_back(&defaultShaderProgram);
+
 	InitShaderPrograms();
-	currentProgram = default;
+	currentProgram = defaultShaderProgram;
+	return true;
 }
 
 void ShaderManager::InitShaderPrograms()

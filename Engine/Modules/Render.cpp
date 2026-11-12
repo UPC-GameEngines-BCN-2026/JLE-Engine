@@ -53,14 +53,15 @@ bool Render::Awake() {
     LOG("OpenGL linked context to SDL");
 	gladLoadGL();
 
-	// Used for mapping NDC coordinates (-1.0f to 1.0f) to pixel coordinates (e.g. 1920x1080)
-    
-    renderSettings = FileReader::GetRenderSettings();
-	glViewport(0, 0, renderSettings.windowsSizeX, renderSettings.windowsSizeY);
+    return true;
+}
 
-    //init shaders
-    shaderManager.Init();
-    shaderProgram = shaderManager.GetCurrentProgram().program;
+bool Render::Start() {
+    renderSettings = FileReader::GetRenderSettings();
+    glViewport(0, 0, renderSettings.windowsSizeX, renderSettings.windowsSizeY);
+
+    //set current program
+    shaderProgram = App::GetInstance().shaderManager->GetCurrentProgram().program;
 
     // Create ModelViewProjection matrix
     modelViewProjLocation = glGetUniformLocation(shaderProgram, "modelViewProj");
@@ -76,7 +77,6 @@ bool Render::Awake() {
     projectionMatrix = glm::perspective(glm::radians(FOV), static_cast<float>(App::GetInstance().windows->SCREEN_WIDTH) / static_cast<float>(App::GetInstance().windows->SCREEN_HEIGHT), NEAR_PLANE, FAR_PLANE);
 
     grid = std::make_unique<Grid>();
-
     return true;
 }
 
@@ -101,7 +101,6 @@ bool Render::Update() {
     if (shouldRefreshSceneWindow)
     {
         CreateFBO(sceneWindowSize.x, sceneWindowSize.y, frameBufferObject);
-        /*CreateFBO(sceneWindowSize.x, sceneWindowSize.y, brightnessFBO, true);*/
         shouldRefreshSceneWindow = false;
     }
 
@@ -122,8 +121,6 @@ bool Render::Update() {
 
     // Clear Color Buffer and Depth Buffer from render to texture
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
-
-    //Render primitives
 
     glUseProgram(shaderProgram);
 
@@ -146,23 +143,45 @@ bool Render::Update() {
     grid->Render();
 
     for (auto gameObject : App::GetInstance().scene->GetGameObjects()) {
-        auto* transform = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
+        auto* transformComponent = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
         auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH));
-        auto* material = static_cast<MaterialComponent*>(gameObject->GetComponent(ComponentType::MATERIAL));
-        if (!transform || !meshComponent) continue; // core Components that need to exist. We can change this.
+        auto* materialComponent = static_cast<MaterialComponent*>(gameObject->GetComponent(ComponentType::MATERIAL));
+        if (!transformComponent || !meshComponent || !materialComponent) continue; // core Components that need to exist. We can change this.
 
-        glm::mat4 mvp = projectionMatrix * viewMatrix * transform->modelMat;
+        glUseProgram(materialComponent->GetShaderProgram().program);
+
+        glm::mat4 mvp = projectionMatrix * viewMatrix * transformComponent->modelMat;
         glUniformMatrix4fv(modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(mvp));
 
         glActiveTexture(GL_TEXTURE0);
-        if (material) {
-            glBindTexture(GL_TEXTURE_2D, material->id);
+        if (materialComponent) {
+            glBindTexture(GL_TEXTURE_2D, materialComponent->id);
         }
         else {
             glBindTexture(GL_TEXTURE_2D, 0);
         }
 
-        gameObject->Render();
+        //Render GameObject---
+        glBindVertexArray(meshComponent->mesh.m_VAO);
+
+        for (unsigned int i = 0; i < meshComponent->mesh.m_Meshes.size(); i++) {
+            unsigned int materialIndex = meshComponent->mesh.m_Meshes[i].materialIndex;
+
+            if (materialIndex < materialComponent->m_Textures.size() && materialComponent->m_Textures[materialIndex]) {
+                materialComponent->m_Textures[materialIndex]->Bind(GL_TEXTURE0);
+            }
+
+            glDrawElementsBaseVertex(GL_TRIANGLES,
+                meshComponent->mesh.m_Meshes[i].numIndices,
+                GL_UNSIGNED_INT,
+                (void*)(sizeof(unsigned int) * meshComponent->mesh.m_Meshes[i].baseIndex),
+                meshComponent->mesh.m_Meshes[i].baseVertex
+            );
+
+        }
+        //---
+
+        glBindVertexArray(0);
         if (meshComponent->showFaceNormals) {
             gameObject->RenderNormalsPerTriangle();
         }

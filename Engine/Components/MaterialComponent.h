@@ -4,12 +4,12 @@
 #include "IL/il.h"
 #include "../Texture.h"
 #include <vector>
-#include "../Shaders/ShaderManager.h"
+#include "../Modules/ShaderManager.h"
 
 class MaterialComponent : public Component {
 public:
-	MaterialComponent() { type = ComponentType::MATERIAL; }
-	MaterialComponent(GameObject* owner) { this->owner = owner; type = ComponentType::MATERIAL; }
+	MaterialComponent();
+	MaterialComponent(GameObject* owner);
 	~MaterialComponent() {}
 
 	void Enable() { active = true; }

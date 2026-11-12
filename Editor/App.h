@@ -18,6 +18,7 @@ class Windows;
 class Input;
 class Scene;
 class Camera;
+class ShaderManager;
 
 
 class App
@@ -95,6 +96,7 @@ public:
 	std::shared_ptr<Input> input;
 	std::shared_ptr<Scene> scene;
 	std::shared_ptr<Camera> camera;
+	std::shared_ptr<ShaderManager> shaderManager;
 
 	//Time
 	SDL_Time prevTime;

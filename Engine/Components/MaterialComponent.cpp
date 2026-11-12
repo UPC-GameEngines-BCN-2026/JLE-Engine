@@ -4,6 +4,19 @@
 
 #define SAFE_DELETE(p) if (p) { delete p; p = NULL; }
 
+MaterialComponent::MaterialComponent()
+{
+	type = ComponentType::MATERIAL;
+	shaderProgram = App::GetInstance().shaderManager->GetDefaultShaderProgram();
+}
+
+MaterialComponent::MaterialComponent(GameObject* owner)
+{
+	this->owner = owner;
+	type = ComponentType::MATERIAL;
+	shaderProgram = App::GetInstance().shaderManager->GetDefaultShaderProgram();
+}
+
 void MaterialComponent::CleanUp() {
 	for (unsigned int i = 0; i < m_Textures.size(); i++) {
 		SAFE_DELETE(m_Textures[i]);
