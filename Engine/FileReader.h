@@ -5,6 +5,7 @@
 #include <fstream>
 
 #include "../settings.h"
+#include "Mesh.h"
 
 using json = nlohmann::json;
 
