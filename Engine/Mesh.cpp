@@ -29,12 +29,37 @@ Mesh::~Mesh() {
 }
 
 void Mesh::Clear() {
-	if (m_buffers[0] != 0) {
-		glDeleteBuffers(ARRAY_SIZE_IN_ELEMENTS(m_buffers), m_buffers);
-	}
 	if (m_VAO != 0) {
 		glDeleteVertexArrays(1, &m_VAO);
 		m_VAO = 0;
+	}
+	if (m_VBO != 0) {
+		glDeleteBuffers(1, &m_VBO);
+		m_VBO = 0;
+	}
+
+	if (m_EBO != 0) {
+		glDeleteBuffers(1, &m_EBO);
+		m_EBO = 0;
+	}
+	if (m_FaceNormalsVBO != 0) {
+		glDeleteBuffers(1, &m_FaceNormalsVBO);
+		m_FaceNormalsVBO = 0;
+	}
+
+	if (m_FaceNormalsVAO != 0) {
+		glDeleteVertexArrays(1, &m_FaceNormalsVAO);
+		m_FaceNormalsVAO = 0;
+	}
+
+	if (m_VertexNormalsVBO != 0) {
+		glDeleteBuffers(1, &m_VertexNormalsVBO);
+		m_VertexNormalsVBO = 0;
+	}
+
+	if (m_VertexNormalsVAO != 0) {
+		glDeleteVertexArrays(1, &m_VertexNormalsVAO);
+		m_VertexNormalsVAO = 0;
 	}
 }
 
