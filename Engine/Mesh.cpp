@@ -24,6 +24,27 @@
 #define TEX_COORD_LOCATION 1
 #define NORMAL_LOCATION 2
 
+void VertexLayout::SetLayout(VertexLayoutType type) {
+	this->type = type;
+
+	attributes.clear();
+	stride = 0;
+
+	attributes.emplace_back(0, 3, stride);
+	stride += 3 * sizeof(float);
+
+	if (type == VertexLayoutType::PosN ||
+		type == VertexLayoutType::PosNUV) {
+		attributes.emplace_back(1, 3, stride);
+		stride += 3 * sizeof(float);
+	}
+
+	if (type == VertexLayoutType::PosNUV) {
+		attributes.emplace_back(2, 2, stride);
+		stride += 2 * sizeof(float);
+	}
+}
+
 Mesh::~Mesh() {
 	//Clear();
 }

@@ -67,14 +67,11 @@ struct VertexAttribute {
 };
 
 struct VertexLayout {
-	VertexLayoutType type;
+	VertexLayoutType type = VertexLayoutType::Pos;
 	std::vector<VertexAttribute> attributes;
-	unsigned int stride;
-
-	VertexLayout() : type(VertexLayoutType::Pos), stride(0) {}
+	unsigned int stride = 0;
 
 	void SetLayout(VertexLayoutType type);
-	void EnableAttributes() const;
 };
 class Mesh {
 public:
@@ -109,6 +106,6 @@ public:
 	GLuint m_VertexNormalsVBO = 0;
 
 	void PopulateVertexNormalBuffers();
-private:
+
 	VertexLayout m_vertexLayout;
 };
