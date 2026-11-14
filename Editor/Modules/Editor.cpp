@@ -426,17 +426,26 @@ bool Editor::PostUpdate() {
         }
         ImGui::End();
     }
+    //Hierarchy
     if (editorSettings.showHierarchy) {
         if (ImGui::Begin("Hierarchy")) {
             ShowGameObjectHierarchy(App::GetInstance().scene->GetRootGameObject());
         }
-        if (pendingChild && pendingParent) {
-            ReparentGameObject(pendingChild, pendingParent);
-            pendingChild = nullptr;
-            pendingParent = nullptr;
+        if (pendingReparentChild && pendingReparentParent) {
+            ReparentGameObject(pendingReparentChild, pendingReparentParent);
+            pendingReparentChild = nullptr;
+            pendingReparentParent = nullptr;
+        }
+        if (pendingToDelete) {
+            if (pendingToDelete == App::GetInstance().scene->GetSelectedGameObject()) {
+                App::GetInstance().scene->SetSelectedGameObject(nullptr);
+            }
+            DeleteGameObject(pendingToDelete);
+            pendingToDelete = nullptr;
         }
         ImGui::End();
     }
+
     //Inspector window
     if (editorSettings.showInspector) {
         if (ImGui::Begin("Inspector")) {
@@ -696,8 +705,8 @@ void Editor::HandleDragDrop(GameObject* gameObject) {
 
             if (droppedObject != gameObject) {
                 if (!gameObject->IsDescendantOf(droppedObject)) {
-                    pendingChild = droppedObject;
-                    pendingParent = gameObject;
+                    pendingReparentChild = droppedObject;
+                    pendingReparentParent = gameObject;
                 }
             }
         }
@@ -726,6 +735,14 @@ void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
         App::GetInstance().scene->SetSelectedGameObject(gameObject);
     }
 
+    if(ImGui::BeginPopupContextItem()) {
+        if (ImGui::Button("Delete")) {
+            pendingToDelete = gameObject;
+        }
+
+        ImGui::End();
+    }
+
     HandleDragDrop(gameObject);
 
     if (open && gameObject->HasChildren()) {
@@ -745,6 +762,19 @@ void Editor::ReparentGameObject(GameObject* gameObject, GameObject* parent) {
     }
     gameObject->parent = parent;
     gameObject->parent->AddChild(gameObject);
+}
+
+void Editor::DeleteGameObject(GameObject* gameObject) {
+    if (!gameObject->parent) {
+        return; //delete root?
+    }
+    gameObject->parent->RemoveChild(gameObject);
+    for (auto child : gameObject->children) {
+        child->parent = gameObject->parent;
+        gameObject->parent->AddChild(child);
+    }
+        
+    delete gameObject;
 }
 
 void Editor::ProcessDropFile(const std::string fileFullPath) {

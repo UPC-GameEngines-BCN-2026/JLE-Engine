@@ -57,7 +57,7 @@ private:
     //for showing in the Hierarchy
     void ShowGameObjectHierarchy(GameObject* node);
 
-    void DeleteGameObject();
+    void DeleteGameObject(GameObject* gameObject);
     void ReparentGameObject(GameObject* gameObject, GameObject* parent);
     void HandleDragDrop(GameObject* gameObject);
 
@@ -121,6 +121,7 @@ private:
     EditorSettings editorSettings;
 
     //Hierarchy
-    GameObject* pendingChild = nullptr;
-    GameObject* pendingParent = nullptr;
+    GameObject* pendingReparentChild = nullptr;
+    GameObject* pendingReparentParent = nullptr;
+    GameObject* pendingToDelete = nullptr;
 };
