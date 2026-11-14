@@ -29,20 +29,24 @@ public:
 
 	std::string GetID() { return this->id; }
 public:
-	Component* GetComponent(ComponentType type);
+	Component* GetComponent(const ComponentType& type);
 	void GetAllGameObjects(std::vector<GameObject*>& vec); //call only with the rootGameObject
 
 	bool HasChildren() { return !children.empty(); }
+	void AddChild(GameObject* gameObject);
+	void RemoveChild(GameObject* gameObject);
+
+	bool IsDescendantOf(GameObject* ancestor);
 
 	std::string name = "GameObject";
 	bool active = true;
 
 	std::vector<std::unique_ptr<Component>> components;
 
-	std::vector<std::unique_ptr<GameObject>> children;
+	std::vector<GameObject*> children;
 	GameObject* parent = nullptr;
 
 private:
 	std::string id = "0";
-	Component& CreateComponent(ComponentType type);
+	Component& CreateComponent(const ComponentType& type);
 };
