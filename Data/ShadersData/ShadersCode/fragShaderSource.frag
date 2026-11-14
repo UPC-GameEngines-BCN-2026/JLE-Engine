@@ -10,5 +10,10 @@ out vec4 FragColor;
 
 void main()
 {
-   FragColor = vec4(vertexColor, 1.0f) * texture(tex, TexCoord) + vec4(isOutline, isOutline, isOutline, isOutline);
+   vec4 texColor = texture(tex, TexCoord);
+   if (texColor.a < 0.5) {
+        discard;
+   }
+    FragColor = vec4(vertexColor, 1.0) * texColor;
+    FragColor.rgb += vec3(isOutline, isOutline, isOutline);
 }
