@@ -16,6 +16,7 @@
 #include "../Engine/Modules/Input.h"
 #include "../Engine/Modules/Scene.h"
 #include "../Engine/Modules/Camera.h"
+#include "../Engine/Modules/ShaderManager.h"
 
 App::App() {
 	std::cout << "adding modules-----------" << std::endl;
@@ -32,6 +33,7 @@ App::App() {
 	render = std::make_shared<Render>();
 	scene = std::make_shared<Scene>();
 	camera = std::make_shared<Camera>();
+	shaderManager = std::make_shared<ShaderManager>();
 
 	//add the modules in the list
 	//App Modules
@@ -40,6 +42,8 @@ App::App() {
 	AddModule(std::static_pointer_cast<Module>(camera));
 
 	//Scene
+	
+	AddModule(std::static_pointer_cast<Module>(shaderManager));
 	AddModule(std::static_pointer_cast<Module>(scene));
 		//Render always last
 	AddModule(std::static_pointer_cast<Module>(render));
@@ -47,6 +51,7 @@ App::App() {
 	AddModule(std::static_pointer_cast<Module>(modelLoader));
 	AddModule(std::static_pointer_cast<Module>(textureLoader));
 	AddModule(std::static_pointer_cast<Module>(importer));
+	
 
 }
 

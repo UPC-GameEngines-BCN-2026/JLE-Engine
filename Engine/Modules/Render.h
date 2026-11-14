@@ -25,7 +25,7 @@
 #include "ImGuizmo.h"
 
 // Shaders
-#include "../Shaders/ShaderManager.h"
+#include "../Modules/ShaderManager.h"
 
 class MeshComponent;
 class Grid;
@@ -46,6 +46,8 @@ public:
 
     // Called before render is available
     bool Awake();
+
+    bool Start();
 
     // Called each loop iteration
     bool Update();
