@@ -38,7 +38,7 @@ void Scene::AddGameObject(GameObject* gameObject)
 		rootGameObject = gameObject;
 		return;
 	}
-	rootGameObject->children.emplace_back(gameObject);
+	rootGameObject->AddChild(gameObject);
 	gameObject->parent = rootGameObject;
 }
 

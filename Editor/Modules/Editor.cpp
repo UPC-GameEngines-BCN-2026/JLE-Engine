@@ -429,8 +429,22 @@ bool Editor::PostUpdate() {
     //Hierarchy
     if (editorSettings.showHierarchy) {
         if (ImGui::Begin("Hierarchy")) {
+            if (ImGui::BeginPopupContextItem()) {
+                if (ImGui::Button("Add empty")) {
+                    GameObject* newGameObject = new GameObject();
+                    newGameObject->name = "Empty";
+                    newGameObject->CreateComponents({ ComponentType::TRANSFORM });
+                    pendingToAdd = newGameObject;
+                }
+
+                ImGui::EndPopup();
+            }
+
             ShowGameObjectHierarchy(App::GetInstance().scene->GetRootGameObject());
+            
+            ImGui::End();
         }
+
         if (pendingReparentChild && pendingReparentParent) {
             ReparentGameObject(pendingReparentChild, pendingReparentParent);
             pendingReparentChild = nullptr;
@@ -443,7 +457,15 @@ bool Editor::PostUpdate() {
             DeleteGameObject(pendingToDelete);
             pendingToDelete = nullptr;
         }
-        ImGui::End();
+        if (pendingToAdd) {
+            App::GetInstance().scene->AddGameObject(pendingToAdd);
+            pendingToAdd = nullptr;
+        }
+        if (pendingToAddChild) {
+            pendingToAddChildTo->AddChild(pendingToAddChild);
+            pendingToAddChild = nullptr;
+            pendingToAddChildTo = nullptr;
+        }
     }
 
     //Inspector window
@@ -738,15 +760,24 @@ void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
     if(ImGui::BeginPopupContextItem()) {
         if (ImGui::Button("Delete")) {
             pendingToDelete = gameObject;
+            ImGui::CloseCurrentPopup();
+        }
+        if (ImGui::Button("Create children")) { 
+            GameObject* newGameObject = new GameObject();
+            newGameObject->name = "Empty children";
+            newGameObject->CreateComponents({ ComponentType::TRANSFORM });
+            pendingToAddChild = newGameObject;
+            pendingToAddChildTo = gameObject;
+            ImGui::CloseCurrentPopup();
         }
 
-        ImGui::End();
+        ImGui::EndPopup();
     }
 
     HandleDragDrop(gameObject);
 
     if (open && gameObject->HasChildren()) {
-        for (auto* child : gameObject->children) {
+        for (auto child : gameObject->GetChildren()) {
             ShowGameObjectHierarchy(child);
         }
 
@@ -769,7 +800,7 @@ void Editor::DeleteGameObject(GameObject* gameObject) {
         return; //delete root?
     }
     gameObject->parent->RemoveChild(gameObject);
-    for (auto child : gameObject->children) {
+    for (auto child : gameObject->GetChildren()) {
         child->parent = gameObject->parent;
         gameObject->parent->AddChild(child);
     }

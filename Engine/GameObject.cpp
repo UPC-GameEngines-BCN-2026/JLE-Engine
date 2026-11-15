@@ -109,6 +109,7 @@ void GameObject::GetAllGameObjects(std::vector<GameObject*>& vec) {
 void GameObject::AddChild(GameObject* gameObject)
 {
 	children.emplace_back(gameObject);
+	gameObject->parent = this;
 }
 
 void GameObject::RemoveChild(GameObject* gameObject)
