@@ -8,6 +8,7 @@ enum class ComponentType{
 	MESH,
 	TRANSFORM,
 	MATERIAL,
+	CAMERA,
 };
 
 class Component {
