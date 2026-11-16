@@ -95,7 +95,7 @@ bool Scene::Start() {
 	auto* transformComponent1 = static_cast<TransformComponent*>(newGameObject->GetComponent(ComponentType::TRANSFORM));
 	auto* materialComponent1 = static_cast<MaterialComponent*>(newGameObject->GetComponent(ComponentType::MATERIAL));
 
-	meshComponent1->mesh = App::GetInstance().modelLoader->LoadMesh("Data/lash.fbx");
+	meshComponent1->mesh = App::GetInstance().modelLoader->LoadMesh("Data/lash.fbx",*newGameObject);
 	meshComponent1->SetData(*meshComponent1);
 	transformComponent1->position = { -10,0,0 };
 	materialComponent1->m_Textures = App::GetInstance().textureLoader->InitMaterials("Data/lash.fbx", materialComponent1->hasTexture);

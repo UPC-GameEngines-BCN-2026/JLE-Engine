@@ -1,6 +1,7 @@
 #pragma once
 #include "../../Engine/Module.h"
 #include "../../Engine/Mesh.h"
+#include "../../Engine/GameObject.h"
 #include "glm/glm.hpp"
 class Mesh;
 /// <summary>
@@ -12,7 +13,7 @@ public:
 
 	~ModelLoader();
 
-	Mesh LoadMesh(const std::string& filename);
+	Mesh LoadMesh(const std::string& filename, GameObject& obj);
 
 	Mesh LoadPrimitive(const std::vector<float>& vertices, const std::vector<int>& indices);
 
