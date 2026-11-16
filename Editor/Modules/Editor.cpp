@@ -527,7 +527,9 @@ bool Editor::PostUpdate() {
                         ImGui::Checkbox("Show Face Normals", &meshComponent->showFaceNormals);
                     }
                     else {
-                        ImGui::Text("No mesh");
+                        if (ImGui::Button("Create mesh component")) {
+                            selectedObject->CreateComponents({ ComponentType::MESH });
+                        }
                     }
                 }
 
@@ -567,7 +569,9 @@ bool Editor::PostUpdate() {
                         }
                     }
                     else {
-                        ImGui::Text("No material");
+                        if (ImGui::Button("Create material component")) {
+                            selectedObject->CreateComponents({ ComponentType::MATERIAL });
+                        }
                     }
                 }
 
