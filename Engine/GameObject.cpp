@@ -3,6 +3,7 @@
 #include "../Engine/Components/MaterialComponent.h"
 #include "../Engine/Components/MeshComponent.h"
 #include "../Engine/Components/TransformComponent.h"
+#include "../Engine/Components/CameraComponent.h"
 #include "uuid.h"
 
 // ImGui
@@ -50,6 +51,11 @@ Component& GameObject::CreateComponent(ComponentType type) {
 		case ComponentType::TRANSFORM:
 		{
 			component = std::make_unique<TransformComponent>(this);
+			break;
+		}
+		case ComponentType::CAMERA:
+		{
+			component = std::make_unique<CameraComponent>(this);
 			break;
 		}
 	}

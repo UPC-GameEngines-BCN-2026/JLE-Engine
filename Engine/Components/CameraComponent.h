@@ -7,8 +7,8 @@ class TransformComponent;
 
 class CameraComponent : public Component {
 public:
-	CameraComponent() { type = ComponentType::TRANSFORM; }
-	CameraComponent(GameObject* owner) { this->owner = owner; type = ComponentType::TRANSFORM; }
+	CameraComponent() { type = ComponentType::CAMERA; }
+	CameraComponent(GameObject* owner) { this->owner = owner; type = ComponentType::CAMERA; }
 	~CameraComponent() {}
 
 	void Enable() { active = true; }
