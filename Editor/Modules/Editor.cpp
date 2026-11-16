@@ -711,7 +711,8 @@ void Editor::ShowGameObjectHierarchy(GameObject* gameObject)
 void Editor::ProcessDropFile(const std::string fileFullPath) {
     std::filesystem::path fileName = fileFullPath;
     if (fileName.extension() == ".fbx" ||
-        fileName.extension() == ".obj") {
+        fileName.extension() == ".obj" ||
+        fileName.extension() == ".FBX") {
 
         LOG("Loading 3D Model: " + fileName.filename().string());
         auto newGameObject = std::make_unique<GameObject>();

@@ -28,6 +28,7 @@ public:
 	void RenderVertexNormals();
 
 	std::string GetID() { return this->id; }
+	void SetParent(GameObject* p) { if (parent) parent = nullptr; parent = p; }
 public:
 	Component* GetComponent(ComponentType type);
 	void GetAllGameObjects(std::vector<GameObject*>& vec); //call only with the rootGameObject

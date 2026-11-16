@@ -253,3 +253,8 @@ std::vector<float> ModelLoader::PutAllStridesIntoOneVector(const Mesh& mesh) {
 	}
 	return ret;
 }
+void DELETE(const aiScene* pScene) {
+	pScene->mMeshes[0]->mName;
+	float AABBmx = pScene->mMeshes[0]->mAABB.mMax.x;
+	pScene->mRootNode->mChildren[0]->mMeshes;
+}
