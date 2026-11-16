@@ -31,6 +31,7 @@ private:
 
 	void PopulateBuffers(Mesh& mesh);
 
+	std::vector<float> PutAllStridesIntoOneVector(const Mesh& mesh);
 private:
 	//FaceNormal
 	FaceNormal GetNormal(const glm::vec3& A, const glm::vec3 B, const glm::vec3 C);

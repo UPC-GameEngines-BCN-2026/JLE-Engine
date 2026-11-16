@@ -52,33 +52,37 @@ struct FaceNormal {
 		this->length = length;
 	}
 };
+enum class VertexLayoutType {
+	Pos,
+	PosN,
+	PosNUV
+};
 
+struct VertexAttribute {
+	unsigned int index = 0;
+	unsigned int numComponents = 0;
+	size_t offset = 0;
+
+	VertexAttribute(unsigned int index, unsigned int numComponents, size_t offset) : index(index), numComponents(numComponents), offset(offset) {}
+};
+
+struct VertexLayout {
+	VertexLayoutType type = VertexLayoutType::Pos;
+	std::vector<VertexAttribute> attributes;
+	unsigned int stride = 0;
+
+	void SetLayout(VertexLayoutType type);
+};
 class Mesh {
 public:
 	Mesh() {};
 	~Mesh();
-
-	//WorldTrans& GetWorldTransform(){ return m_worldTransform; }
 
 	void Clear();
 public:
 	GLuint m_VAO = 0;
 	GLuint m_VBO = 0;
 	GLuint m_EBO = 0;
-
-	enum Buffer_Type {
-		INDEX_BUFFER = 0,
-		POS_VB = 1,
-		TEXCOORD_VB = 2,
-		NORMAL_VB = 3,
-		WVP_MAT_VB = 4,
-		WORLD_MAT_VB = 5,
-		NUM_BUFFERS = 6
-	};
-
-	//WorldTrans m_worldTransform;
-	
-	GLuint m_buffers[NUM_BUFFERS] = { 0 };
 
 	std::vector<MeshEntry> m_Meshes;
 
@@ -96,10 +100,12 @@ public:
 	void PopulateFaceNormalsBuffers();
 
 	//vertex normals
-	std::vector<glm::vec3> m_vertexNormals; //vertex normals loaded with Assimp
+	std::vector<glm::vec3> m_vertexNormals;
 
 	GLuint m_VertexNormalsVAO = 0;
 	GLuint m_VertexNormalsVBO = 0;
 
 	void PopulateVertexNormalBuffers();
+
+	VertexLayout m_vertexLayout;
 };

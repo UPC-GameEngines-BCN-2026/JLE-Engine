@@ -33,15 +33,23 @@ Mesh ModelLoader::LoadMesh(const std::string& filename) {
 
 	glBindVertexArray(newMesh.m_VAO);
 
-	glGenBuffers(ARRAY_SIZE_IN_ELEMENTS(newMesh.m_buffers), newMesh.m_buffers);
-
 	bool ret = false;
 	Assimp::Importer importer;
 
 	//search for model and texture
 	const aiScene* pScene = importer.ReadFile(filename.c_str(), ASSIMP_LOAD_FLAGS);
-
+	
 	if (pScene) {
+		const aiMesh* paiMesh = pScene->mMeshes[0];
+		if (paiMesh->HasNormals() && paiMesh->HasTextureCoords(0)) {
+			newMesh.m_vertexLayout.SetLayout(VertexLayoutType::PosNUV);
+		}
+		else if (paiMesh->HasNormals()) {
+			newMesh.m_vertexLayout.SetLayout(VertexLayoutType::PosN);
+		}
+		else {
+			newMesh.m_vertexLayout.SetLayout(VertexLayoutType::Pos);
+		}
 		ret = InitFromScene(newMesh, pScene, filename);
 	}
 	else {
@@ -112,7 +120,6 @@ bool ModelLoader::InitFromScene(Mesh& mesh, const aiScene* pScene, const std::st
 	InitAllMeshes(mesh, pScene);
 
 	PopulateBuffers(mesh);
-
 	return true;
 }
 
@@ -167,23 +174,20 @@ void ModelLoader::InitSingleMesh(Mesh& mesh, const aiMesh* paiMesh) {
 }
 
 void ModelLoader::PopulateBuffers(Mesh& mesh) {
-	glBindBuffer(GL_ARRAY_BUFFER, mesh.m_buffers[mesh.Buffer_Type::POS_VB]);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(mesh.m_Positions[0]) * mesh.m_Positions.size(), mesh.m_Positions.data(), GL_STATIC_DRAW);
+	std::vector<float> allVerticesData = PutAllStridesIntoOneVector(mesh);
+	glBindVertexArray(mesh.m_VAO);
+	glBindBuffer(GL_ARRAY_BUFFER, mesh.m_VBO);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(allVerticesData[0]) * allVerticesData.size(), allVerticesData.data(), GL_STATIC_DRAW);
 
-	glEnableVertexAttribArray(0);
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 0, (void*)0);
-
-	glDisableVertexAttribArray(1);
-	glVertexAttrib3f(1, 1.0f, 1.0f, 1.0f);
-
-	glBindBuffer(GL_ARRAY_BUFFER, mesh.m_buffers[mesh.Buffer_Type::TEXCOORD_VB]);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(mesh.m_TextCoords[0]) * mesh.m_TextCoords.size(), mesh.m_TextCoords.data(), GL_STATIC_DRAW);
-
-	glEnableVertexAttribArray(2);
-	glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 0, (void*)0);
-
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.m_buffers[mesh.Buffer_Type::INDEX_BUFFER]);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.m_EBO);
 	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(mesh.m_Indices[0]) * mesh.m_Indices.size(), mesh.m_Indices.data(), GL_STATIC_DRAW);
+	
+	for (auto& attribute : mesh.m_vertexLayout.attributes) {
+		glEnableVertexAttribArray(attribute.index);
+		glVertexAttribPointer(attribute.index, attribute.numComponents, GL_FLOAT, GL_FALSE, mesh.m_vertexLayout.stride, (void*)attribute.offset);
+	}
+	glBindVertexArray(0);
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
 }
 
 
@@ -227,4 +231,25 @@ void ModelLoader::LoadFaceNormals(Mesh& mesh)
 			mesh.m_triangleNormals.emplace_back(GetNormal(vertices[i1], vertices[i2], vertices[i3]));
 		}
 	}
+}
+
+std::vector<float> ModelLoader::PutAllStridesIntoOneVector(const Mesh& mesh) {
+	std::vector<float> ret;
+	ret.reserve(mesh.m_Positions.size() * (mesh.m_vertexLayout.stride / sizeof(float)));
+	for (unsigned int a = 0; a < mesh.m_Positions.size(); a++) {
+		ret.push_back(mesh.m_Positions[a].x);
+		ret.push_back(mesh.m_Positions[a].y);
+		ret.push_back(mesh.m_Positions[a].z);
+		if (mesh.m_vertexLayout.type == VertexLayoutType::PosN ||
+			mesh.m_vertexLayout.type == VertexLayoutType::PosNUV) {
+			ret.push_back(mesh.m_vertexNormals[a].x);
+			ret.push_back(mesh.m_vertexNormals[a].y);
+			ret.push_back(mesh.m_vertexNormals[a].z);
+		}
+		if (mesh.m_vertexLayout.type == VertexLayoutType::PosNUV) {
+			ret.push_back(mesh.m_TextCoords[a].x);
+			ret.push_back(mesh.m_TextCoords[a].y);
+		}
+	}
+	return ret;
 }
