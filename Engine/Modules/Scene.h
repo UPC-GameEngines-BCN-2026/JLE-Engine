@@ -25,6 +25,7 @@ public:
 	void SetSelectedGameObject(GameObject* newSelectedGameObject) { selectedGameObject = newSelectedGameObject; }
 
 	std::unique_ptr<GameObject> CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name = "Primitive");
+	std::unique_ptr<GameObject> CreateCamera(glm::vec3 position, std::string name);
 
 private:
 	std::unique_ptr<GameObject> rootGameObject;

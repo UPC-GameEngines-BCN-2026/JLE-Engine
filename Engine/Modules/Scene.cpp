@@ -68,6 +68,14 @@ std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::ve
 	return newGameObject;
 }
 
+std::unique_ptr<GameObject> Scene::CreateCamera(glm::vec3 position, std::string name) {
+	auto newGameObject = std::make_unique<GameObject>();
+	newGameObject->name = name;
+	newGameObject->CreateComponents({ ComponentType::TRANSFORM, ComponentType::CAMERA});
+
+	return newGameObject;
+}
+
 bool Scene::Awake() {
 	//parse scene jsons to load GameObjects
 	return true;
@@ -76,7 +84,7 @@ bool Scene::Awake() {
 bool Scene::Start() {
 
 	rootGameObject = std::make_unique<GameObject>();
-	rootGameObject->CreateComponents({ ComponentType::MESH, ComponentType::TRANSFORM, ComponentType::MATERIAL });
+	rootGameObject->CreateComponents({ ComponentType::MESH, ComponentType::TRANSFORM, ComponentType::MATERIAL});
 
 	auto* meshComponent = static_cast<MeshComponent*>(rootGameObject->GetComponent(ComponentType::MESH));
 	auto* transformComponent = static_cast<TransformComponent*>(rootGameObject->GetComponent(ComponentType::TRANSFORM));

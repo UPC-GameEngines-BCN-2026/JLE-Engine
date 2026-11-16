@@ -28,9 +28,12 @@ This is a game engine made for our Videogame engine course for 3D videogames.
 * \[Middle Mouse Button]: to pan the camera.
 
 #### Transform Controls:
-* \[W]: Translate Gizmo 
-* \[E]: Rotation Gizmo 
-* \[R]: Scale Gizmo 
+
+*(MUST HAVE GAME OBJECT SELECTED)*
+
+* \[W]: Translate Gizmo
+* \[E]: Rotation Gizmo
+* \[R]: Scale Gizmo
 
 #### Other Controls:
 

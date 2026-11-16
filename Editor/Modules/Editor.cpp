@@ -376,15 +376,21 @@ bool Editor::PostUpdate() {
 
         }
         if (ImGui::CollapsingHeader("Camera")) {
-            Camera& camera = *App::GetInstance().camera;
-            ImGui::SliderFloat("Movement Speed", &camera.movementSpeed, 0.1, 15.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
-            ImGui::SliderFloat("Mouse Sensitivity", &camera.sensitivity, 0.1, 2.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
-            ImGui::SliderFloat("Panning Sensitivity", &camera.panningSensitivity, 0.01, 1.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+            if (ImGui::Button("Create Camera")) {
+                App::GetInstance().scene->AddGameObject(App::GetInstance().scene->CreateCamera({ 0,0,0 }, "Camera"));
+                LOG("Camera created.\n");
+            }
+            if (ImGui::CollapsingHeader("Camera Movement Settings")) {
+                Camera& camera = *App::GetInstance().camera;
+                ImGui::SliderFloat("Movement Speed", &camera.movementSpeed, 0.1, 15.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                ImGui::SliderFloat("Mouse Sensitivity", &camera.sensitivity, 0.1, 2.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                ImGui::SliderFloat("Panning Sensitivity", &camera.panningSensitivity, 0.01, 1.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
 
-            if (ImGui::Button("Reset To Default Values")) {
-                camera.movementSpeed = 5.0f;
-                camera.sensitivity = 0.5f;
-                camera.panningSensitivity = 0.1f;
+                if (ImGui::Button("Reset To Default Values")) {
+                    camera.movementSpeed = 5.0f;
+                    camera.sensitivity = 0.5f;
+                    camera.panningSensitivity = 0.1f;
+                }
             }
         }
         if (ImGui::CollapsingHeader("Primitives")) {
@@ -442,9 +448,9 @@ bool Editor::PostUpdate() {
                 ImGui::Text("Name: %s", selectedObject->name.c_str());
                 auto* transform = static_cast<TransformComponent*>(selectedObject->GetComponent(ComponentType::TRANSFORM));
 
+                ImGui::Text("TRAMSFORM");
                 ImGui::SliderFloat("Transform Increments", &transformIncrements, 0.1, 5.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
 
-                ImGui::Text("TRAMSFORM");
                 ImGui::Text("");
                 //Position
                 ImGui::Text("Position");
@@ -462,7 +468,7 @@ bool Editor::PostUpdate() {
                 ImGui::Text("");
                 //Scale
                 ImGui::Text("Scale");
-                ImGui::DragFloat3("S", &transform->scale.x, transformIncrements);
+                ImGui::DragFloat3("S", &transform->scale.x, transformIncrements, 0.01f,9999.0f);
                 ImGui::Text("X: %f", transform->scale.x);
                 ImGui::Text("Y: %f", transform->scale.y);
                 ImGui::Text("Z: %f", transform->scale.z);
