@@ -15,6 +15,8 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+#include "../Components/MaterialComponent.h"
+
 #define ARRAY_SIZE_IN_ELEMENTS(a) (sizeof(a)/sizeof(a[0]))
 
 #define ASSIMP_LOAD_FLAGS (aiProcess_Triangulate | aiProcess_GenSmoothNormals | aiProcess_FlipUVs | aiProcess_JoinIdenticalVertices)
@@ -47,6 +49,26 @@ void VertexLayout::SetLayout(VertexLayoutType type) {
 
 Mesh::~Mesh() {
 	//Clear();
+}
+
+void Mesh::Render(MaterialComponent* materialComponent) {
+	glBindVertexArray(m_VAO);
+
+	for (unsigned int i = 0; i < m_Meshes.size(); i++) {
+		unsigned int materialIndex = m_Meshes[i].materialIndex;
+
+		if (materialIndex < materialComponent->m_Textures.size() && materialComponent->m_Textures[materialIndex]) {
+			materialComponent->m_Textures[materialIndex]->Bind(GL_TEXTURE0);
+		}
+
+		glDrawElementsBaseVertex(GL_TRIANGLES,
+			m_Meshes[i].numIndices,
+			GL_UNSIGNED_INT,
+			(void*)(sizeof(unsigned int) * m_Meshes[i].baseIndex),
+			m_Meshes[i].baseVertex
+		);
+
+	}
 }
 
 void Mesh::Clear() {

@@ -15,8 +15,6 @@
 //	class Octree
 //	{
 //		struct Node { //inside because of invisibility. No need for others to know about Node
-//			static const size_t CHILD_NODE_COUNT = 8;
-//
 //			const size_t CHILD_NODE_COUNT = 8;
 //			AABB aabb;
 //			std::vector<GameObject*> gameObjects;
@@ -43,15 +41,20 @@
 //		uint32_t m_maxObjectsPerNode;
 //
 //	private:
+//		void ClearInternal(Node* node);
+//
 //		void RenderDebugInternal(Node* node) const;
 //		void InsertInternal(Node* node, GameObject* gameObject, uint8_t depth);
-//		void CollectGameObjectsIntersectionWithRayInternal(/*data*/); //traverse the tree, then Ray AABB test: if passes -> add it in gameObject vector
+//		void RemoveInternal(Node* node, GameObject* gameObject);
+//		void CollectGameObjectsIntersectionWithRayInternal(Node* node, const glm::vec3& rayOrigin, const glm::vec3 rayDirection, GameObject* gameObject); //traverse the tree, then Ray AABB test: if passes -> add it in gameObject vector
 //	public:
-//		//add this to cpp
 //		Octree(const AABB& sceneAABB, uint8_t maxDepth, uint32_t maxObjectsPerNode);
+//
+//		void Clear();
 //
 //		void RenderDebug() const;
 //		void Insert(GameObject* gameObject);
-//		void CollectGameObjectsIntersectionWithRay(/*ray info*/);
+//		void Remove(GameObject* gameObject);
+//		void CollectGameObjectsIntersectionWithRay(glm::vec3 rayOrigin, glm::vec3 rayDirection, std::vector<GameObject*>& objects);
 //	};
 //}

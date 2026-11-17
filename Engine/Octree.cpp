@@ -6,6 +6,21 @@
 //	m_maxObjectsPerNode = maxObjectsPerNode;
 //}
 //
+//void Engine::Octree::Clear() {
+//	ClearInternal(m_root);
+//}
+//
+//void Engine::Octree::ClearInternal(Node* node)
+//{
+//	if (node == nullptr) return;
+//
+//	for (Node* child : node->children) {
+//		ClearInternal(child);
+//	}
+//
+//	delete node;
+//}
+//
 //void Engine::Octree::RenderDebug() const {
 //	RenderDebugInternal(m_root);
 //}
@@ -16,20 +31,14 @@
 //	//Mesh* mesh = GetAABBfromMesh(node->aabb);
 //	//mesh->Render();
 //
-//	for (Node* node : node->children) {
-//		RenderDebugInternal(node);
+//	for (Node* child : node->children) {
+//		RenderDebugInternal(child);
 //	}
 //}
 //
 //void Engine::Octree::Insert(GameObject* gameObject)
 //{
 //	InsertInternal(m_root, gameObject, 0);
-//}
-//
-//std::vector<GameObject*> Engine::Octree::CollectGameObjectsIntersectionWithRay()
-//{
-//	std::vector<GameObject*> gameObjects;
-//	CollectGameObjectsIntersectionWithRayInternal(m_root, /*ray info*/, gameObject);
 //}
 //
 //void Engine::Octree::InsertInternal(Node* node, GameObject* gameObject, uint8_t depth)
@@ -43,5 +52,34 @@
 //
 //}
 //
+//void Engine::Octree::Remove(GameObject* gameObject) {
+//	RemoveInternal(m_root,gameObject);
+//}
 //
+//void Engine::Octree::RemoveInternal(Node* node, GameObject* gameObject)
+//{
+//	if (node == nullptr) return;
 //
+//	auto it = std::find(node->gameObjects.begin(), node->gameObjects.end(), gameObject);
+//
+//	if (it != node->gameObjects.end()) {
+//		node->gameObjects.erase(it);
+//		return;
+//	}
+//
+//	for (Node* child : node->children) {
+//		RemoveInternal(child, gameObject);
+//	}
+//}
+//
+//void Engine::Octree::CollectGameObjectsIntersectionWithRay(glm::vec3 rayOrigin, glm::vec3 rayDirection, std::vector<GameObject*>& objects)
+//{
+//	for (auto gameObject : objects) {
+//		CollectGameObjectsIntersectionWithRayInternal(m_root, rayOrigin, rayDirection, gameObject);
+//	}
+//}
+//
+//void Engine::Octree::CollectGameObjectsIntersectionWithRayInternal(Node* node, const glm::vec3& rayOrigin, const glm::vec3 rayDirection, GameObject* gameObject)
+//{
+//
+//}

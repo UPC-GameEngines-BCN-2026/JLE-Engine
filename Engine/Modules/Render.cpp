@@ -163,28 +163,9 @@ bool Render::Update() {
             glBindTexture(GL_TEXTURE_2D, 0);
         }
 
-        // TODO?: sort elements and draw first the GameObjects that have opaque textures, then draw the transparent ones back to front (z depth)
-        glEnable(GL_BLEND);
         //Render GameObject---
-        glBindVertexArray(meshComponent->mesh.m_VAO);
-
-        for (unsigned int i = 0; i < meshComponent->mesh.m_Meshes.size(); i++) {
-            unsigned int materialIndex = meshComponent->mesh.m_Meshes[i].materialIndex;
-
-            if (materialIndex < materialComponent->m_Textures.size() && materialComponent->m_Textures[materialIndex]) {
-                materialComponent->m_Textures[materialIndex]->Bind(GL_TEXTURE0);
-            }
-
-            glDrawElementsBaseVertex(GL_TRIANGLES,
-                meshComponent->mesh.m_Meshes[i].numIndices,
-                GL_UNSIGNED_INT,
-                (void*)(sizeof(unsigned int) * meshComponent->mesh.m_Meshes[i].baseIndex),
-                meshComponent->mesh.m_Meshes[i].baseVertex
-            );
-
-        }
+        meshComponent->mesh.Render(materialComponent);
         //---
-        glDisable(GL_BLEND);
 
         glBindVertexArray(0);
         if (meshComponent->showFaceNormals) {
