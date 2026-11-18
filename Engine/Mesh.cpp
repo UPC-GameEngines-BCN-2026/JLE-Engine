@@ -57,8 +57,10 @@ void Mesh::Render(MaterialComponent* materialComponent) {
 	for (unsigned int i = 0; i < m_Meshes.size(); i++) {
 		unsigned int materialIndex = m_Meshes[i].materialIndex;
 
-		if (materialIndex < materialComponent->m_Textures.size() && materialComponent->m_Textures[materialIndex]) {
-			materialComponent->m_Textures[materialIndex]->Bind(GL_TEXTURE0);
+		if (materialComponent) {
+			if (materialIndex < materialComponent->m_Textures.size() && materialComponent->m_Textures[materialIndex]) {
+				materialComponent->m_Textures[materialIndex]->Bind(GL_TEXTURE0);
+			}
 		}
 
 		glDrawElementsBaseVertex(GL_TRIANGLES,

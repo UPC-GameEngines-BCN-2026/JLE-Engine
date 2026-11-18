@@ -8,6 +8,8 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+#include "AABB.h"
+
 class GameObject {
 public:
 	GameObject();
@@ -28,6 +30,10 @@ public:
 	void RenderVertexNormals();
 
 	std::string GetID() { return this->id; }
+
+	AABB GetAABB() { return aabb; }
+	void SetAABB(const AABB& aabb) { this->aabb = aabb; }
+
 public:
 	Component* GetComponent(const ComponentType& type);
 	void GetAllGameObjects(std::vector<GameObject*>& vec); //call only with the rootGameObject
@@ -52,4 +58,6 @@ private:
 
 	std::string id = "0";
 	Component& CreateComponent(const ComponentType& type);
+
+	AABB aabb;
 };
