@@ -10,7 +10,7 @@ namespace Engine
 	class Octree
 	{
 		struct Node { //inside because of invisibility. No need for others to know about Node
-			const size_t CHILD_NODE_COUNT = 8;
+			static constexpr size_t CHILD_NODE_COUNT = 8;
 			AABB aabb;
 			std::vector<GameObject*> gameObjects;
 			std::array<Node*, CHILD_NODE_COUNT> children;
