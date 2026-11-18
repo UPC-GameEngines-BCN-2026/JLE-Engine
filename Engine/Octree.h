@@ -39,9 +39,11 @@ namespace Engine
 		void ClearInternal(Node* node);
 
 		void RenderDebugInternal(Node* node) const;
+		void AABBDebugDraw(GameObject* gameObject);
 		void InsertInternal(Node* node, GameObject* gameObject, uint8_t depth);
 		void RemoveInternal(Node* node, GameObject* gameObject);
-		void CollectGameObjectsIntersectionWithRayInternal(Node* node, const glm::vec3& rayOrigin, const glm::vec3 rayDirection, GameObject* gameObject); //traverse the tree, then Ray AABB test: if passes -> add it in gameObject vector
+		void CollectGameObjectsIntersectionWithRayInternal(Node* node, const glm::vec3& rayOrigin, const glm::vec3 rayDirection, std::vector<GameObject*>& objects); //traverse the tree, then Ray AABB test: if passes -> add it in gameObject vector
+		bool RayCollidesAABB(const glm::vec3& rayOrigin, const glm::vec3& rayDirection, const glm::vec3& min, const glm::vec3& max);
 	public:
 		Octree(const AABB& sceneAABB, uint8_t maxDepth, uint32_t maxObjectsPerNode);
 

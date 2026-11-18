@@ -37,4 +37,10 @@ struct AABB {
 
 		return ret;
 	}
+
+	void GetMinMax(glm::vec3& min, glm::vec3& max) {
+		glm::vec3 halfSize = glm::abs(m_vec);
+		min = m_p - halfSize;
+		max = m_p + halfSize;
+	}
 };
