@@ -101,7 +101,7 @@ void Engine::Octree::Insert(GameObject* gameObject)
 	InsertInternal(m_root, gameObject, 0);
 }
 
-void Engine::Octree::InsertInternal(Node* node, GameObject* gameObject, uint8_t depth)
+void Engine::Octree::InsertInternal(Node* node, GameObject* gameObject, uint8_t depth) //if an object is inside multiple AABBs, add it to the parent
 {
 	if (depth > m_maxDepth) return;
 	//intersect node AABB with GameObject, if outside: return
@@ -183,4 +183,16 @@ bool Engine::Octree::RayCollidesAABB(const glm::vec3& rayOrigin, const glm::vec3
 	}
 
 	return tOut >= 0.f;
+}
+
+bool Engine::Octree::CheckAABBsIntersection(AABB& aabb1, AABB& aabb2)
+{
+	glm::vec3 min1, max1;
+	aabb1.GetMinMax(min1, max1);
+	glm::vec3 min2, max2;
+	aabb2.GetMinMax(min2, max2);
+
+	//
+
+	return false;
 }
