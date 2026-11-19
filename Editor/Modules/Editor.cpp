@@ -432,12 +432,48 @@ bool Editor::PostUpdate() {
         }
         ImGui::End();
     }
+    //Hierarchy
     if (editorSettings.showHierarchy) {
         if (ImGui::Begin("Hierarchy")) {
+            if (ImGui::BeginPopupContextItem()) {
+                if (ImGui::Button("Add empty")) {
+                    GameObject* newGameObject = new GameObject();
+                    newGameObject->name = "Empty";
+                    newGameObject->CreateComponents({ ComponentType::TRANSFORM });
+                    pendingToAdd = newGameObject;
+                }
+
+                ImGui::EndPopup();
+            }
+
             ShowGameObjectHierarchy(App::GetInstance().scene->GetRootGameObject());
+            
+            ImGui::End();
         }
-        ImGui::End();
+
+        if (pendingReparentChild && pendingReparentParent) {
+            ReparentGameObject(pendingReparentChild, pendingReparentParent);
+            pendingReparentChild = nullptr;
+            pendingReparentParent = nullptr;
+        }
+        if (pendingToDelete) {
+            if (pendingToDelete == App::GetInstance().scene->GetSelectedGameObject()) {
+                App::GetInstance().scene->SetSelectedGameObject(nullptr);
+            }
+            DeleteGameObject(pendingToDelete);
+            pendingToDelete = nullptr;
+        }
+        if (pendingToAdd) {
+            App::GetInstance().scene->AddGameObject(pendingToAdd);
+            pendingToAdd = nullptr;
+        }
+        if (pendingToAddChild) {
+            pendingToAddChildTo->AddChild(pendingToAddChild);
+            pendingToAddChild = nullptr;
+            pendingToAddChildTo = nullptr;
+        }
     }
+
     //Inspector window
     if (editorSettings.showInspector) {
         if (ImGui::Begin("Inspector")) {
@@ -451,6 +487,7 @@ bool Editor::PostUpdate() {
                 ImGui::Text("TRAMSFORM");
                 ImGui::SliderFloat("Transform Increments", &transformIncrements, 0.1, 5.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
 
+                ImGui::Text("TRANSFORM");
                 ImGui::Text("");
                 //Position
                 ImGui::Text("Position");
@@ -497,7 +534,9 @@ bool Editor::PostUpdate() {
                         ImGui::Checkbox("Show Face Normals", &meshComponent->showFaceNormals);
                     }
                     else {
-                        ImGui::Text("No mesh");
+                        if (ImGui::Button("Create mesh component")) {
+                            selectedObject->CreateComponents({ ComponentType::MESH });
+                        }
                     }
                 }
 
@@ -537,7 +576,9 @@ bool Editor::PostUpdate() {
                         }
                     }
                     else {
-                        ImGui::Text("No material");
+                        if (ImGui::Button("Create material component")) {
+                            selectedObject->CreateComponents({ ComponentType::MATERIAL });
+                        }
                     }
                 }
 
@@ -681,37 +722,101 @@ std::string Editor::GetCapsFromCpu(const cpu_features::X86Features& features) {
     return listOfFeatures;
 }
 
-void Editor::ShowGameObjectHierarchy(GameObject* gameObject)
-{
+void Editor::HandleDragDrop(GameObject* gameObject) {
+    if (ImGui::BeginDragDropSource()) {
+        GameObject* draggedObject = gameObject;
+
+        ImGui::SetDragDropPayload("GAMEOBJECT", &draggedObject, sizeof(GameObject*));
+        ImGui::Text("%s", gameObject->name.c_str());
+
+        ImGui::EndDragDropSource();
+    }
+
+    if (ImGui::BeginDragDropTarget()) {
+        if (const ImGuiPayload* payload = ImGui::AcceptDragDropPayload("GAMEOBJECT")) {
+            GameObject* droppedObject = *(GameObject**)payload->Data;
+
+            if (droppedObject != gameObject) {
+                if (!gameObject->IsDescendantOf(droppedObject)) {
+                    pendingReparentChild = droppedObject;
+                    pendingReparentParent = gameObject;
+                }
+            }
+        }
+
+        ImGui::EndDragDropTarget();
+    }
+}
+
+void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
     ImGui::PushID(gameObject);
 
     App::GetInstance().camera->orbitCentre = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM))->position;
 
+    ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_SpanAvailWidth;
+
     if (!gameObject->HasChildren()) {
-        if (ImGui::Selectable(gameObject->name.c_str(), gameObject == App::GetInstance().scene->GetSelectedGameObject())) {
-            App::GetInstance().scene->SetSelectedGameObject(gameObject);
-        }
+        flags |= ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen;
     }
-    else {
-        ImGuiTreeNodeFlags selected = ImGuiTreeNodeFlags_None;
-        if (gameObject == App::GetInstance().scene->GetSelectedGameObject()) {
-            selected = ImGuiTreeNodeFlags_Selected;
+    if (gameObject == App::GetInstance().scene->GetSelectedGameObject()) {
+        flags |= ImGuiTreeNodeFlags_Selected;
+    }
+
+    bool open = ImGui::TreeNodeEx(gameObject->name.c_str(), flags);
+
+    if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) {
+        App::GetInstance().scene->SetSelectedGameObject(gameObject);
+    }
+
+    if(ImGui::BeginPopupContextItem()) {
+        if (ImGui::Button("Delete")) {
+            pendingToDelete = gameObject;
+            ImGui::CloseCurrentPopup();
+        }
+        if (ImGui::Button("Create children")) { 
+            GameObject* newGameObject = new GameObject();
+            newGameObject->name = "Empty children";
+            newGameObject->CreateComponents({ ComponentType::TRANSFORM });
+            pendingToAddChild = newGameObject;
+            pendingToAddChildTo = gameObject;
+            ImGui::CloseCurrentPopup();
         }
 
-        if (ImGui::TreeNodeEx(gameObject->name.c_str(), selected)) {
-            if (ImGui::IsItemClicked()) {
-                App::GetInstance().scene->SetSelectedGameObject(gameObject);
-            }
+        ImGui::EndPopup();
+    }
 
-            for (auto& child : gameObject->children) {
-                ShowGameObjectHierarchy(child.get());
-            }
+    HandleDragDrop(gameObject);
 
-            ImGui::TreePop();
+    if (open && gameObject->HasChildren()) {
+        for (auto child : gameObject->GetChildren()) {
+            ShowGameObjectHierarchy(child);
         }
+
+        ImGui::TreePop();
     }
 
     ImGui::PopID();
+}
+
+void Editor::ReparentGameObject(GameObject* gameObject, GameObject* parent) {
+    if (gameObject->parent) {
+        gameObject->parent->RemoveChild(gameObject);
+    }
+    gameObject->parent = parent;
+    gameObject->parent->AddChild(gameObject);
+}
+
+void Editor::DeleteGameObject(GameObject* gameObject) {
+    if (!gameObject->parent) {
+        return; //delete root?
+    }
+    gameObject->parent->RemoveChild(gameObject);
+    for (auto child : gameObject->GetChildren()) {
+        child->parent = gameObject->parent;
+        gameObject->parent->AddChild(child);
+    }
+        
+    delete gameObject;
 }
 
 void Editor::ProcessDropFile(const std::string fileFullPath) {
@@ -720,7 +825,7 @@ void Editor::ProcessDropFile(const std::string fileFullPath) {
         fileName.extension() == ".obj") {
 
         LOG("Loading 3D Model: " + fileName.filename().string());
-        auto newGameObject = std::make_unique<GameObject>();
+        auto newGameObject = new GameObject();
         newGameObject->name = fileName.filename().string().substr(0, fileName.filename().string().size() - fileName.extension().string().size());
         newGameObject->CreateComponents({ ComponentType::MESH, ComponentType::TRANSFORM, ComponentType::MATERIAL });
 
@@ -735,7 +840,7 @@ void Editor::ProcessDropFile(const std::string fileFullPath) {
         if (!materialComponent->hasTexture) {
             App::GetInstance().textureLoader->ChangeTexture(materialComponent->m_Textures, 0, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
         }
-        App::GetInstance().scene->AddGameObject(std::move(newGameObject));
+        App::GetInstance().scene->AddGameObject(newGameObject);
     }
     else if (fileName.extension() == ".png" ||
         fileName.extension() == ".dds") {

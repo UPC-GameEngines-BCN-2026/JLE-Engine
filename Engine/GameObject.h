@@ -8,6 +8,8 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 
+#include "AABB.h"
+
 class GameObject {
 public:
 	GameObject();
@@ -28,21 +30,34 @@ public:
 	void RenderVertexNormals();
 
 	std::string GetID() { return this->id; }
+
+	AABB GetAABB() { return aabb; }
+	void SetAABB(const AABB& aabb) { this->aabb = aabb; }
+
 public:
-	Component* GetComponent(ComponentType type);
+	Component* GetComponent(const ComponentType& type);
 	void GetAllGameObjects(std::vector<GameObject*>& vec); //call only with the rootGameObject
 
+	std::vector<GameObject*> GetChildren() { return children; }
 	bool HasChildren() { return !children.empty(); }
+	void AddChild(GameObject* gameObject);
+	void RemoveChild(GameObject* gameObject);
+
+	bool IsDescendantOf(GameObject* ancestor);
 
 	std::string name = "GameObject";
 	bool active = true;
 
-	std::vector<std::unique_ptr<Component>> components;
-
-	std::vector<std::unique_ptr<GameObject>> children;
+	
 	GameObject* parent = nullptr;
 
 private:
+	std::vector<std::unique_ptr<Component>> components;
+	
+	std::vector<GameObject*> children;
+
 	std::string id = "0";
-	Component& CreateComponent(ComponentType type);
+	Component& CreateComponent(const ComponentType& type);
+
+	AABB aabb;
 };

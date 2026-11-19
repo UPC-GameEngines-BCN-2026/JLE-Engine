@@ -57,6 +57,10 @@ private:
     //for showing in the Hierarchy
     void ShowGameObjectHierarchy(GameObject* node);
 
+    void DeleteGameObject(GameObject* gameObject);
+    void ReparentGameObject(GameObject* gameObject, GameObject* parent);
+    void HandleDragDrop(GameObject* gameObject);
+
     //Process dropfile
     void ProcessDropFile(const std::string fileFullPath);
 
@@ -115,4 +119,12 @@ private:
 
     //EditorSettings
     EditorSettings editorSettings;
+
+    //Hierarchy
+    GameObject* pendingReparentChild = nullptr;
+    GameObject* pendingReparentParent = nullptr;
+    GameObject* pendingToDelete = nullptr;
+    GameObject* pendingToAdd = nullptr;
+    GameObject* pendingToAddChild = nullptr;
+    GameObject* pendingToAddChildTo = nullptr;
 };

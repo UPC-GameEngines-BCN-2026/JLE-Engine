@@ -32,17 +32,18 @@ std::vector<GameObject*> Scene::GetGameObjects()
 	return ret;
 }
 
-void Scene::AddGameObject(std::unique_ptr<GameObject> gameObject)
+void Scene::AddGameObject(GameObject* gameObject)
 {
 	if (!rootGameObject) {
-		rootGameObject = std::move(gameObject);
+		rootGameObject = gameObject;
 		return;
 	}
-	rootGameObject->children.emplace_back(std::move(gameObject));
+	rootGameObject->AddChild(gameObject);
+	gameObject->parent = rootGameObject;
 }
 
-std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
-	auto newGameObject = std::make_unique<GameObject>();
+GameObject* Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
+	auto newGameObject = new GameObject();
 	newGameObject->name = name;
 	newGameObject->CreateComponents({ ComponentType::TRANSFORM, ComponentType::MESH, ComponentType::MATERIAL });
 
@@ -82,9 +83,9 @@ bool Scene::Awake() {
 }
 
 bool Scene::Start() {
-
-	rootGameObject = std::make_unique<GameObject>();
-	rootGameObject->CreateComponents({ ComponentType::MESH, ComponentType::TRANSFORM, ComponentType::MATERIAL});
+	//Baker house
+	rootGameObject = new GameObject();
+	rootGameObject->CreateComponents({ ComponentType::MESH, ComponentType::TRANSFORM, ComponentType::MATERIAL });
 
 	auto* meshComponent = static_cast<MeshComponent*>(rootGameObject->GetComponent(ComponentType::MESH));
 	auto* transformComponent = static_cast<TransformComponent*>(rootGameObject->GetComponent(ComponentType::TRANSFORM));
@@ -95,7 +96,8 @@ bool Scene::Start() {
 	transformComponent->position = { 0,0,0 };
 	materialComponent->m_Textures = App::GetInstance().textureLoader->InitMaterials("Data/BakerHouse.fbx", materialComponent->hasTexture);
 
-	auto newGameObject = std::make_unique<GameObject>();
+	//Lash
+	auto newGameObject = new GameObject();
 	newGameObject->name = "Lash";
 	newGameObject->CreateComponents({ ComponentType::MESH, ComponentType::TRANSFORM, ComponentType::MATERIAL });
 
@@ -110,9 +112,10 @@ bool Scene::Start() {
 	if (!materialComponent1->hasTexture) {
 		App::GetInstance().textureLoader->ChangeTexture(materialComponent1->m_Textures, 0, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent1->hasTexture);
 	}
-	App::GetInstance().scene->AddGameObject(std::move(newGameObject));
+	App::GetInstance().scene->AddGameObject(newGameObject);
 
-	auto newGameObject2 = std::make_unique<GameObject>();
+	//Sr China
+	auto newGameObject2 = new GameObject();
 	newGameObject2->name = "Sr. China";
 	newGameObject2->CreateComponents({ ComponentType::MESH, ComponentType::TRANSFORM, ComponentType::MATERIAL });
 
@@ -127,8 +130,9 @@ bool Scene::Start() {
 	if (!materialComponent2->hasTexture) {
 		App::GetInstance().textureLoader->ChangeTexture(materialComponent2->m_Textures, 0, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent2->hasTexture);
 	}
-	App::GetInstance().scene->AddGameObject(std::move(newGameObject2));
+	App::GetInstance().scene->AddGameObject(newGameObject2);
 	App::GetInstance().importer->ImportMeshToCustomFile(meshComponent2->mesh, "Sr.China");
+
 	return true;
 }
 

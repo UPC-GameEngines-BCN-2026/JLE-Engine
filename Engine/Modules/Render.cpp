@@ -148,7 +148,9 @@ bool Render::Update() {
         auto* materialComponent = static_cast<MaterialComponent*>(gameObject->GetComponent(ComponentType::MATERIAL));
         if (!transformComponent || !meshComponent || !materialComponent) continue; // core Components that need to exist. We can change this.
 
-        glUseProgram(materialComponent->GetShaderProgram().program);
+        GLuint program = materialComponent->GetShaderProgram().program;
+        glUseProgram(program);
+        glUniform1f(glGetUniformLocation(program, "isOutline"), 0.0f);
 
         glm::mat4 mvp = projectionMatrix * viewMatrix * transformComponent->modelMat;
         glUniformMatrix4fv(modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(mvp));
@@ -162,23 +164,7 @@ bool Render::Update() {
         }
 
         //Render GameObject---
-        glBindVertexArray(meshComponent->mesh.m_VAO);
-
-        for (unsigned int i = 0; i < meshComponent->mesh.m_Meshes.size(); i++) {
-            unsigned int materialIndex = meshComponent->mesh.m_Meshes[i].materialIndex;
-
-            if (materialIndex < materialComponent->m_Textures.size() && materialComponent->m_Textures[materialIndex]) {
-                materialComponent->m_Textures[materialIndex]->Bind(GL_TEXTURE0);
-            }
-
-            glDrawElementsBaseVertex(GL_TRIANGLES,
-                meshComponent->mesh.m_Meshes[i].numIndices,
-                GL_UNSIGNED_INT,
-                (void*)(sizeof(unsigned int) * meshComponent->mesh.m_Meshes[i].baseIndex),
-                meshComponent->mesh.m_Meshes[i].baseVertex
-            );
-
-        }
+        meshComponent->mesh.Render(materialComponent);
         //---
 
         glBindVertexArray(0);
