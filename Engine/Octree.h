@@ -32,8 +32,8 @@ namespace Engine
  		};
 
 		Node* m_root;
-		uint8_t m_maxDepth;
-		uint32_t m_maxObjectsPerNode;
+		uint8_t m_maxDepth = 20;
+		uint32_t m_maxObjectsPerNode = 5;
 
 	private:
 		void ClearInternal(Node* node);
@@ -44,7 +44,7 @@ namespace Engine
 		void RemoveInternal(Node* node, GameObject* gameObject);
 		void CollectGameObjectsIntersectionWithRayInternal(Node* node, const glm::vec3& rayOrigin, const glm::vec3 rayDirection, std::vector<GameObject*>& objects); //traverse the tree, then Ray AABB test: if passes -> add it in gameObject vector
 		bool RayCollidesAABB(const glm::vec3& rayOrigin, const glm::vec3& rayDirection, const glm::vec3& min, const glm::vec3& max);
-		bool CheckAABBsIntersection(AABB& aabb1, AABB& aabb2);
+		bool AABBsIntersect(const AABB& aabb1, const AABB& aabb2);
 	public:
 		Octree(const AABB& sceneAABB, uint8_t maxDepth, uint32_t maxObjectsPerNode);
 
