@@ -101,11 +101,11 @@ void Engine::Octree::Insert(GameObject* gameObject)
 	InsertInternal(m_root, gameObject, 0);
 }
 
-void Engine::Octree::InsertInternal(Node* node, GameObject* gameObject, uint8_t depth) //if an object is inside multiple AABBs, add it to the parent
+void Engine::Octree::InsertInternal(Node* node, GameObject* gameObject, uint8_t depth)
 {
 	if (depth > m_maxDepth) return;
 
-	if (!AABBsIntersect(node->aabb, gameObject->GetAABB())) {
+	if (IsAABBInside(gameObject->GetAABB(), node->aabb)) {
 		node->gameObjects.emplace_back(gameObject);
 		return;
 	}
@@ -115,17 +115,27 @@ void Engine::Octree::InsertInternal(Node* node, GameObject* gameObject, uint8_t 
 		return;
 	}
 
-	if (m_maxDepth <= depth && node->children.empty()) {
+	if (depth < m_maxDepth && node->children.empty()) { //if can't be inside an already existing node, subdivide the current one
+		std::vector<AABB> subAABBs = node->aabb.GetSubAABB();
+		for (size_t i = 0; i < 8; ++i) {
+			node->children._Elems[i] = new Node(subAABBs[i]);
+		}
 
+		std::vector<GameObject*> gameObjects = node->gameObjects;
+		unsigned int remaining = gameObjects.size();
+		for (auto child : node->children) { //redistribute its game objects
+			if (remaining == 0) break;
+			for (const auto gameObject : gameObjects) {
+				if (IsAABBInside(gameObject->GetAABB(), child->aabb)) {
+					child->gameObjects.emplace_back(gameObject);
+					--remaining;
+
+					auto it = std::find(node->gameObjects.begin(), node->gameObjects.end(), gameObject);
+					node->gameObjects.erase(it); //if any game object doesn't fit in any child, the node keeps it
+				}
+			}
+		}
 	}
-	
-	/*std::vector<AABB> subAABBs = node->aabb.GetSubAABB();
-	for (size_t i = 0; i < 8; ++i) {
-		node->children._Elems[i] = new Node(subAABBs[i]);
-	}
-	for (const auto child : node->children) {
-		InsertInternal(child, gameObject, depth+1);
-	}*/
 }
 
 void Engine::Octree::Remove(GameObject* gameObject) {
@@ -211,6 +221,20 @@ bool Engine::Octree::AABBsIntersect(const AABB& aabb1, const AABB& aabb2)
 		if (max1[axis] < min2[axis] || min1[axis] > max2[axis]) {
 			return false;
 		}
+	}
+
+	return true;
+}
+
+bool Engine::Octree::IsAABBInside(const AABB& aabb1, const AABB& aabb2)
+{
+	glm::vec3 min1, max1;
+	aabb1.GetMinMax(min1, max1);
+	glm::vec3 min2, max2;
+	aabb2.GetMinMax(min2, max2);
+
+	for (int axis = 0; axis < 3; ++axis) {
+		if (!(min1[axis] >= min2[axis] && max1[axis] <= max2[axis])) return false;
 	}
 
 	return true;

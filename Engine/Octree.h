@@ -17,8 +17,8 @@ namespace Engine
 
 			//More info is needed
 
-			Node();
-			Node(const AABB& nodeAABB);
+			Node() {}
+			Node(const AABB& nodeAABB) { this->aabb = nodeAABB; }
 
 			bool IsLeaf() const {
 				for (const Node* child : children) {
@@ -45,6 +45,8 @@ namespace Engine
 		void CollectGameObjectsIntersectionWithRayInternal(Node* node, const glm::vec3& rayOrigin, const glm::vec3 rayDirection, std::vector<GameObject*>& objects); //traverse the tree, then Ray AABB test: if passes -> add it in gameObject vector
 		bool RayCollidesAABB(const glm::vec3& rayOrigin, const glm::vec3& rayDirection, const glm::vec3& min, const glm::vec3& max);
 		bool AABBsIntersect(const AABB& aabb1, const AABB& aabb2);
+		bool IsAABBInside(const AABB& aabb1, const AABB& aabb2); //Is aabb1 inside aabb2?
+
 	public:
 		Octree(const AABB& sceneAABB, uint8_t maxDepth, uint32_t maxObjectsPerNode);
 
