@@ -92,26 +92,24 @@ void FileReader::SetWindowSettings(const WindowSettings& windowSettings)
 }
 Mesh FileReader::GetMeshFromCustomFile(const char* path) {
 	Mesh mesh;
-	unsigned int meshCount, vertexCount, texCount, indexCount, triangleNormalsCount, vertexNormalsCount;
-	std::ifstream meshFile(path);
-	meshFile.read((char*)(&meshCount), sizeof(meshCount));
+	unsigned int vertexCount, texCount, indexCount, triangleNormalsCount, vertexNormalsCount;
+	std::ifstream meshFile(path, std::ios::binary);
 	meshFile.read((char*)(&vertexCount), sizeof(vertexCount));
 	meshFile.read((char*)(&texCount), sizeof(texCount));
 	meshFile.read((char*)(&indexCount), sizeof(indexCount));
 	meshFile.read((char*)(&triangleNormalsCount), sizeof(triangleNormalsCount));
 	meshFile.read((char*)(&vertexNormalsCount), sizeof(vertexNormalsCount));
-	mesh.m_Meshes.resize(meshCount);
 	mesh.m_Positions.resize(vertexCount);
 	mesh.m_TextCoords.resize(texCount);
 	mesh.m_Indices.resize(indexCount);
 	mesh.m_triangleNormals.resize(triangleNormalsCount);
 	mesh.m_vertexNormals.resize(vertexNormalsCount);
-	for (int a = 0; a < mesh.m_Meshes.size(); a++) {
-		meshFile.read((char*)(&mesh.m_Meshes[a].numIndices), sizeof(mesh.m_Meshes[a].numIndices));
-		meshFile.read((char*)(&mesh.m_Meshes[a].baseVertex), sizeof(mesh.m_Meshes[a].baseVertex));
-		meshFile.read((char*)(&mesh.m_Meshes[a].baseIndex), sizeof(mesh.m_Meshes[a].baseIndex));
-		meshFile.read((char*)(&mesh.m_Meshes[a].materialIndex), sizeof(mesh.m_Meshes[a].materialIndex));
-	}
+	meshFile.read((char*)(&mesh.m_BoundingBox.min.x), sizeof(float));
+	meshFile.read((char*)(&mesh.m_BoundingBox.min.y), sizeof(float));
+	meshFile.read((char*)(&mesh.m_BoundingBox.min.z), sizeof(float));
+	meshFile.read((char*)(&mesh.m_BoundingBox.max.x), sizeof(float));
+	meshFile.read((char*)(&mesh.m_BoundingBox.max.y), sizeof(float));
+	meshFile.read((char*)(&mesh.m_BoundingBox.max.z), sizeof(float));
 	for (int a = 0; a < mesh.m_Positions.size(); a++) {
 		meshFile.read((char*)(&mesh.m_Positions[a].x), sizeof(mesh.m_Positions[a].x));
 		meshFile.read((char*)(&mesh.m_Positions[a].y), sizeof(mesh.m_Positions[a].y));

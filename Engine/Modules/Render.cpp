@@ -164,21 +164,16 @@ bool Render::Update() {
         //Render GameObject---
         glBindVertexArray(meshComponent->mesh.m_VAO);
 
-        for (unsigned int i = 0; i < meshComponent->mesh.m_Meshes.size(); i++) {
-            unsigned int materialIndex = meshComponent->mesh.m_Meshes[i].materialIndex;
-
-            if (materialIndex < materialComponent->m_Textures.size() && materialComponent->m_Textures[materialIndex]) {
-                materialComponent->m_Textures[materialIndex]->Bind(GL_TEXTURE0);
-            }
-
-            glDrawElementsBaseVertex(GL_TRIANGLES,
-                meshComponent->mesh.m_Meshes[i].numIndices,
-                GL_UNSIGNED_INT,
-                (void*)(sizeof(unsigned int) * meshComponent->mesh.m_Meshes[i].baseIndex),
-                meshComponent->mesh.m_Meshes[i].baseVertex
-            );
-
+        if (!materialComponent->m_Textures.empty() && materialComponent->m_Textures[0]) {
+            materialComponent->m_Textures[0]->Bind(GL_TEXTURE0);
         }
+
+        glDrawElements(
+            GL_TRIANGLES,
+            meshComponent->mesh.m_Indices.size(),
+            GL_UNSIGNED_INT,
+            nullptr
+        );
         //---
 
         glBindVertexArray(0);

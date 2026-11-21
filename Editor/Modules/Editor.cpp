@@ -482,7 +482,7 @@ bool Editor::PostUpdate() {
                         ImGui::Text("Vertices: %i", mesh.m_Positions.size());
                         ImGui::Text("Normals: %i", mesh.m_vertexNormals.size());
                         ImGui::Text("Indices: %i", mesh.m_Indices.size());
-                        ImGui::Text("Submeshes: %i", mesh.m_Meshes.size());
+                        //ImGui::Text("Submeshes: %i", mesh.m_Meshes.size());
                         //ImGui::Text("Textures: %i", mesh.m_Textures.size());
 
                         ImGui::Text("");
@@ -715,20 +715,15 @@ void Editor::ProcessDropFile(const std::string fileFullPath) {
         fileName.extension() == ".FBX") {
 
         LOG("Loading 3D Model: " + fileName.filename().string());
-        auto newGameObject = std::make_unique<GameObject>();
+        auto newGameObject = App::GetInstance().modelLoader->LoadMesh(fileFullPath);
         newGameObject->name = fileName.filename().string().substr(0, fileName.filename().string().size() - fileName.extension().string().size());
-        newGameObject->CreateComponents({ ComponentType::MESH, ComponentType::TRANSFORM, ComponentType::MATERIAL });
 
-        auto* meshComponent = static_cast<MeshComponent*>(newGameObject->GetComponent(ComponentType::MESH));
-        auto* transformComponent = static_cast<TransformComponent*>(newGameObject->GetComponent(ComponentType::TRANSFORM));
         auto* materialComponent = static_cast<MaterialComponent*>(newGameObject->GetComponent(ComponentType::MATERIAL));
-
-        meshComponent->mesh = App::GetInstance().modelLoader->LoadMesh(fileFullPath);
-        meshComponent->SetData(*meshComponent);
-        transformComponent->position = { 0,0,0 };
         materialComponent->m_Textures = App::GetInstance().textureLoader->InitMaterials(fileFullPath, materialComponent->hasTexture);
-        if (!materialComponent->hasTexture) {
-            App::GetInstance().textureLoader->ChangeTexture(materialComponent->m_Textures, 0, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
+        if (materialComponent) {
+            if (!materialComponent->hasTexture) {
+                App::GetInstance().textureLoader->ChangeTexture(materialComponent->m_Textures, 0, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
+            }
         }
         App::GetInstance().scene->AddGameObject(std::move(newGameObject));
     }

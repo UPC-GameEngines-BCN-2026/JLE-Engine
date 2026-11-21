@@ -28,25 +28,26 @@ bool Importer::Awake() {
 }
 void Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::string name) {
 	std::string path = "Library/" + name + ".jleMesh";
-	std::ofstream meshFile(path);
-    unsigned int meshCount = mesh.m_Meshes.size();
+	std::ofstream meshFile(path, std::ios::binary);
+
     unsigned int vertexCount = mesh.m_Positions.size();
     unsigned int texCount = mesh.m_TextCoords.size();
     unsigned int indexCount = mesh.m_Indices.size();
     unsigned int triangleNormalsCount = mesh.m_triangleNormals.size();
     unsigned int vertexNormalsCount = mesh.m_vertexNormals.size();
-    meshFile.write((const char*)(&meshCount), sizeof(meshCount));
+
     meshFile.write((const char*)(&vertexCount), sizeof(vertexCount));
     meshFile.write((const char*)(&texCount), sizeof(texCount));
     meshFile.write((const char*)(&indexCount), sizeof(indexCount));
     meshFile.write((const char*)(&triangleNormalsCount), sizeof(triangleNormalsCount));
     meshFile.write((const char*)(&vertexNormalsCount), sizeof(vertexNormalsCount));
-    for (int a = 0; a < mesh.m_Meshes.size(); a++) {
-        meshFile.write((const char*)(&mesh.m_Meshes[a].numIndices), sizeof(mesh.m_Meshes[a].numIndices));
-        meshFile.write((const char*)(&mesh.m_Meshes[a].baseVertex), sizeof(mesh.m_Meshes[a].baseVertex));
-        meshFile.write((const char*)(&mesh.m_Meshes[a].baseIndex), sizeof(mesh.m_Meshes[a].baseIndex));
-        meshFile.write((const char*)(&mesh.m_Meshes[a].materialIndex), sizeof(mesh.m_Meshes[a].materialIndex));
-    }
+
+    meshFile.write((const char*)(&mesh.m_BoundingBox.min.x), sizeof(mesh.m_BoundingBox.min.x));
+    meshFile.write((const char*)(&mesh.m_BoundingBox.min.y), sizeof(mesh.m_BoundingBox.min.y));
+    meshFile.write((const char*)(&mesh.m_BoundingBox.min.z), sizeof(mesh.m_BoundingBox.min.z));
+    meshFile.write((const char*)(&mesh.m_BoundingBox.max.x), sizeof(mesh.m_BoundingBox.max.x));
+    meshFile.write((const char*)(&mesh.m_BoundingBox.max.y), sizeof(mesh.m_BoundingBox.max.y));
+    meshFile.write((const char*)(&mesh.m_BoundingBox.max.z), sizeof(mesh.m_BoundingBox.max.z));
     for (int a = 0; a < mesh.m_Positions.size(); a++) {
         meshFile.write((const char*)(&mesh.m_Positions[a].x), sizeof(mesh.m_Positions[a].x));
         meshFile.write((const char*)(&mesh.m_Positions[a].y), sizeof(mesh.m_Positions[a].y));

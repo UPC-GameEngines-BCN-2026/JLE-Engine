@@ -11,6 +11,10 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/type_ptr.hpp>
 #include "../Log.h"
+#include "../../Engine/Components/MeshComponent.h"
+#include "../../Engine/Components/TransformComponent.h"
+#define GLM_ENABLE_EXPERIMENTAL
+#include <glm/gtx/matrix_decompose.hpp>
 
 #define ARRAY_SIZE_IN_ELEMENTS(a) (sizeof(a)/sizeof(a[0]))
 #define ASSIMP_LOAD_FLAGS (aiProcess_Triangulate | aiProcess_GenSmoothNormals | aiProcess_FlipUVs | aiProcess_JoinIdenticalVertices)
@@ -23,49 +27,27 @@ ModelLoader::~ModelLoader() {
 
 }
 
-Mesh ModelLoader::LoadMesh(const std::string& filename) {
-	Mesh newMesh;
-	glGenVertexArrays(1, &newMesh.m_VAO);
+std::unique_ptr<GameObject> ModelLoader::LoadMesh(const std::string& filename) {
+	std::filesystem::path fileName = filename;
 
-	glGenBuffers(1, &newMesh.m_VBO);
-
-	glGenBuffers(1, &newMesh.m_EBO);
-
-	glBindVertexArray(newMesh.m_VAO);
-
-	bool ret = false;
 	Assimp::Importer importer;
 
 	//search for model and texture
 	const aiScene* pScene = importer.ReadFile(filename.c_str(), ASSIMP_LOAD_FLAGS);
 	
-	if (pScene) {
-		const aiMesh* paiMesh = pScene->mMeshes[0];
-		if (paiMesh->HasNormals() && paiMesh->HasTextureCoords(0)) {
-			newMesh.m_vertexLayout.SetLayout(VertexLayoutType::PosNUV);
-		}
-		else if (paiMesh->HasNormals()) {
-			newMesh.m_vertexLayout.SetLayout(VertexLayoutType::PosN);
-		}
-		else {
-			newMesh.m_vertexLayout.SetLayout(VertexLayoutType::Pos);
-		}
-		ret = InitFromScene(newMesh, pScene, filename);
-	}
-	else {
+	if (!pScene) {
 		LOG("Error parsing " + filename + ": " + importer.GetErrorString());
 	}
-	if (!ret) {
+
+	auto root = ProcessNode(pScene->mRootNode, pScene, filename);
+	if (!root) {
 		LOG("Failed to init the model");
+		return nullptr;
 	}
+	root->name = fileName.stem().string();
 	glBindVertexArray(0);
 
-	//triangle/face normals
-	LoadFaceNormals(newMesh);
-	newMesh.PopulateFaceNormalsBuffers();
-	newMesh.PopulateVertexNormalBuffers();
-
-	return newMesh;
+	return root;
 }
 Mesh ModelLoader::LoadPrimitive(const std::vector<float>& vertices, const std::vector<int>& indices) {
 	Mesh newMesh;
@@ -93,13 +75,6 @@ Mesh ModelLoader::LoadPrimitive(const std::vector<float>& vertices, const std::v
 	glBindBuffer(GL_ARRAY_BUFFER, 0);
 	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
 
-	MeshEntry entry;
-	entry.numIndices = (unsigned int)indices.size();
-	entry.baseVertex = 0;
-	entry.baseIndex = 0;
-	entry.materialIndex = 0;
-	newMesh.m_Meshes.assign(1, entry);
-
 	//primitive vertices <-> mesh positions
 	for (size_t i = 0; i + 7 < vertices.size(); i += 8) {
 		newMesh.m_Positions.emplace_back(vertices[i], vertices[i + 1], vertices[i + 2]);
@@ -107,32 +82,24 @@ Mesh ModelLoader::LoadPrimitive(const std::vector<float>& vertices, const std::v
 
 	return newMesh;
 }
-bool ModelLoader::InitFromScene(Mesh& mesh, const aiScene* pScene, const std::string& filename) {
-	mesh.m_Meshes.resize(pScene->mNumMeshes);
-
-	unsigned int numVertices = 0;
-	unsigned int numIndices = 0;
-
-	CountVerticesAndIndices(mesh, pScene, numVertices, numIndices);
-
+bool ModelLoader::InitFromScene(Mesh& mesh, const aiScene* pScene, const std::string& filename, const unsigned int meshIndex) {
+	const aiMesh* paiMesh = pScene->mMeshes[meshIndex];
+	unsigned int numVertices = paiMesh->mNumVertices;
+	unsigned int numIndices = paiMesh->mNumFaces * 3;
 	ReserveSpace(mesh, numVertices, numIndices);
-
-	InitAllMeshes(mesh, pScene);
-
+	InitSingleMesh(mesh, paiMesh);
 	PopulateBuffers(mesh);
 	return true;
 }
 
-void ModelLoader::CountVerticesAndIndices(Mesh& mesh, const aiScene* pScene, unsigned int& numVertices, unsigned int& numIndices) {
-	for (unsigned int i = 0; i < mesh.m_Meshes.size(); i++) {
-		mesh.m_Meshes[i].materialIndex = pScene->mMeshes[i]->mMaterialIndex;
-		mesh.m_Meshes[i].numIndices = pScene->mMeshes[i]->mNumFaces * 3;
-		mesh.m_Meshes[i].baseVertex = numVertices;
-		mesh.m_Meshes[i].baseIndex = numIndices;
+void ModelLoader::CountVerticesAndIndices(Mesh& mesh, const aiScene* pScene, unsigned int& numVertices, unsigned int& numIndices, const unsigned int meshIndex) {
+	mesh.materialIndex = pScene->mMeshes[meshIndex]->mMaterialIndex;
+	mesh.numIndices = pScene->mMeshes[meshIndex]->mNumFaces * 3;
+	mesh.baseVertex = numVertices;
+	mesh.baseIndex = numIndices;
 
-		numVertices += pScene->mMeshes[i]->mNumVertices;
-		numIndices += mesh.m_Meshes[i].numIndices;
-	}
+	numVertices += pScene->mMeshes[meshIndex]->mNumVertices;
+	numIndices += mesh.numIndices;
 }
 
 void ModelLoader::ReserveSpace(Mesh& mesh, unsigned int numVertices, unsigned int numIndices) {
@@ -142,15 +109,10 @@ void ModelLoader::ReserveSpace(Mesh& mesh, unsigned int numVertices, unsigned in
 	mesh.m_Indices.reserve(numIndices);
 }
 
-void ModelLoader::InitAllMeshes(Mesh& mesh, const aiScene* pScene) {
-	for (unsigned int i = 0; i < mesh.m_Meshes.size(); i++) {
-		const aiMesh* paiMesh = pScene->mMeshes[i];
-		InitSingleMesh(mesh, paiMesh);
-	}
-}
-
 void ModelLoader::InitSingleMesh(Mesh& mesh, const aiMesh* paiMesh) {
 	const aiVector3D Zero3D(0.0f, 0.0f, 0.0f);
+	mesh.m_BoundingBox.max = { paiMesh->mAABB.mMax.x, paiMesh->mAABB.mMax.y, paiMesh->mAABB.mMax.z };
+	mesh.m_BoundingBox.min = { paiMesh->mAABB.mMin.x, paiMesh->mAABB.mMin.y, paiMesh->mAABB.mMin.z };
 
 	//populate the vertex attribute vectors
 	for (unsigned int i = 0; i < paiMesh->mNumVertices; i++) {
@@ -211,25 +173,18 @@ FaceNormal ModelLoader::GetNormal(const glm::vec3& A, const glm::vec3 B, const g
 	return FaceNormal(normal, position, 1);
 }
 
-void ModelLoader::LoadFaceNormals(Mesh& mesh)
-{
+void ModelLoader::LoadFaceNormals(Mesh& mesh) {
 	mesh.m_triangleNormals.clear();
 
 	const auto& vertices = mesh.m_Positions;
-	for (const MeshEntry& meshEntry : mesh.m_Meshes) {
-		for (size_t i = 0; i + 2 < meshEntry.numIndices; i += 3) {
-			unsigned int index = meshEntry.baseIndex + i;
-
-			unsigned int i1 = meshEntry.baseVertex + mesh.m_Indices[index];
-			unsigned int i2 = meshEntry.baseVertex + mesh.m_Indices[index + 1];
-			unsigned int i3 = meshEntry.baseVertex + mesh.m_Indices[index + 2];
-
-			if (i1 >= vertices.size() || i2 >= vertices.size() || i3 >= vertices.size()) {
-				continue;
-			}
-
-			mesh.m_triangleNormals.emplace_back(GetNormal(vertices[i1], vertices[i2], vertices[i3]));
+	for (unsigned int i = 0; i + 2 < mesh.m_Indices.size(); i += 3) {
+		unsigned int i1 = mesh.m_Indices[i];
+		unsigned int i2 = mesh.m_Indices[i + 1];
+		unsigned int i3 = mesh.m_Indices[i + 2];
+		if (i1 >= vertices.size() || i2 >= vertices.size() || i3 >= vertices.size()) {
+			continue;
 		}
+		mesh.m_triangleNormals.emplace_back(GetNormal(vertices[i1], vertices[i2], vertices[i3]));
 	}
 }
 
@@ -253,8 +208,83 @@ std::vector<float> ModelLoader::PutAllStridesIntoOneVector(const Mesh& mesh) {
 	}
 	return ret;
 }
-void DELETE(const aiScene* pScene) {
-	pScene->mMeshes[0]->mName;
-	float AABBmx = pScene->mMeshes[0]->mAABB.mMax.x;
-	pScene->mRootNode->mChildren[0]->mMeshes;
+
+std::unique_ptr<GameObject> ModelLoader::ProcessNode(const aiNode* node, const aiScene* pScene, const std::string& filename) {
+	auto gameObject = std::make_unique<GameObject>();
+	gameObject->name = node->mName.C_Str();
+	gameObject->CreateComponents({ ComponentType::TRANSFORM});
+	ApplyNodeTransform(gameObject.get(), node->mTransformation);
+	if (node->mNumMeshes != 0) {
+		for (int a = 0; a < node->mNumMeshes; a++) {
+			auto meshChild = std::make_unique<GameObject>();
+			meshChild->name = pScene->mMeshes[node->mMeshes[a]]->mName.C_Str();
+			meshChild->CreateComponents({ ComponentType::TRANSFORM, ComponentType::MESH, ComponentType::MATERIAL });
+
+			auto* meshChildmeshComponent = static_cast<MeshComponent*>(meshChild->GetComponent(ComponentType::MESH));
+			glGenVertexArrays(1, &meshChildmeshComponent->mesh.m_VAO);
+			glGenBuffers(1, &meshChildmeshComponent->mesh.m_VBO);
+			glGenBuffers(1, &meshChildmeshComponent->mesh.m_EBO);
+			glBindVertexArray(meshChildmeshComponent->mesh.m_VAO);
+			if (pScene->mMeshes[node->mMeshes[a]]->HasNormals() && pScene->mMeshes[node->mMeshes[a]]->HasTextureCoords(0)) {
+				meshChildmeshComponent->mesh.m_vertexLayout.SetLayout(VertexLayoutType::PosNUV);
+			}
+			else if (pScene->mMeshes[node->mMeshes[a]]->HasNormals()) {
+				meshChildmeshComponent->mesh.m_vertexLayout.SetLayout(VertexLayoutType::PosN);
+			}
+			else {
+				meshChildmeshComponent->mesh.m_vertexLayout.SetLayout(VertexLayoutType::Pos);
+			}
+			InitFromScene(meshChildmeshComponent->mesh, pScene, filename, node->mMeshes[a]);
+			//triangle/face normals
+			LoadFaceNormals(meshChildmeshComponent->mesh);
+			meshChildmeshComponent->mesh.PopulateFaceNormalsBuffers();
+			meshChildmeshComponent->mesh.PopulateVertexNormalBuffers();
+			meshChild->SetParent(gameObject.get());
+			gameObject->children.push_back(std::move(meshChild));
+		}
+	}
+	for (unsigned int a = 0; a < node->mNumChildren; a++) {
+		auto child = ProcessNode(node->mChildren[a], pScene, filename);
+		if (child) {
+			child->SetParent(gameObject.get());
+			gameObject->children.push_back(std::move(child));
+		}
+	}
+	return gameObject;
+}
+
+void ModelLoader::ApplyNodeTransform(GameObject* gameObject, const aiMatrix4x4& transformation) {
+	glm::mat4 matrix(1.0f);
+	matrix[0][0] = transformation.a1;
+	matrix[1][0] = transformation.a2;
+	matrix[2][0] = transformation.a3;
+	matrix[3][0] = transformation.a4;
+
+	matrix[0][1] = transformation.b1;
+	matrix[1][1] = transformation.b2;
+	matrix[2][1] = transformation.b3;
+	matrix[3][1] = transformation.b4;
+
+	matrix[0][2] = transformation.c1;
+	matrix[1][2] = transformation.c2;
+	matrix[2][2] = transformation.c3;
+	matrix[3][2] = transformation.c4;
+
+	matrix[0][3] = transformation.d1;
+	matrix[1][3] = transformation.d2;
+	matrix[2][3] = transformation.d3;
+	matrix[3][3] = transformation.d4;
+
+	glm::vec3 scale;
+	glm::quat rotation;
+	glm::vec3 translation;
+	glm::vec3 skew;
+	glm::vec4 perspective;
+	glm::decompose(matrix, scale, rotation, translation, skew, perspective);
+
+	auto* transform = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
+
+	transform->position = translation;
+	transform->scale = scale;
+	transform->rotation = glm::degrees(glm::eulerAngles(rotation));
 }
