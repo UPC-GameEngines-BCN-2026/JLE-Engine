@@ -29,7 +29,7 @@ public:
 	bool changeToCheckers = false;
 	bool checkersTexture = false;
 	bool hasTexture = false;
-	std::vector<Texture*>  m_Textures;
+	Texture* m_Texture = nullptr;
 
 private:
 	void CreateDefaultTexture();

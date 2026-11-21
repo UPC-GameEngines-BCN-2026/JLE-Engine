@@ -1,6 +1,9 @@
 #pragma once
 #include "../../Engine/Module.h"
 #include "../../Engine/Texture.h"
+#include <assimp/Importer.hpp>
+#include <assimp/scene.h>
+#include <assimp/postprocess.h>
 #include <vector>
 class Texture;
 class TextureLoader : public Module {
@@ -13,7 +16,7 @@ public:
 	bool CleanUp();
 
 	//Textures from the fbx
-	std::vector<Texture*> InitMaterials(const std::string& filename, bool& hasTexture);
+	Texture* InitMaterial(const aiScene* pScene, const std::string& filename, unsigned int materialIndex, bool& hasTexture);
 
 	bool LoadFromFile(Texture* tex, const std::string& fileName, bool& hasTexture);
 

@@ -13,6 +13,8 @@
 #include "../Log.h"
 #include "../../Engine/Components/MeshComponent.h"
 #include "../../Engine/Components/TransformComponent.h"
+#include "../../Engine/Components/MaterialComponent.h"
+#include "TextureLoader.h"
 #define GLM_ENABLE_EXPERIMENTAL
 #include <glm/gtx/matrix_decompose.hpp>
 
@@ -239,6 +241,16 @@ std::unique_ptr<GameObject> ModelLoader::ProcessNode(const aiNode* node, const a
 			LoadFaceNormals(meshChildmeshComponent->mesh);
 			meshChildmeshComponent->mesh.PopulateFaceNormalsBuffers();
 			meshChildmeshComponent->mesh.PopulateVertexNormalBuffers();
+
+			auto* materialComponent = static_cast<MaterialComponent*>(meshChild->GetComponent(ComponentType::MATERIAL));
+			unsigned int materialIndex = pScene->mMeshes[node->mMeshes[a]]->mMaterialIndex;
+
+			materialComponent->m_Texture = App::GetInstance().textureLoader->InitMaterial(pScene, filename, materialIndex, materialComponent->hasTexture);
+
+			if(!materialComponent->hasTexture){
+				materialComponent->m_Texture = new Texture(App::GetInstance().textureLoader->GetCheckersPath());
+				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
+			}
 			meshChild->SetParent(gameObject.get());
 			gameObject->children.push_back(std::move(meshChild));
 		}

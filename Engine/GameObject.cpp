@@ -115,8 +115,8 @@ void GameObject::Render() {
 
 	glBindVertexArray(meshComponent->mesh.m_VAO);
 
-	if (!materialComponent->m_Textures.empty() && materialComponent->m_Textures[0]) {
-		materialComponent->m_Textures[0]->Bind(COLOR_TEXTURE_UNIT);
+	if (materialComponent && materialComponent->m_Texture) {
+		materialComponent->m_Texture->Bind(COLOR_TEXTURE_UNIT);
 	}
 
 	glDrawElements(GL_TRIANGLES,

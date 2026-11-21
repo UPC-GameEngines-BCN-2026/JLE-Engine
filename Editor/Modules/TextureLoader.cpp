@@ -13,8 +13,6 @@
 #include "../Log.h"
 #include <il.h>
 
-#define ASSIMP_LOAD_FLAGS (aiProcess_Triangulate | aiProcess_GenSmoothNormals | aiProcess_FlipUVs | aiProcess_JoinIdenticalVertices)
-
 TextureLoader::TextureLoader() : Module() {
 	name = "TextureLoader";
 }
@@ -35,58 +33,47 @@ bool TextureLoader::CleanUp() {
 	return true;
 }
 
-std::vector<Texture*> TextureLoader::InitMaterials(const std::string& filename, bool& hasTexture) {
-	std::vector<Texture*> newTextures;
-
-	Assimp::Importer importer;
-	const aiScene* pScene = importer.ReadFile(filename.c_str(), ASSIMP_LOAD_FLAGS);
-
-	//newTextures.resize(pScene->mNumMaterials); //copied but causes crash crash
-
+Texture* TextureLoader::InitMaterial(const aiScene* pScene, const std::string& filename, unsigned int materialIndex, bool& hasTexture) {
 	//Extract the directory part from the file name
 	std::filesystem::path filePath = filename;
 	std::filesystem::path fileDir = filePath.parent_path();
-	bool ret = true;
 
-	//Init materials
-	for (unsigned int i = 0; i < pScene->mNumMaterials; i++) {
-		const aiMaterial* pMaterial = pScene->mMaterials[i];
-
-		if (pMaterial->GetTextureCount(aiTextureType_DIFFUSE) > 0) {
-			aiString path;
-			if (pMaterial->GetTexture(aiTextureType_DIFFUSE, 0, &path, NULL, NULL, NULL, NULL, NULL) == AI_SUCCESS) {
-				std::string p(path.C_Str());
-				if (p.empty()) {
-					LOG("No Textures path in this model");
-					return {};
-				}
-				std::replace(p.begin(), p.end(), '\\', '/');
-				std::filesystem::path dirTextPath = p;
-				// Resolve relative paths against the FBX directory.
-				if (dirTextPath.is_relative())
-				{
-					dirTextPath = fileDir / dirTextPath;
-				}
-				//Load texture
-				if (i >= newTextures.size()) {
-					newTextures.resize(i + 1, nullptr);
-				}
-				if (newTextures[i] == nullptr) {
-					newTextures[i] = new Texture(dirTextPath.string().c_str());
-				}
-				if (!LoadFromFile(newTextures[i],newTextures[i]->m_fileName, hasTexture)) {
-					LOG("TextureLoader -> InitMaterials(): Error loading texture: " + dirTextPath.string());
-					delete newTextures[i];
-					newTextures[i] = NULL;
-					return {};
-				}
-				else {
-					LOG("TextureLoader -> InitMaterials(): Loaded texture: " + dirTextPath.string());
-				}
-			}
-		}
+	if (!pScene || materialIndex >= pScene->mNumMaterials) {
+		LOG("TextureLoader -> InitMaterial(): Invalid material index");
+		return nullptr;
 	}
-	return newTextures;
+	const aiMaterial* pMaterial = pScene->mMaterials[materialIndex];
+	if (pMaterial->GetTextureCount(aiTextureType_DIFFUSE) == 0) {
+		return nullptr;
+	}
+	aiString path;
+	if (pMaterial->GetTexture(aiTextureType_DIFFUSE, 0, &path, NULL, NULL, NULL, NULL, NULL) != AI_SUCCESS) {
+		return nullptr;
+	}
+	std::string p(path.C_Str());
+	if (p.empty()) {
+		LOG("No Textures path in this model");
+		return nullptr;
+	}
+	std::replace(p.begin(), p.end(), '\\', '/');
+	std::filesystem::path dirTextPath = p;
+			// Resolve relative paths against the FBX directory.
+	if (dirTextPath.is_relative())
+	{
+		dirTextPath = fileDir / dirTextPath;
+	}
+			//Load texture
+	Texture* newTexture = new Texture(dirTextPath.string());
+	if (!LoadFromFile(newTexture, newTexture->m_fileName, hasTexture)) {
+		LOG("TextureLoader -> InitMaterials(): Error loading texture: " + dirTextPath.string());
+		delete newTexture;
+		return nullptr;
+	}
+	else {
+		LOG("TextureLoader -> InitMaterials(): Loaded texture: " + dirTextPath.string());
+	}
+		
+	return newTexture;
 }
 
 bool TextureLoader::LoadFromFile(Texture* tex,const std::string& fileName, bool& hasTexture) {
