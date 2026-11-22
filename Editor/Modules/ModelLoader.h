@@ -15,7 +15,7 @@ public:
 
 	~ModelLoader();
 
-	std::unique_ptr<GameObject> LoadMesh(const std::string& filename);
+	GameObject* LoadMesh(const std::string& filename);
 
 	Mesh LoadPrimitive(const std::vector<float>& vertices, const std::vector<int>& indices);
 
@@ -34,7 +34,7 @@ private:
 
 	std::vector<float> PutAllStridesIntoOneVector(const Mesh& mesh);
 
-	std::unique_ptr<GameObject> ProcessNode(const aiNode* node,	const aiScene* pScene, const std::string& filename);
+	GameObject* ProcessNode(const aiNode* node,	const aiScene* pScene, const std::string& filename);
 
 	void ApplyNodeTransform(GameObject* gameObject,	const aiMatrix4x4& transformation);
 private:

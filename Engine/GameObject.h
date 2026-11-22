@@ -40,10 +40,10 @@ public:
 	Component* GetComponent(const ComponentType& type);
 	void GetAllGameObjects(std::vector<GameObject*>& vec); //call only with the rootGameObject
 
-	//std::vector<GameObject*> GetChildren() { return children; }
+	std::vector<GameObject*> GetChildren() { return children; }
 	bool HasChildren() { return !children.empty(); }
-	//void AddChild(GameObject* gameObject);
-	//void RemoveChild(GameObject* gameObject);
+	void AddChild(GameObject* gameObject);
+	void RemoveChild(GameObject* gameObject);
 
 	bool IsDescendantOf(GameObject* ancestor);
 
@@ -52,7 +52,7 @@ public:
 
 	
 	GameObject* parent = nullptr;
-	std::vector<std::unique_ptr<GameObject>> children;
+	std::vector<GameObject*> children;
 private:
 	std::vector<std::unique_ptr<Component>> components;
 	

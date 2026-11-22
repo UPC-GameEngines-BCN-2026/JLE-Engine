@@ -17,17 +17,17 @@ public:
 	bool Update();
 
 	std::vector<GameObject*> GetGameObjects();
-	GameObject* GetRootGameObject() { return rootGameObject.get(); }
+	GameObject* GetRootGameObject() { return rootGameObject; }
 
-	void AddGameObject(std::unique_ptr<GameObject> gameObject);
+	void AddGameObject(GameObject* gameObject);
 
 	GameObject* GetSelectedGameObject() { return selectedGameObject; }
 	void SetSelectedGameObject(GameObject* newSelectedGameObject) { selectedGameObject = newSelectedGameObject; }
 
-	std::unique_ptr<GameObject> CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name = "Primitive");
+	GameObject* CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name = "Primitive");
 
 private:
-	std::unique_ptr<GameObject> rootGameObject;
-	std::vector<std::unique_ptr<GameObject>> gameObjects;
+	GameObject* rootGameObject;
+	std::vector<GameObject*> gameObjects;
 	GameObject* selectedGameObject = nullptr;
 };

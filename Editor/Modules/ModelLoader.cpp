@@ -29,7 +29,7 @@ ModelLoader::~ModelLoader() {
 
 }
 
-std::unique_ptr<GameObject> ModelLoader::LoadMesh(const std::string& filename) {
+GameObject* ModelLoader::LoadMesh(const std::string& filename) {
 	std::filesystem::path fileName = filename;
 
 	Assimp::Importer importer;
@@ -211,11 +211,11 @@ std::vector<float> ModelLoader::PutAllStridesIntoOneVector(const Mesh& mesh) {
 	return ret;
 }
 
-std::unique_ptr<GameObject> ModelLoader::ProcessNode(const aiNode* node, const aiScene* pScene, const std::string& filename) {
-	auto gameObject = std::make_unique<GameObject>();
+GameObject* ModelLoader::ProcessNode(const aiNode* node, const aiScene* pScene, const std::string& filename) {
+	GameObject* gameObject = new GameObject();
 	gameObject->name = node->mName.C_Str();
 	gameObject->CreateComponents({ ComponentType::TRANSFORM});
-	ApplyNodeTransform(gameObject.get(), node->mTransformation);
+	ApplyNodeTransform(gameObject, node->mTransformation);
 	if (node->mNumMeshes != 0) {
 		for (int a = 0; a < node->mNumMeshes; a++) {
 			auto meshChild = std::make_unique<GameObject>();
@@ -251,15 +251,15 @@ std::unique_ptr<GameObject> ModelLoader::ProcessNode(const aiNode* node, const a
 				materialComponent->m_Texture = new Texture(App::GetInstance().textureLoader->GetCheckersPath());
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
 			}
-			meshChild->SetParent(gameObject.get());
-			gameObject->children.push_back(std::move(meshChild));
+			meshChild->SetParent(gameObject);
+			gameObject->children.emplace_back(meshChild.get());
 		}
 	}
 	for (unsigned int a = 0; a < node->mNumChildren; a++) {
 		auto child = ProcessNode(node->mChildren[a], pScene, filename);
 		if (child) {
-			child->SetParent(gameObject.get());
-			gameObject->children.push_back(std::move(child));
+			child->SetParent(gameObject);
+			gameObject->children.emplace_back(child);
 		}
 	}
 	return gameObject;
