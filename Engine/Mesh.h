@@ -25,18 +25,15 @@ struct Vector2f {
 	Vector2f() : Vector2f(0, 0) {}
 	Vector2f(float x, float y) : x(x), y(y) {}
 };
-struct MeshEntry {
-	MeshEntry() {
-		numIndices = 0;
-		baseVertex = 0;
-		baseIndex = 0;
-		materialIndex = INVALID_MATERIAL;
-	}
-	unsigned int numIndices;
-	unsigned int baseVertex;
-	unsigned int baseIndex;
-	unsigned int materialIndex;
-};
+//struct MeshEntry {
+//	MeshEntry() {
+//		numIndices = 0;
+//		baseVertex = 0;
+//		baseIndex = 0;
+//		materialIndex = INVALID_MATERIAL;
+//	}
+//	
+//};
 #define FACE_NORMAL_LENGTH 1
 
 struct FaceNormal {
@@ -75,6 +72,12 @@ struct VertexLayout {
 
 	void SetLayout(VertexLayoutType type);
 };
+
+struct BoundingBox {
+	glm::vec3 min{ 0.0f };
+	glm::vec3 max{ 0.0f };
+};
+
 class Mesh {
 public:
 	Mesh() {};
@@ -88,7 +91,11 @@ public:
 	GLuint m_VBO = 0;
 	GLuint m_EBO = 0;
 
-	std::vector<MeshEntry> m_Meshes;
+	//std::vector<MeshEntry> m_Meshes;
+	unsigned int numIndices;
+	unsigned int baseVertex;
+	unsigned int baseIndex;
+	unsigned int materialIndex;
 
 	std::vector<glm::vec3> m_Positions; //vertex positions
 	std::vector<Vector2f> m_TextCoords; //UVs 
@@ -112,4 +119,6 @@ public:
 	void PopulateVertexNormalBuffers();
 
 	VertexLayout m_vertexLayout;
+
+	BoundingBox m_BoundingBox;
 };

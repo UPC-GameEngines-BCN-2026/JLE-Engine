@@ -31,6 +31,8 @@ public:
 
 	std::string GetID() { return this->id; }
 
+	void SetParent(GameObject* p) { if (parent) parent = nullptr; parent = p; }
+
 	AABB GetAABB() { return aabb; }
 	void SetAABB(const AABB& aabb) { this->aabb = aabb; }
 
