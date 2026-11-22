@@ -24,7 +24,7 @@ Scene::~Scene() {}
 std::vector<GameObject*> Scene::GetGameObjects()
 {
 	if (!rootGameObject) {
-		
+
 		return std::vector<GameObject*>();
 	}
 	std::vector<GameObject*> ret;
@@ -32,18 +32,19 @@ std::vector<GameObject*> Scene::GetGameObjects()
 	return ret;
 }
 
-void Scene::AddGameObject(GameObject* gameObject)
+void Scene::AddGameObject(std::unique_ptr<GameObject> gameObject)
 {
+	if (!gameObject) return;
+	gameObjects.push_back(std::move(gameObject));
 	if (!rootGameObject) {
-		rootGameObject = gameObject;
+		rootGameObject = std::move(gameObject);
 		return;
 	}
-	rootGameObject->AddChild(gameObject);
-	gameObject->parent = rootGameObject;
+	rootGameObject->AddChild(gameObject.get());
 }
 
-GameObject* Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
-	auto newGameObject = new GameObject();
+std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
+	auto newGameObject = std::make_unique<GameObject>();
 	newGameObject->name = name;
 	newGameObject->CreateComponents({ ComponentType::TRANSFORM, ComponentType::MESH, ComponentType::MATERIAL });
 
@@ -55,7 +56,7 @@ GameObject* Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std
 
 	meshComponent->mesh = App::GetInstance().modelLoader->LoadPrimitive(primitive.vertex, primitive.index); //function tdwadsao make the mesh of primitives. This is because they are not leaded from the FBX so they need to have their VAO binded.
 	App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);// same with textures, as they come in the FBX for the normal GameObjects
-	
+
 	//add indices
 	meshComponent->mesh.m_Indices.clear();
 	for (const auto& index : primitive.index) {
@@ -63,9 +64,9 @@ GameObject* Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std
 	}
 
 	App::GetInstance().modelLoader->LoadFaceNormals(meshComponent->mesh);
-	
+
 	meshComponent->mesh.PopulateFaceNormalsBuffers();
-	
+
 	return newGameObject;
 }
 
@@ -76,7 +77,7 @@ bool Scene::Awake() {
 
 bool Scene::Start() {
 	rootGameObject = std::make_unique<GameObject>();
-	rootGameObject->CreateComponents({ComponentType::TRANSFORM});
+	rootGameObject->CreateComponents({ ComponentType::TRANSFORM });
 
 	auto bakerHouse = App::GetInstance().modelLoader->LoadMesh("Data/BakerHouse.fbx");
 	if (bakerHouse) {
@@ -132,6 +133,6 @@ bool Scene::Start() {
 }
 
 bool Scene::Update() {
-	if(rootGameObject) rootGameObject->Update();
+	if (rootGameObject) rootGameObject->Update();
 	return true;
 }

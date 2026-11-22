@@ -458,7 +458,7 @@ bool Editor::PostUpdate() {
             pendingToDelete = nullptr;
         }
         if (pendingToAdd) {
-            App::GetInstance().scene->AddGameObject(pendingToAdd);
+            //App::GetInstance().scene->AddGameObject(pendingToAdd);
             pendingToAdd = nullptr;
         }
         if (pendingToAddChild) {
@@ -823,7 +823,7 @@ void Editor::ProcessDropFile(const std::string fileFullPath) {
                 App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
             }
         }
-        App::GetInstance().scene->AddGameObject(newGameObject);
+        App::GetInstance().scene->AddGameObject(std::move(newGameObject));
     }
     else if (fileName.extension() == ".png" ||
         fileName.extension() == ".dds") {
