@@ -251,13 +251,15 @@ std::unique_ptr<GameObject> ModelLoader::ProcessNode(const aiNode* node, const a
 				materialComponent->m_Texture = new Texture(App::GetInstance().textureLoader->GetCheckersPath());
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
 			}
-			gameObject->AddChild(meshChild.get());
+			meshChild->SetParent(gameObject.get());
+			gameObject->children.push_back(std::move(meshChild));
 		}
 	}
 	for (unsigned int a = 0; a < node->mNumChildren; a++) {
 		auto child = ProcessNode(node->mChildren[a], pScene, filename);
 		if (child) {
-			gameObject->AddChild(child.get());
+			child->SetParent(gameObject.get());
+			gameObject->children.push_back(std::move(child));
 		}
 	}
 	return gameObject;
