@@ -9,6 +9,8 @@
 //GLM
 #include "glm/glm.hpp"
 
+class MaterialComponent;
+
 #define INVALID_MATERIAL 0xFFFFFFFF
 
 struct Vector2f {
@@ -82,6 +84,8 @@ public:
 	~Mesh();
 
 	void Clear();
+	void Render(MaterialComponent* materialComponent);
+
 public:
 	GLuint m_VAO = 0;
 	GLuint m_VBO = 0;

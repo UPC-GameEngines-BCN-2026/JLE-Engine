@@ -148,7 +148,9 @@ bool Render::Update() {
         auto* materialComponent = static_cast<MaterialComponent*>(gameObject->GetComponent(ComponentType::MATERIAL));
         if (!transformComponent || !meshComponent || !materialComponent) continue; // core Components that need to exist. We can change this.
 
-        glUseProgram(materialComponent->GetShaderProgram().program);
+        GLuint program = materialComponent->GetShaderProgram().program;
+        glUseProgram(program);
+        glUniform1f(glGetUniformLocation(program, "isOutline"), 0.0f);
 
         glm::mat4 mvp = projectionMatrix * viewMatrix * transformComponent->modelMat;
         glUniformMatrix4fv(modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(mvp));

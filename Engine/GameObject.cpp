@@ -33,7 +33,7 @@ void GameObject::CreateComponents(const std::vector<ComponentType>& newComponent
 	}
 }
 
-Component& GameObject::CreateComponent(ComponentType type) {
+Component& GameObject::CreateComponent(const ComponentType& type) {
 	std::unique_ptr<Component> component;
 
 	switch(type) {
@@ -59,7 +59,7 @@ Component& GameObject::CreateComponent(ComponentType type) {
 	return *ret;
 }
 
-Component* GameObject::GetComponent(ComponentType type) {
+Component* GameObject::GetComponent(const ComponentType& type) {
 	for (auto& component : components) {
 		if (component->type == type) {
 			return component.get();
@@ -106,9 +106,34 @@ void GameObject::GetAllGameObjects(std::vector<GameObject*>& vec) {
 	}
 }
 
+void GameObject::AddChild(GameObject* gameObject)
+{
+	children.emplace_back(gameObject);
+	gameObject->parent = this;
+}
+
+void GameObject::RemoveChild(GameObject* gameObject)
+{
+	for (auto& child : children) {
+		if (child == gameObject) {
+			children.erase(std::remove(children.begin(), children.end(), gameObject), children.end());
+			break;
+		}
+	}
+}
+
+bool GameObject::IsDescendantOf(GameObject* ancestor)
+{
+	for (GameObject* parent = this->parent; parent != nullptr; parent = parent->parent)
+	{
+		if (parent == ancestor) return true;
+	}
+	return false;
+}
+
 void GameObject::Render() {
 
-	auto* meshComponent = static_cast<MeshComponent*>(GetComponent(ComponentType::MESH));
+	/*auto* meshComponent = static_cast<MeshComponent*>(GetComponent(ComponentType::MESH));
 	if (!meshComponent) return;
 	auto* materialComponent = static_cast<MaterialComponent*>(GetComponent(ComponentType::MATERIAL));
 	if (!materialComponent) return;
@@ -125,6 +150,7 @@ void GameObject::Render() {
 		nullptr
 	);
 	glBindVertexArray(0);
+	glBindVertexArray(0);*/
 }
 
 void GameObject::RenderWireframe() { //TOO: Make it work when also rendering the mesh

@@ -32,17 +32,18 @@ std::vector<GameObject*> Scene::GetGameObjects()
 	return ret;
 }
 
-void Scene::AddGameObject(std::unique_ptr<GameObject> gameObject)
+void Scene::AddGameObject(GameObject* gameObject)
 {
 	if (!rootGameObject) {
-		rootGameObject = std::move(gameObject);
+		rootGameObject = gameObject;
 		return;
 	}
-	rootGameObject->children.emplace_back(std::move(gameObject));
+	rootGameObject->AddChild(gameObject);
+	gameObject->parent = rootGameObject;
 }
 
-std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
-	auto newGameObject = std::make_unique<GameObject>();
+GameObject* Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
+	auto newGameObject = new GameObject();
 	newGameObject->name = name;
 	newGameObject->CreateComponents({ ComponentType::TRANSFORM, ComponentType::MESH, ComponentType::MATERIAL });
 
