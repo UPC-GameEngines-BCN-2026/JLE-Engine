@@ -103,39 +103,43 @@ void Engine::Octree::Insert(GameObject* gameObject)
 
 void Engine::Octree::InsertInternal(Node* node, GameObject* gameObject, uint8_t depth)
 {
-	if (depth > m_maxDepth) return;
+	if (!IsAABBInside(gameObject->GetAABB(), node->aabb)) return;
 
-	if (IsAABBInside(gameObject->GetAABB(), node->aabb)) {
-		node->gameObjects.emplace_back(gameObject);
-		return;
-	}
-
-	if (node->gameObjects.size() < m_maxObjectsPerNode) {
-		node->gameObjects.emplace_back(gameObject);
-		return;
-	}
-
-	if (depth < m_maxDepth && node->children.empty()) { //if can't be inside an already existing node, subdivide the current one
-		std::vector<AABB> subAABBs = node->aabb.GetSubAABB();
-		for (size_t i = 0; i < 8; ++i) {
-			node->children._Elems[i] = new Node(subAABBs[i]);
+	if (node->IsLeaf()) {
+		if (node->gameObjects.size() < m_maxObjectsPerNode) {
+			node->gameObjects.emplace_back(gameObject);
+			return;
 		}
+		//subdivide and redistribute
+		if (depth < m_maxDepth) {
+			std::vector<GameObject*> gameObjects = node->gameObjects;
+			gameObjects.emplace_back(gameObject);
+			node->gameObjects.clear();
 
-		std::vector<GameObject*> gameObjects = node->gameObjects;
-		unsigned int remaining = gameObjects.size();
-		for (auto child : node->children) { //redistribute its game objects
-			if (remaining == 0) break;
-			for (const auto gameObject : gameObjects) {
-				if (IsAABBInside(gameObject->GetAABB(), child->aabb)) {
-					child->gameObjects.emplace_back(gameObject);
-					--remaining;
-
-					auto it = std::find(node->gameObjects.begin(), node->gameObjects.end(), gameObject);
-					node->gameObjects.erase(it); //if any game object doesn't fit in any child, the node keeps it
-				}
+			std::vector<AABB> subAABBs = node->aabb.GetSubAABB();
+			for (size_t i = 0; i < 8; ++i) {
+				node->children[i] = new Node(subAABBs[i]);
 			}
+
+			for (auto gameObjectToMove : gameObjects) {
+				InsertInternal(node, gameObjectToMove, depth);
+			}
+
+			return;
+		}
+		
+		node->gameObjects.emplace_back(gameObject);
+		return;
+	}
+
+	for (auto child : node->children) {
+		if (IsAABBInside(gameObject->GetAABB(), child->aabb)) {
+			InsertInternal(child, gameObject, depth + 1);
+			return;
 		}
 	}
+
+	node->gameObjects.emplace_back(gameObject);
 }
 
 void Engine::Octree::Remove(GameObject* gameObject) {
@@ -158,32 +162,51 @@ void Engine::Octree::RemoveInternal(Node* node, GameObject* gameObject)
 	}
 }
 
-void Engine::Octree::CollectGameObjectsIntersectionWithRay(glm::vec3 rayOrigin, glm::vec3 rayDirection, std::vector<GameObject*>& objects)
+void Engine::Octree::CollectGameObjectsIntersectionWithRay(glm::vec3& rayOrigin, glm::vec3& rayDirection, std::vector<GameObject*>& objects)
 {
-	CollectGameObjectsIntersectionWithRayInternal(m_root, rayOrigin, rayDirection, objects);
+	CollectGameObjectsIntersectionWithRayInternal(m_root, rayOrigin, rayDirection, &objects);
 }
 
-void Engine::Octree::CollectGameObjectsIntersectionWithRayInternal(Node* node, const glm::vec3& rayOrigin, const glm::vec3 rayDirection, std::vector<GameObject*>& objects)
+GameObject* Engine::Octree::GetClickedGameObject(const glm::vec3& rayOrigin, const glm::vec3 rayDirection)
+{
+	ClosestHit closestHit;
+	CollectGameObjectsIntersectionWithRayInternal(m_root, rayOrigin, rayDirection, nullptr, &closestHit);
+	return closestHit.closestGameObject;
+}
+
+void Engine::Octree::CollectGameObjectsIntersectionWithRayInternal(Node* node, const glm::vec3& rayOrigin, const glm::vec3& rayDirection, std::vector<GameObject*>* objects, ClosestHit* closestHit)
 {
 	if (node == nullptr) return;
 
 	glm::vec3 min, max;
 	node->aabb.GetMinMax(min, max);
-	if (!RayCollidesAABB(rayOrigin, rayDirection, min, max)) return;
+
+	RayCollision rayCollision;
+	if (!RayCollidesAABB(rayOrigin, rayDirection, min, max, rayCollision)) return;
 
 	for (GameObject* gameObject : node->gameObjects) {
 		gameObject->GetAABB().GetMinMax(min, max);
-		if (RayCollidesAABB(rayOrigin, rayDirection, min, max)) {
-			objects.push_back(gameObject);
+		if (RayCollidesAABB(rayOrigin, rayDirection, min, max, rayCollision)) {
+			if (objects) {
+				objects->push_back(gameObject);
+			}
+
+			if (closestHit) {
+				float t = std::max(rayCollision.t, 0.f);
+				if (t < closestHit->closestT) {
+					closestHit->closestT = t;
+					closestHit->closestGameObject = gameObject;
+				}
+			}
 		}
 	}
 
 	for (Node* child : node->children) {
-		CollectGameObjectsIntersectionWithRayInternal(child, rayOrigin, rayDirection, objects);
+		CollectGameObjectsIntersectionWithRayInternal(child, rayOrigin, rayDirection, objects, closestHit);
 	}
 }
 
-bool Engine::Octree::RayCollidesAABB(const glm::vec3& rayOrigin, const glm::vec3& rayDirection, const glm::vec3& min, const glm::vec3& max)
+bool Engine::Octree::RayCollidesAABB(const glm::vec3& rayOrigin, const glm::vec3& rayDirection, const glm::vec3& min, const glm::vec3& max, RayCollision& rayCollision)
 {
 	float tIn = -1e10f;
 	float tOut = 1e10f;
@@ -207,6 +230,7 @@ bool Engine::Octree::RayCollidesAABB(const glm::vec3& rayOrigin, const glm::vec3
 		if (tIn > tOut) return false;
 	}
 
+	rayCollision.t = tIn;
 	return tOut >= 0.f;
 }
 

@@ -9,16 +9,23 @@ namespace Engine
 {
 	class Octree
 	{
+		struct RayCollision {
+			float t;
+		};
+
+		struct ClosestHit{
+			GameObject* closestGameObject = nullptr; 
+			float closestT = 1e10;
+		};
+
 		struct Node { //inside because of invisibility. No need for others to know about Node
 			static constexpr size_t CHILD_NODE_COUNT = 8;
 			AABB aabb;
 			std::vector<GameObject*> gameObjects;
-			std::array<Node*, CHILD_NODE_COUNT> children;
-
-			//More info is needed
+			std::array<Node*, CHILD_NODE_COUNT> children{};
 
 			Node() {}
-			Node(const AABB& nodeAABB) { this->aabb = nodeAABB; }
+			Node(const AABB& nodeAABB) : aabb(nodeAABB) {}
 
 			bool IsLeaf() const {
 				for (const Node* child : children) {
@@ -42,8 +49,8 @@ namespace Engine
 		void AABBDebugDraw(GameObject* gameObject);
 		void InsertInternal(Node* node, GameObject* gameObject, uint8_t depth);
 		void RemoveInternal(Node* node, GameObject* gameObject);
-		void CollectGameObjectsIntersectionWithRayInternal(Node* node, const glm::vec3& rayOrigin, const glm::vec3 rayDirection, std::vector<GameObject*>& objects); //traverse the tree, then Ray AABB test: if passes -> add it in gameObject vector
-		bool RayCollidesAABB(const glm::vec3& rayOrigin, const glm::vec3& rayDirection, const glm::vec3& min, const glm::vec3& max);
+		void CollectGameObjectsIntersectionWithRayInternal(Node* node, const glm::vec3& rayOrigin, const glm::vec3& rayDirection, std::vector<GameObject*>* objects = nullptr, ClosestHit* closestHit = nullptr);
+		bool RayCollidesAABB(const glm::vec3& rayOrigin, const glm::vec3& rayDirection, const glm::vec3& min, const glm::vec3& max, RayCollision& rayCollision = RayCollision());
 		bool AABBsIntersect(const AABB& aabb1, const AABB& aabb2);
 		bool IsAABBInside(const AABB& aabb1, const AABB& aabb2); //Is aabb1 inside aabb2?
 
@@ -55,6 +62,7 @@ namespace Engine
 		void RenderDebug() const;
 		void Insert(GameObject* gameObject);
 		void Remove(GameObject* gameObject);
-		void CollectGameObjectsIntersectionWithRay(glm::vec3 rayOrigin, glm::vec3 rayDirection, std::vector<GameObject*>& objects);
+		void CollectGameObjectsIntersectionWithRay(glm::vec3& rayOrigin, glm::vec3& rayDirection, std::vector<GameObject*>& objects);
+		GameObject* GetClickedGameObject(const glm::vec3& rayOrigin, const glm::vec3 rayDirection);
 	};
 }
