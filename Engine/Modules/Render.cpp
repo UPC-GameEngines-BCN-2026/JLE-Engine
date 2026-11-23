@@ -25,6 +25,7 @@
 #include "../Components/TransformComponent.h"
 #include "../Components/MeshComponent.h"
 #include "../Components/MaterialComponent.h"
+#include "../Components/CameraComponent.h"
 
 //Grid
 #include "../Grid/Grid.h"

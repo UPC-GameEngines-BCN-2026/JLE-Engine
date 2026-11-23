@@ -588,6 +588,10 @@ bool Editor::PostUpdate() {
                     ImGui::SliderFloat("FOV", &cameraComponent->fov, 0.1, 360.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
                     ImGui::SliderFloat("Near Plane", &cameraComponent->nearPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
                     ImGui::SliderFloat("Far Plane", &cameraComponent->farPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+
+                    if (ImGui::Button("Set Active Camera")) {
+                        
+                    }
                 }
             }
             else {
