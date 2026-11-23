@@ -32,17 +32,17 @@ std::vector<GameObject*> Scene::GetGameObjects()
 	return ret;
 }
 
-void Scene::AddGameObject(GameObject* gameObject)
+void Scene::AddGameObject(std::unique_ptr<GameObject> gameObject)
 {
 	if (!rootGameObject) {
-		rootGameObject = gameObject;
+		rootGameObject = std::move(gameObject);
 		return;
 	}
-	rootGameObject->children.emplace_back(gameObject);
+	rootGameObject->children.emplace_back(std::move(gameObject));
 }
 
-GameObject* Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
-	GameObject* newGameObject = new GameObject();
+std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
+	auto newGameObject = std::make_unique<GameObject>();
 	newGameObject->name = name;
 	newGameObject->CreateComponents({ ComponentType::TRANSFORM, ComponentType::MESH, ComponentType::MATERIAL });
 
@@ -74,7 +74,7 @@ bool Scene::Awake() {
 }
 
 bool Scene::Start() {
-	rootGameObject = new GameObject();
+	rootGameObject = std::make_unique<GameObject>();
 	rootGameObject->CreateComponents({ ComponentType::TRANSFORM });
 
 	auto bakerHouse = App::GetInstance().modelLoader->LoadMesh("Data/BakerHouse.fbx");
@@ -91,10 +91,9 @@ bool Scene::Start() {
 			}
 		}
 
-		bakerHouse->SetParent(App::GetInstance().scene->GetRootGameObject());
+		bakerHouse->SetParent(App::GetInstance().scene->rootGameObject.get());
 		AddGameObject(std::move(bakerHouse));
 	}
-
 	auto lash = App::GetInstance().modelLoader->LoadMesh("Data/lash.fbx");
 	if (lash) {
 		lash->name = "LAsh";
@@ -108,10 +107,9 @@ bool Scene::Start() {
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
 			}
 		}
-		lash->SetParent(App::GetInstance().scene->GetRootGameObject());
+		lash->SetParent(App::GetInstance().scene->rootGameObject.get());
 		AddGameObject(std::move(lash));
 	}
-
 	auto srChina = App::GetInstance().modelLoader->LoadMesh("Data/Sr.China.fbx");
 	if (srChina) {
 		srChina->name = "Sr. China";
@@ -126,8 +124,8 @@ bool Scene::Start() {
 			}
 		}
 
-		srChina->SetParent(App::GetInstance().scene->GetRootGameObject());
-		AddGameObject(srChina);
+		srChina->SetParent(App::GetInstance().scene->rootGameObject.get());
+		AddGameObject(std::move(srChina));
 	}
 	return true;
 }
