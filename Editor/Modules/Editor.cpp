@@ -429,16 +429,12 @@ bool Editor::PostUpdate() {
     //Hierarchy
     if (editorSettings.showHierarchy) {
         if (ImGui::Begin("Hierarchy")) {
-            ShowGameObjectHierarchy(App::GetInstance().scene->GetRootGameObject());
-        }
-        ImGui::End();
-        /*if (ImGui::Begin("Hierarchy")) {
             if (ImGui::BeginPopupContextItem()) {
                 if (ImGui::Button("Add empty")) {
-                    GameObject* newGameObject = new GameObject();
+                    std::unique_ptr<GameObject> newGameObject = std::make_unique<GameObject>();
                     newGameObject->name = "Empty";
                     newGameObject->CreateComponents({ ComponentType::TRANSFORM });
-                    pendingToAdd = newGameObject;
+                    pendingToAdd = &newGameObject;
                 }
 
                 ImGui::EndPopup();
@@ -450,26 +446,26 @@ bool Editor::PostUpdate() {
         }
 
         if (pendingReparentChild && pendingReparentParent) {
-            ReparentGameObject(pendingReparentChild, pendingReparentParent);
+            ReparentGameObject(*pendingReparentChild, *pendingReparentParent);
             pendingReparentChild = nullptr;
             pendingReparentParent = nullptr;
         }
         if (pendingToDelete) {
-            if (pendingToDelete == App::GetInstance().scene->GetSelectedGameObject()) {
+            if (pendingToDelete->get() == App::GetInstance().scene->GetSelectedGameObject()) {
                 App::GetInstance().scene->SetSelectedGameObject(nullptr);
             }
-            DeleteGameObject(pendingToDelete);
+            DeleteGameObject(*pendingToDelete);
             pendingToDelete = nullptr;
         }
         if (pendingToAdd) {
-            App::GetInstance().scene->AddGameObject(pendingToAdd);
+            App::GetInstance().scene->AddGameObject(*pendingToAdd);
             pendingToAdd = nullptr;
         }
         if (pendingToAddChild) {
-            pendingToAddChildTo->AddChild(pendingToAddChild);
+            pendingToAddChildTo->get()->AddChild(*pendingToAddChild);
             pendingToAddChild = nullptr;
             pendingToAddChildTo = nullptr;
-        }*/
+        }
     }
 
     //Inspector window
@@ -729,8 +725,8 @@ void Editor::HandleDragDrop(GameObject* gameObject) {
 
             if (droppedObject != gameObject) {
                 if (!gameObject->IsDescendantOf(droppedObject)) {
-                    pendingReparentChild = droppedObject;
-                    pendingReparentParent = gameObject;
+                    *pendingReparentChild->get() = *droppedObject;
+                    *pendingReparentParent->get() = *gameObject;
                 }
             }
         }
@@ -741,35 +737,6 @@ void Editor::HandleDragDrop(GameObject* gameObject) {
 
 void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
     ImGui::PushID(gameObject);
-
-    App::GetInstance().camera->orbitCentre = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM))->position;
-
-    if (!gameObject->HasChildren()) {
-        if (ImGui::Selectable(gameObject->name.c_str(), gameObject == App::GetInstance().scene->GetSelectedGameObject())) {
-            App::GetInstance().scene->SetSelectedGameObject(gameObject);
-        }
-    }
-    else {
-        ImGuiTreeNodeFlags selected = ImGuiTreeNodeFlags_None;
-        if (gameObject == App::GetInstance().scene->GetSelectedGameObject()) {
-            selected = ImGuiTreeNodeFlags_Selected;
-        }
-
-        if (ImGui::TreeNodeEx(gameObject->name.c_str(), selected)) {
-            if (ImGui::IsItemClicked()) {
-                App::GetInstance().scene->SetSelectedGameObject(gameObject);
-            }
-
-            for (auto& child : gameObject->children) {
-                ShowGameObjectHierarchy(child.get());
-            }
-
-            ImGui::TreePop();
-        }
-    }
-
-    ImGui::PopID();
-    /*ImGui::PushID(gameObject);
 
     App::GetInstance().camera->orbitCentre = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM))->position;
 
@@ -790,15 +757,15 @@ void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
 
     if(ImGui::BeginPopupContextItem()) {
         if (ImGui::Button("Delete")) {
-            pendingToDelete = gameObject;
+            *pendingToDelete->get() = *gameObject;
             ImGui::CloseCurrentPopup();
         }
         if (ImGui::Button("Create children")) { 
             GameObject* newGameObject = new GameObject();
             newGameObject->name = "Empty children";
             newGameObject->CreateComponents({ ComponentType::TRANSFORM });
-            pendingToAddChild = newGameObject;
-            pendingToAddChildTo = gameObject;
+            *pendingToAddChild->get() = *newGameObject;
+            *pendingToAddChildTo->get() = *gameObject;
             ImGui::CloseCurrentPopup();
         }
 
@@ -808,36 +775,36 @@ void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
     HandleDragDrop(gameObject);
 
     if (open && gameObject->HasChildren()) {
-        for (auto child : gameObject->GetChildren()) {
-            ShowGameObjectHierarchy(child);
+        for (auto& child : gameObject->GetChildren()) {
+            ShowGameObjectHierarchy(child.get());
         }
 
         ImGui::TreePop();
     }
 
-    ImGui::PopID();*/
+    ImGui::PopID();
 }
 
-//void Editor::ReparentGameObject(GameObject* gameObject, GameObject* parent) {
-//    if (gameObject->parent) {
-//        gameObject->parent->RemoveChild(gameObject);
-//    }
-//    gameObject->parent = parent;
-//    gameObject->parent->AddChild(gameObject);
-//}
+void Editor::ReparentGameObject(std::unique_ptr<GameObject>& gameObject, std::unique_ptr<GameObject>& parent) {
+    if (gameObject->parent) {
+        gameObject->parent->RemoveChild(gameObject);
+    }
+    gameObject->parent = parent.get();
+    gameObject->parent->AddChild(gameObject);
+}
 
-//void Editor::DeleteGameObject(GameObject* gameObject) {
-//    if (!gameObject->parent) {
-//        return; //delete root?
-//    }
-//    gameObject->parent->RemoveChild(gameObject);
-//    for (auto child : gameObject->GetChildren()) {
-//        child->parent = gameObject->parent;
-//        gameObject->parent->AddChild(child);
-//    }
-//        
-//    delete gameObject;
-//}
+void Editor::DeleteGameObject(std::unique_ptr<GameObject>& gameObject) {
+    if (!gameObject->parent) {
+        return; //delete root?
+    }
+    gameObject->parent->RemoveChild(gameObject);
+    for (auto& child : gameObject->GetChildren()) {
+        child->parent = gameObject->parent;
+        gameObject->parent->AddChild(child);
+    }
+        
+    gameObject.release();
+}
 
 void Editor::ProcessDropFile(const std::string fileFullPath) {
     std::filesystem::path fileName = fileFullPath;
