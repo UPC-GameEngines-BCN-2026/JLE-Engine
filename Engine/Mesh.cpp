@@ -54,23 +54,17 @@ Mesh::~Mesh() {
 void Mesh::Render(MaterialComponent* materialComponent) {
 	glBindVertexArray(m_VAO);
 
-	for (unsigned int i = 0; i < m_Meshes.size(); i++) {
-		unsigned int materialIndex = m_Meshes[i].materialIndex;
-
-		if (materialComponent) {
-			if (materialIndex < materialComponent->m_Textures.size() && materialComponent->m_Textures[materialIndex]) {
-				materialComponent->m_Textures[materialIndex]->Bind(GL_TEXTURE0);
-			}
-		}
-
-		glDrawElementsBaseVertex(GL_TRIANGLES,
-			m_Meshes[i].numIndices,
-			GL_UNSIGNED_INT,
-			(void*)(sizeof(unsigned int) * m_Meshes[i].baseIndex),
-			m_Meshes[i].baseVertex
-		);
-
+	if (materialComponent && materialComponent->m_Texture) {
+		materialComponent->m_Texture->Bind(COLOR_TEXTURE_UNIT);
 	}
+
+	glDrawElements(GL_TRIANGLES,
+		m_Indices.size(),
+		GL_UNSIGNED_INT,
+		nullptr
+	);
+
+	glBindVertexArray(0);
 }
 
 void Mesh::Clear() {

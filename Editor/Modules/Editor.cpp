@@ -435,6 +435,10 @@ bool Editor::PostUpdate() {
     //Hierarchy
     if (editorSettings.showHierarchy) {
         if (ImGui::Begin("Hierarchy")) {
+            ShowGameObjectHierarchy(App::GetInstance().scene->GetRootGameObject());
+        }
+        ImGui::End();
+        /*if (ImGui::Begin("Hierarchy")) {
             if (ImGui::BeginPopupContextItem()) {
                 if (ImGui::Button("Add empty")) {
                     GameObject* newGameObject = new GameObject();
@@ -471,7 +475,7 @@ bool Editor::PostUpdate() {
             pendingToAddChildTo->AddChild(pendingToAddChild);
             pendingToAddChild = nullptr;
             pendingToAddChildTo = nullptr;
-        }
+        }*/
     }
 
     //Inspector window
@@ -525,7 +529,7 @@ bool Editor::PostUpdate() {
                         ImGui::Text("Vertices: %i", mesh.m_Positions.size());
                         ImGui::Text("Normals: %i", mesh.m_vertexNormals.size());
                         ImGui::Text("Indices: %i", mesh.m_Indices.size());
-                        ImGui::Text("Submeshes: %i", mesh.m_Meshes.size());
+                        //ImGui::Text("Submeshes: %i", mesh.m_Meshes.size());
                         //ImGui::Text("Textures: %i", mesh.m_Textures.size());
 
                         ImGui::Text("");
@@ -545,33 +549,26 @@ bool Editor::PostUpdate() {
                     if (materialComponent) {
                         ImGui::Checkbox("Checkers Texture", &materialComponent->checkersTexture);
                         if (materialComponent->checkersTexture != materialComponent->changeToCheckers) {
-                            for (const auto& texture : materialComponent->m_Textures) {
-                                if (texture == NULL) continue;
-                                if (materialComponent->checkersTexture)
-                                {
-                                    App::GetInstance().textureLoader->LoadCheckers(texture);
-                                }
-                                else {
-                                    App::GetInstance().textureLoader->ReturnFromCheckers(texture);
-                                }
+                            if (materialComponent->checkersTexture) {
+                                App::GetInstance().textureLoader->LoadCheckers(materialComponent->m_Texture);
                             }
-                            materialComponent->changeToCheckers = materialComponent->checkersTexture;
+                            else {
+                                App::GetInstance().textureLoader->ReturnFromCheckers(materialComponent->m_Texture);
+                            }
                         }
-                        for (int i = 0; i < materialComponent->m_Textures.size(); i++) {
-                            //for (const auto& texture : materialComponent->m_Textures) {
-                            ImGui::PushID(i);
-                            if (ImGui::Button("Change Texture")) {
-                                FileExplorerTextures();
-                                textureToChange = materialComponent->m_Textures[i];
-                            }
-                            ImGui::PopID();
-                            if (materialComponent->m_Textures[i] == NULL) {
-                                ImGui::Text("No Texture path in this channel");
-                                ImGui::Separator();
-                                continue;
-                            }
-                            ImGui::Text("Texture path: %s", materialComponent->m_Textures[i]->m_fileName.c_str());
-                            ImGui::Text("Texture size: %i", materialComponent->m_Textures[i]->byteSize, " bytes");
+                        materialComponent->changeToCheckers = materialComponent->checkersTexture;
+
+                        if (ImGui::Button("Change Texture")) {
+                            FileExplorerTextures();
+                            textureToChange = materialComponent->m_Texture;
+                        }
+                        if (materialComponent->m_Texture == NULL) {
+                            ImGui::Text("No Texture path in this channel");
+                            ImGui::Separator();
+                        }
+                        else {
+                            ImGui::Text("Texture path: %s", materialComponent->m_Texture->m_fileName.c_str());
+                            ImGui::Text("Texture size: %i", materialComponent->m_Texture->byteSize, " bytes");
                             ImGui::Separator();
                         }
                     }
@@ -580,11 +577,12 @@ bool Editor::PostUpdate() {
                             selectedObject->CreateComponents({ ComponentType::MATERIAL });
                         }
                     }
-                }
 
-            }
-            else {
-                ImGui::Text("No object selected.");
+
+                }
+                else {
+                    ImGui::Text("No object selected.");
+                }
             }
         }
         ImGui::End();
@@ -753,6 +751,35 @@ void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
 
     App::GetInstance().camera->orbitCentre = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM))->position;
 
+    if (!gameObject->HasChildren()) {
+        if (ImGui::Selectable(gameObject->name.c_str(), gameObject == App::GetInstance().scene->GetSelectedGameObject())) {
+            App::GetInstance().scene->SetSelectedGameObject(gameObject);
+        }
+    }
+    else {
+        ImGuiTreeNodeFlags selected = ImGuiTreeNodeFlags_None;
+        if (gameObject == App::GetInstance().scene->GetSelectedGameObject()) {
+            selected = ImGuiTreeNodeFlags_Selected;
+        }
+
+        if (ImGui::TreeNodeEx(gameObject->name.c_str(), selected)) {
+            if (ImGui::IsItemClicked()) {
+                App::GetInstance().scene->SetSelectedGameObject(gameObject);
+            }
+
+            for (auto& child : gameObject->children) {
+                ShowGameObjectHierarchy(child.get());
+            }
+
+            ImGui::TreePop();
+        }
+    }
+
+    ImGui::PopID();
+    /*ImGui::PushID(gameObject);
+
+    App::GetInstance().camera->orbitCentre = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM))->position;
+
     ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_SpanAvailWidth;
 
     if (!gameObject->HasChildren()) {
@@ -795,52 +822,48 @@ void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
         ImGui::TreePop();
     }
 
-    ImGui::PopID();
+    ImGui::PopID();*/
 }
 
-void Editor::ReparentGameObject(GameObject* gameObject, GameObject* parent) {
-    if (gameObject->parent) {
-        gameObject->parent->RemoveChild(gameObject);
-    }
-    gameObject->parent = parent;
-    gameObject->parent->AddChild(gameObject);
-}
+//void Editor::ReparentGameObject(GameObject* gameObject, GameObject* parent) {
+//    if (gameObject->parent) {
+//        gameObject->parent->RemoveChild(gameObject);
+//    }
+//    gameObject->parent = parent;
+//    gameObject->parent->AddChild(gameObject);
+//}
 
-void Editor::DeleteGameObject(GameObject* gameObject) {
-    if (!gameObject->parent) {
-        return; //delete root?
-    }
-    gameObject->parent->RemoveChild(gameObject);
-    for (auto child : gameObject->GetChildren()) {
-        child->parent = gameObject->parent;
-        gameObject->parent->AddChild(child);
-    }
-        
-    delete gameObject;
-}
+//void Editor::DeleteGameObject(GameObject* gameObject) {
+//    if (!gameObject->parent) {
+//        return; //delete root?
+//    }
+//    gameObject->parent->RemoveChild(gameObject);
+//    for (auto child : gameObject->GetChildren()) {
+//        child->parent = gameObject->parent;
+//        gameObject->parent->AddChild(child);
+//    }
+//        
+//    delete gameObject;
+//}
 
 void Editor::ProcessDropFile(const std::string fileFullPath) {
     std::filesystem::path fileName = fileFullPath;
     if (fileName.extension() == ".fbx" ||
-        fileName.extension() == ".obj") {
+        fileName.extension() == ".obj" ||
+        fileName.extension() == ".FBX") {
 
         LOG("Loading 3D Model: " + fileName.filename().string());
-        auto newGameObject = new GameObject();
+
+        auto newGameObject = App::GetInstance().modelLoader->LoadMesh(fileFullPath);
         newGameObject->name = fileName.filename().string().substr(0, fileName.filename().string().size() - fileName.extension().string().size());
-        newGameObject->CreateComponents({ ComponentType::MESH, ComponentType::TRANSFORM, ComponentType::MATERIAL });
 
-        auto* meshComponent = static_cast<MeshComponent*>(newGameObject->GetComponent(ComponentType::MESH));
-        auto* transformComponent = static_cast<TransformComponent*>(newGameObject->GetComponent(ComponentType::TRANSFORM));
         auto* materialComponent = static_cast<MaterialComponent*>(newGameObject->GetComponent(ComponentType::MATERIAL));
-
-        meshComponent->mesh = App::GetInstance().modelLoader->LoadMesh(fileFullPath);
-        meshComponent->SetData(*meshComponent);
-        transformComponent->position = { 0,0,0 };
-        materialComponent->m_Textures = App::GetInstance().textureLoader->InitMaterials(fileFullPath, materialComponent->hasTexture);
-        if (!materialComponent->hasTexture) {
-            App::GetInstance().textureLoader->ChangeTexture(materialComponent->m_Textures, 0, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
+        if (materialComponent) {
+            if (!materialComponent->hasTexture) {
+                App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
+            }
         }
-        App::GetInstance().scene->AddGameObject(newGameObject);
+        App::GetInstance().scene->AddGameObject(std::move(newGameObject));
     }
     else if (fileName.extension() == ".png" ||
         fileName.extension() == ".dds") {
@@ -855,7 +878,7 @@ void Editor::ProcessDropFile(const std::string fileFullPath) {
             LOG("No texture to update");
         }
         else {
-            App::GetInstance().textureLoader->ChangeTexture(materialComponent->m_Textures, 0, fileFullPath, materialComponent->hasTexture);
+            App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
         }
     }
     else {

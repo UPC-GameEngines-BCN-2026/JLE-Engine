@@ -17,17 +17,18 @@ public:
 	bool Update();
 
 	std::vector<GameObject*> GetGameObjects();
-	GameObject* GetRootGameObject() { return rootGameObject; }
+	GameObject* GetRootGameObject() { return rootGameObject.get(); }
 
-	void AddGameObject(GameObject* gameObject);
+	void AddGameObject(std::unique_ptr<GameObject> gameObject);
 
 	GameObject* GetSelectedGameObject() { return selectedGameObject; }
 	void SetSelectedGameObject(GameObject* newSelectedGameObject) { selectedGameObject = newSelectedGameObject; }
 	
 	std::unique_ptr<GameObject> CreateCamera(glm::vec3 position, std::string name);
-	GameObject* CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name = "Primitive");
+	std::unique_ptr<GameObject> CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name = "Primitive");
 
 private:
-	GameObject* rootGameObject;
+	std::unique_ptr<GameObject> rootGameObject;
+	std::vector<std::unique_ptr<GameObject>> gameObjects;
 	GameObject* selectedGameObject = nullptr;
 };

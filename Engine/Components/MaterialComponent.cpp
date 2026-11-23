@@ -18,9 +18,7 @@ MaterialComponent::MaterialComponent(GameObject* owner)
 }
 
 void MaterialComponent::CleanUp() {
-	for (unsigned int i = 0; i < m_Textures.size(); i++) {
-		SAFE_DELETE(m_Textures[i]);
-	}
+	SAFE_DELETE(m_Texture);
 }
 void MaterialComponent::CreateDefaultTexture() {
 	GLubyte white[4] = { 255, 255, 255, 255 };

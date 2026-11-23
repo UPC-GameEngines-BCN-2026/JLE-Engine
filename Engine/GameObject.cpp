@@ -112,21 +112,22 @@ void GameObject::GetAllGameObjects(std::vector<GameObject*>& vec) {
 	}
 }
 
-void GameObject::AddChild(GameObject* gameObject)
-{
-	children.emplace_back(gameObject);
-	gameObject->parent = this;
-}
-
-void GameObject::RemoveChild(GameObject* gameObject)
-{
-	for (auto& child : children) {
-		if (child == gameObject) {
-			children.erase(std::remove(children.begin(), children.end(), gameObject), children.end());
-			break;
-		}
-	}
-}
+//void GameObject::AddChild(GameObject* gameObject)
+//{
+//	if (!gameObject) return;
+//	gameObject->parent = this;
+//	children.emplace_back(gameObject);
+//}
+//
+//void GameObject::RemoveChild(GameObject* gameObject)
+//{
+//	for (auto& child : children) {
+//		if (child == gameObject) {
+//			children.erase(std::remove(children.begin(), children.end(), gameObject), children.end());
+//			break;
+//		}
+//	}
+//}
 
 bool GameObject::IsDescendantOf(GameObject* ancestor)
 {
@@ -146,22 +147,15 @@ void GameObject::Render() {
 
 	glBindVertexArray(meshComponent->mesh.m_VAO);
 
-	for (unsigned int i = 0; i < meshComponent->mesh.m_Meshes.size(); i++) {
-		unsigned int materialIndex = meshComponent->mesh.m_Meshes[i].materialIndex;
-
-		if (materialIndex < materialComponent->m_Textures.size() && materialComponent->m_Textures[materialIndex]) {
-			materialComponent->m_Textures[materialIndex]->Bind(COLOR_TEXTURE_UNIT);
-		}
-
-		glDrawElementsBaseVertex(GL_TRIANGLES,
-			meshComponent->mesh.m_Meshes[i].numIndices,
-			GL_UNSIGNED_INT,
-			(void*)(sizeof(unsigned int) * meshComponent->mesh.m_Meshes[i].baseIndex),
-			meshComponent->mesh.m_Meshes[i].baseVertex
-		);
-
+	if (materialComponent && materialComponent->m_Texture) {
+		materialComponent->m_Texture->Bind(COLOR_TEXTURE_UNIT);
 	}
 
+	glDrawElements(GL_TRIANGLES,
+		meshComponent->mesh.m_Indices.size(),
+		GL_UNSIGNED_INT,
+		nullptr
+	);
 	glBindVertexArray(0);*/
 }
 
@@ -175,7 +169,7 @@ void GameObject::RenderWireframe() { //TOO: Make it work when also rendering the
 
 	glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 
-	for (unsigned int i = 0; i < meshComponent->mesh.m_Meshes.size(); i++) {
+	/*for (unsigned int i = 0; i < meshComponent->mesh.m_Meshes.size(); i++) {
 		unsigned int materialIndex = meshComponent->mesh.m_Meshes[i].materialIndex;
 
 		if (materialIndex < materialComponent->m_Textures.size() && materialComponent->m_Textures[materialIndex]) {
@@ -189,7 +183,7 @@ void GameObject::RenderWireframe() { //TOO: Make it work when also rendering the
 			(void*)(sizeof(unsigned int) * meshComponent->mesh.m_Meshes[i].baseIndex),
 			meshComponent->mesh.m_Meshes[i].baseVertex
 		);
-	}
+	}*/
 
 	glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 

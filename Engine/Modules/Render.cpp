@@ -164,7 +164,18 @@ bool Render::Update() {
         }
 
         //Render GameObject---
-        meshComponent->mesh.Render(materialComponent);
+        glBindVertexArray(meshComponent->mesh.m_VAO);
+
+        if (materialComponent && materialComponent->m_Texture) {
+            materialComponent->m_Texture->Bind(GL_TEXTURE0);
+        }
+
+        glDrawElements(
+            GL_TRIANGLES,
+            meshComponent->mesh.m_Indices.size(),
+            GL_UNSIGNED_INT,
+            nullptr
+        );
         //---
 
         glBindVertexArray(0);
