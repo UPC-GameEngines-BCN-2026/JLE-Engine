@@ -5,6 +5,7 @@
 #include "../../Engine/Components/MeshComponent.h"
 #include "../../Engine/Components/TransformComponent.h"
 #include "../../Engine/Components/MaterialComponent.h"
+#include "../../Engine/Components/CameraComponent.h"
 #include "../../Editor/App.h"
 #include "../../Editor/Modules/ModelLoader.h"
 #include "../../Editor/Modules/TextureLoader.h"
@@ -73,6 +74,11 @@ std::unique_ptr<GameObject> Scene::CreateCamera(glm::vec3 position, std::string 
 	newGameObject->name = name;
 	newGameObject->CreateComponents({ ComponentType::TRANSFORM, ComponentType::CAMERA});
 
+	auto* transformComponent = static_cast<TransformComponent*>(newGameObject->GetComponent(ComponentType::TRANSFORM));
+	auto* cameraComponent = static_cast<CameraComponent*>(newGameObject->GetComponent(ComponentType::CAMERA));
+
+	transformComponent->position = position;
+
 	return newGameObject;
 }
 
@@ -135,6 +141,10 @@ bool Scene::Start() {
 		srChina->SetParent(App::GetInstance().scene->rootGameObject.get());
 		AddGameObject(std::move(srChina));
 	}
+
+	auto cameraMain = CreateCamera({ 0,0,0 }, "Main Camera");
+	AddGameObject(std::move(cameraMain));
+
 	return true;
 }
 
