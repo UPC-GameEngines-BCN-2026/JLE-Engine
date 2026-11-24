@@ -42,8 +42,8 @@ public:
 
 	std::vector<std::unique_ptr<GameObject>>& GetChildren() { return children; }
 	bool HasChildren() { return !children.empty(); }
-	void AddChild(std::unique_ptr<GameObject>& gameObject);
-	void RemoveChild(std::unique_ptr<GameObject>& gameObject);
+	void AddChild(std::unique_ptr<GameObject> gameObject);
+	std::unique_ptr<GameObject> RemoveChild(GameObject* child);
 
 	bool IsDescendantOf(GameObject* ancestor);
 
