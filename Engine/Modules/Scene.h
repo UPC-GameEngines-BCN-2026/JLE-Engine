@@ -7,6 +7,10 @@
 class GameObject;
 class Primitive;
 
+namespace Engine {
+	class Octree;
+}
+
 class Scene : public Module {
 public:
 	Scene();
@@ -30,4 +34,5 @@ private:
 	std::unique_ptr<GameObject> rootGameObject;
 	std::vector<std::unique_ptr<GameObject>> gameObjects;
 	GameObject* selectedGameObject = nullptr;
+	Engine::Octree* octree;
 };

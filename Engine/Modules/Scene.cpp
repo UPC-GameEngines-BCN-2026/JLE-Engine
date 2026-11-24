@@ -15,6 +15,8 @@
 
 #include "../Primitives/Cube.h"
 
+#include "../Octree.h"
+
 Scene::Scene() {
 	name = "Scene";
 }
@@ -34,7 +36,9 @@ std::vector<GameObject*> Scene::GetGameObjects()
 
 void Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 {
+	//auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH)); TODO: set up AABB
 	if (!rootGameObject) {
+		//gameObject->SetAABB();
 		rootGameObject = std::move(gameObject);
 		return;
 	}
@@ -73,6 +77,7 @@ std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::ve
 
 bool Scene::Awake() {
 	//parse scene jsons to load GameObjects
+	octree = new Engine::Octree(AABB({ 0, 0, 0 }, {25, 25, 25}), 8, 3);
 	return true;
 }
 
@@ -130,10 +135,14 @@ bool Scene::Start() {
 		srChina->SetParent(App::GetInstance().scene->rootGameObject.get());
 		AddGameObject(std::move(srChina));
 	}
+
+	octree->Insert(rootGameObject.get());
+
 	return true;
 }
 
 bool Scene::Update() {
 	if (rootGameObject) rootGameObject->Update();
+	octree->RenderDebug();
 	return true;
 }
