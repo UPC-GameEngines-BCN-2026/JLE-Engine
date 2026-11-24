@@ -52,8 +52,7 @@ std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::ve
 
 	transformComponent->position = position;
 
-	meshComponent->mesh = App::GetInstance().modelLoader->LoadPrimitive(primitive.vertex, primitive.index); //function tdwadsao make the mesh of primitives. This is because they are not leaded from the FBX so they need to have their VAO binded.
-	App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);// same with textures, as they come in the FBX for the normal GameObjects
+	meshComponent->mesh = App::GetInstance().modelLoader->LoadPrimitive(primitive.vertex, primitive.index);
 
 	//add indices
 	meshComponent->mesh.m_Indices.clear();
@@ -64,6 +63,10 @@ std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::ve
 	App::GetInstance().modelLoader->LoadFaceNormals(meshComponent->mesh);
 
 	meshComponent->mesh.PopulateFaceNormalsBuffers();
+
+	//texture
+	materialComponent->m_Texture = new Texture(App::GetInstance().textureLoader->GetCheckersPath());
+	App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
 
 	return newGameObject;
 }

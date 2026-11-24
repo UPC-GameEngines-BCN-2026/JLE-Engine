@@ -45,7 +45,7 @@ namespace Engine
 	private:
 		void ClearInternal(Node* node);
 
-		void RenderDebugInternal(Node* node) const;
+		void RenderDebugInternal(Node* node);
 		void AABBDebugDraw(GameObject* gameObject);
 		void InsertInternal(Node* node, GameObject* gameObject, uint8_t depth);
 		void RemoveInternal(Node* node, GameObject* gameObject);
@@ -59,7 +59,7 @@ namespace Engine
 
 		void Clear();
 
-		void RenderDebug() const;
+		void RenderDebug();
 		void Insert(GameObject* gameObject);
 		void Remove(GameObject* gameObject);
 		void CollectGameObjectsIntersectionWithRay(glm::vec3& rayOrigin, glm::vec3& rayDirection, std::vector<GameObject*>& objects);

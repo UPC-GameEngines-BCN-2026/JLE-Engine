@@ -22,17 +22,15 @@ void Engine::Octree::ClearInternal(Node* node)
 	delete node;
 }
 
-void Engine::Octree::RenderDebug() const {
+void Engine::Octree::RenderDebug() {
 	RenderDebugInternal(m_root);
 }
 
-void Engine::Octree::RenderDebugInternal(Node* node) const {
+void Engine::Octree::RenderDebugInternal(Node* node) {
 	if (node == nullptr) return;
 
-	//Mesh* mesh = GetAABBfromMesh(node->aabb);
-	//mesh->Render();
 	for (GameObject* gameObject : node->gameObjects) {
-		
+		AABBDebugDraw(gameObject);
 	}
 
 	for (Node* child : node->children) {
@@ -42,21 +40,21 @@ void Engine::Octree::RenderDebugInternal(Node* node) const {
 
 void Engine::Octree::AABBDebugDraw(GameObject* gameObject)
 {
-	/*Mesh mesh;
-	std::vector<float> vertices;
+	Mesh mesh;
 	for (const auto& vertex : gameObject->GetAABB().GetVertex()) {
-		vertices.emplace_back(vertex.x);
-		vertices.emplace_back(vertex.y);
-		vertices.emplace_back(vertex.z);
+		mesh.m_Positions.emplace_back(vertex.x);
+		mesh.m_Positions.emplace_back(vertex.y);
+		mesh.m_Positions.emplace_back(vertex.z);
 
+		/*mesh.
 		vertices.emplace_back(255.f);
 		vertices.emplace_back(255.f);
-		vertices.emplace_back(255.f);
+		vertices.emplace_back(255.f);*/
 
-		vertices.emplace_back(1);
-		vertices.emplace_back(1);
+		mesh.m_TextCoords.emplace_back(Vector2f(1.f, 1.f));
 	}
-	std::vector<GLuint> indices = {
+
+	mesh.m_Indices = {
 
 	3, 2, 6,
 	6, 7, 3,
@@ -75,25 +73,10 @@ void Engine::Octree::AABBDebugDraw(GameObject* gameObject)
 
 	4, 5, 6,
 	6, 7, 4
+
 	};
 
-	glGenVertexArrays(1, &mesh.m_VAO);
-
-	glGenVertexArrays(1, &mesh.m_VBO);
-	glGenVertexArrays(1, &mesh.m_EBO);
-
-	glBindVertexArray(mesh.m_VAO);
-
-	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices.data(), GL_STATIC_DRAW);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices.data(), GL_STATIC_DRAW);
-
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
-	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
-	glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
-
-	glBindVertexArray(0);
-	glBindBuffer(GL_ARRAY_BUFFER, 0);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);*/
+	mesh.Render(nullptr);
 }
 
 void Engine::Octree::Insert(GameObject* gameObject)
