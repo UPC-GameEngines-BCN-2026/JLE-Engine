@@ -36,10 +36,14 @@ std::vector<GameObject*> Scene::GetGameObjects()
 
 void Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 {
-	//auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH)); TODO: set up AABB
+	auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH)); //TODO: set up AABB
+	if (meshComponent) {
+		gameObject->SetAABB(meshComponent->mesh.m_BoundingBox.min, meshComponent->mesh.m_BoundingBox.max);
+	}
 	if (!rootGameObject) {
 		//gameObject->SetAABB();
 		rootGameObject = std::move(gameObject);
+		rootGameObject->SetAABB({ 0,0,0 }, { 20,20,20 });
 		return;
 	}
 	rootGameObject->AddChild(std::move(gameObject));
@@ -82,8 +86,10 @@ bool Scene::Awake() {
 }
 
 bool Scene::Start() {
-	rootGameObject = std::make_unique<GameObject>();
-	rootGameObject->CreateComponents({ ComponentType::TRANSFORM });
+	auto root = std::make_unique<GameObject>();
+	root->CreateComponents({ ComponentType::TRANSFORM });
+
+	AddGameObject(root);
 
 	auto bakerHouse = App::GetInstance().modelLoader->LoadMesh("Data/BakerHouse.fbx");
 	if (bakerHouse) {
@@ -99,7 +105,6 @@ bool Scene::Start() {
 			}
 		}
 
-		bakerHouse->SetParent(App::GetInstance().scene->rootGameObject.get());
 		AddGameObject(std::move(bakerHouse));
 	}
 	auto lash = App::GetInstance().modelLoader->LoadMesh("Data/lash.fbx");
@@ -115,7 +120,6 @@ bool Scene::Start() {
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
 			}
 		}
-		lash->SetParent(App::GetInstance().scene->rootGameObject.get());
 		AddGameObject(std::move(lash));
 	}
 	auto srChina = App::GetInstance().modelLoader->LoadMesh("Data/Sr.China.fbx");
@@ -132,7 +136,6 @@ bool Scene::Start() {
 			}
 		}
 
-		srChina->SetParent(App::GetInstance().scene->rootGameObject.get());
 		AddGameObject(std::move(srChina));
 	}
 

@@ -1,6 +1,8 @@
 #include "Octree.h"
 #include "Components/MeshComponent.h"
 
+#include "../Editor/Log.h"
+
 Engine::Octree::Octree(const AABB& sceneAABB, uint8_t maxDepth, uint32_t maxObjectsPerNode) {
 	m_root = new Node(sceneAABB);
 	m_maxDepth = maxDepth;
@@ -77,6 +79,7 @@ void Engine::Octree::AABBDebugDraw(GameObject* gameObject)
 	};
 
 	mesh.Render(nullptr);
+	LOG("AABB rendered");
 }
 
 void Engine::Octree::Insert(GameObject* gameObject)

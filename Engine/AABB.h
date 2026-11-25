@@ -19,6 +19,11 @@ struct AABB {
 		m_p = p;
 	}
 
+	void Set(const glm::vec3& min, const glm::vec3& max) {
+		m_p = (min + max) * 0.5f;
+		m_vec = (max - min) * 0.5f;
+	}
+
 	std::vector<glm::vec3> GetVertex() const {
 		std::vector<glm::vec3> ret;
 

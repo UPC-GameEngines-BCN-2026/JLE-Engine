@@ -33,8 +33,9 @@ public:
 
 	void SetParent(GameObject* p) { if (parent) parent = nullptr; parent = p; }
 
-	AABB GetAABB() { return aabb; }
+	const AABB& GetAABB() { return aabb; }
 	void SetAABB(const AABB& aabb) { this->aabb = aabb; }
+	void SetAABB(const glm::vec3& min, const glm::vec3& max) { aabb.Set(min, max); }
 
 public:
 	Component* GetComponent(const ComponentType& type);

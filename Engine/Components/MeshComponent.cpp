@@ -1,6 +1,11 @@
 #include "MeshComponent.h"
 #include <iostream>
 
+ MeshComponent::MeshComponent(GameObject* owner) {
+	 this->owner = owner;
+	 type = ComponentType::MESH;
+ }
+
 void MeshComponent::Update() {
 
 }
