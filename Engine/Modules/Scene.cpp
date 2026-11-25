@@ -33,13 +33,13 @@ std::vector<GameObject*> Scene::GetGameObjects()
 	return ret;
 }
 
-void Scene::AddGameObject(std::unique_ptr<GameObject> gameObject)
+void Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 {
 	if (!rootGameObject) {
 		rootGameObject = std::move(gameObject);
 		return;
 	}
-	rootGameObject->children.emplace_back(std::move(gameObject));
+	rootGameObject->AddChild(std::move(gameObject));
 }
 
 std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {

@@ -112,22 +112,23 @@ void GameObject::GetAllGameObjects(std::vector<GameObject*>& vec) {
 	}
 }
 
-//void GameObject::AddChild(GameObject* gameObject)
-//{
-//	if (!gameObject) return;
-//	gameObject->parent = this;
-//	children.emplace_back(gameObject);
-//}
-//
-//void GameObject::RemoveChild(GameObject* gameObject)
-//{
-//	for (auto& child : children) {
-//		if (child == gameObject) {
-//			children.erase(std::remove(children.begin(), children.end(), gameObject), children.end());
-//			break;
-//		}
-//	}
-//}
+void GameObject::AddChild(std::unique_ptr<GameObject> gameObject)
+{
+	if (!gameObject) return;
+	gameObject->parent = this;
+	children.emplace_back(std::move(gameObject));
+}
+
+std::unique_ptr<GameObject> GameObject::RemoveChild(GameObject* child)
+{
+	auto it = std::find_if(children.begin(), children.end(), [child](const std::unique_ptr<GameObject>& gameObject) { return gameObject.get() == child; });
+	if (it == children.end()) return nullptr;
+
+	std::unique_ptr<GameObject> removed = std::move(*it);
+	children.erase(it);
+	removed->parent = nullptr;
+	return removed;
+}
 
 bool GameObject::IsDescendantOf(GameObject* ancestor)
 {

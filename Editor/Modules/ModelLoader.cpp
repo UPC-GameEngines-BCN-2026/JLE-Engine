@@ -51,6 +51,7 @@ std::unique_ptr<GameObject> ModelLoader::LoadMesh(const std::string& filename) {
 
 	return root;
 }
+
 Mesh ModelLoader::LoadPrimitive(const std::vector<float>& vertices, const std::vector<int>& indices) {
 	Mesh newMesh;
 
@@ -252,14 +253,14 @@ std::unique_ptr<GameObject> ModelLoader::ProcessNode(const aiNode* node, const a
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
 			}
 			meshChild->SetParent(gameObject.get());
-			gameObject->children.push_back(std::move(meshChild));
+			gameObject->GetChildren().push_back(std::move(meshChild));
 		}
 	}
 	for (unsigned int a = 0; a < node->mNumChildren; a++) {
 		auto child = ProcessNode(node->mChildren[a], pScene, filename);
 		if (child) {
 			child->SetParent(gameObject.get());
-			gameObject->children.push_back(std::move(child));
+			gameObject->GetChildren().push_back(std::move(child));
 		}
 	}
 	return gameObject;

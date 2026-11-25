@@ -124,7 +124,7 @@ private:
     GameObject* pendingReparentChild = nullptr;
     GameObject* pendingReparentParent = nullptr;
     GameObject* pendingToDelete = nullptr;
-    GameObject* pendingToAdd = nullptr;
-    GameObject* pendingToAddChild = nullptr;
-    GameObject* pendingToAddChildTo = nullptr;
+    std::unique_ptr<GameObject> pendingToAdd = nullptr;
+    std::unique_ptr<GameObject> pendingToAddChild;
+    GameObject* pendingToAddChildTo;
 };
