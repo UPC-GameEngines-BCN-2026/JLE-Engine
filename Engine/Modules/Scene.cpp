@@ -81,7 +81,7 @@ std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::ve
 
 bool Scene::Awake() {
 	//parse scene jsons to load GameObjects
-	octree = new Engine::Octree(AABB({ 0, 0, 0 }, {25, 25, 25}), 8, 3);
+	octree = new Engine::Octree(AABB({25, 25, 25}, { 0, 0, 0 }), 8, 3);
 	return true;
 }
 
