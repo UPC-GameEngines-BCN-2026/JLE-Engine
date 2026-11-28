@@ -8,6 +8,7 @@
 #include "../../Editor/App.h"
 #include "../../Editor/Modules/ModelLoader.h"
 #include "../../Editor/Modules/TextureLoader.h"
+#include "../../Editor/Log.h"
 //temp include
 #include "../../Editor/Modules/Importer.h"
 
@@ -46,8 +47,10 @@ void Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 		rootGameObject->SetAABB({ -20,-20,-20 }, { 20,20,20 });
 		return;
 	}
-	octree->Insert(gameObject.get());
+
+	GameObject* raw = gameObject.get();
 	rootGameObject->AddChild(std::move(gameObject));
+	RegisterInOctree(raw);
 }
 
 std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
@@ -81,7 +84,6 @@ std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::ve
 }
 
 bool Scene::Awake() {
-	//parse scene jsons to load GameObjects
 	octree = new Engine::Octree(AABB({25, 25, 25}, { 0, 0, 0 }), 8, 3);
 	return true;
 }
@@ -149,4 +151,39 @@ bool Scene::Update() {
 	if (rootGameObject) rootGameObject->Update();
 	octree->RenderDebug();
 	return true;
+}
+
+void TransformAABB(const AABB& local, const glm::mat4& model, glm::vec3& outMin, glm::vec3& outMax)
+{
+	outMin = glm::vec3(1e10);
+	outMax = glm::vec3(-1e10);
+
+	for (const glm::vec3& vertex : local.GetVertex()) {
+		glm::vec3 world = glm::vec3(model * glm::vec4(vertex, 1.f));
+		outMin = glm::min(outMin, world);
+		outMax = glm::max(outMax, world);
+	}
+}
+
+void Scene::RegisterInOctree(GameObject* gameObject)
+{
+	auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH));
+	auto* transformComponent = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
+	if (meshComponent && transformComponent) {
+		AABB local;
+		local.Set(meshComponent->mesh.m_BoundingBox.min, meshComponent->mesh.m_BoundingBox.max);
+
+		glm::vec3 min, max;
+		TransformAABB(local, transformComponent->modelMat, min, max);
+
+		gameObject->SetAABB(min, max);
+		octree->Insert(gameObject);
+	}
+	for (auto& child : gameObject->GetChildren()) {
+		RegisterInOctree(child.get());
+	}
+
+	glm::vec3 min, max;
+	gameObject->GetAABB().GetMinMax(min, max);
+	LOG("GameObject registered. AABB (min, max): {%f,%f,%f} {%f,%f,%f}", min.x, min.y, min.z, max.x, max.y, max.z);
 }

@@ -148,7 +148,7 @@ bool Render::Update() {
         auto* transformComponent = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
         auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH));
         auto* materialComponent = static_cast<MaterialComponent*>(gameObject->GetComponent(ComponentType::MATERIAL));
-        if (!transformComponent || !meshComponent) continue; // core Components that need to exist. We can change this.
+        if (!transformComponent || !meshComponent || !materialComponent) continue; // core Components that need to exist. We can change this.
 
         GLuint program = materialComponent->GetShaderProgram().program;
         glUseProgram(program);

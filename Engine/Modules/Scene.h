@@ -30,9 +30,13 @@ public:
 
 	std::unique_ptr<GameObject> CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name = "Primitive");
 
+	Engine::Octree* const GetOctree() { return octree; }
+	void RegisterInOctree(GameObject* go);
+
 private:
 	std::unique_ptr<GameObject> rootGameObject;
 	std::vector<std::unique_ptr<GameObject>> gameObjects;
 	GameObject* selectedGameObject = nullptr;
+
 	Engine::Octree* octree;
 };
