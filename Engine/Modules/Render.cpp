@@ -77,6 +77,8 @@ bool Render::Start() {
     projectionMatrix = glm::perspective(glm::radians(FOV), static_cast<float>(App::GetInstance().windows->SCREEN_WIDTH) / static_cast<float>(App::GetInstance().windows->SCREEN_HEIGHT), NEAR_PLANE, FAR_PLANE);
 
     grid = std::make_unique<Grid>();
+    debugDraw = new DebugDraw();
+
     return true;
 }
 
@@ -146,7 +148,7 @@ bool Render::Update() {
         auto* transformComponent = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
         auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH));
         auto* materialComponent = static_cast<MaterialComponent*>(gameObject->GetComponent(ComponentType::MATERIAL));
-        if (!transformComponent || !meshComponent || !materialComponent) continue; // core Components that need to exist. We can change this.
+        if (!transformComponent || !meshComponent) continue; // core Components that need to exist. We can change this.
 
         GLuint program = materialComponent->GetShaderProgram().program;
         glUseProgram(program);
@@ -189,6 +191,8 @@ bool Render::Update() {
         glBindTexture(GL_TEXTURE_2D, 0);
     }
 
+    debugDraw->RenderDebug(App::GetInstance().shaderManager->GetCurrentProgram().program, projectionMatrix * viewMatrix);
+
     // Unbind frame buffer, back to default
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
@@ -205,6 +209,9 @@ bool Render::CleanUp() {
 
     SDL_GL_DestroyContext(glContext);
     SDL_Quit();
+
+    grid.release();
+    delete debugDraw;
     
     return true;
 }

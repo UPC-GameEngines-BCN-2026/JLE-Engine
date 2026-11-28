@@ -27,8 +27,12 @@
 // Shaders
 #include "../Modules/ShaderManager.h"
 
+//DebugDraw
+#include "../DebugDraw/DebugDraw.h"
+
 class MeshComponent;
 class Grid;
+class DebugDraw;
 
 struct FrameBufferObject
 {
@@ -70,6 +74,8 @@ public:
     }
 
     void RenderGrid();
+
+    DebugDraw* GetDebugDraw() const{ return debugDraw; }
 
     void ToggleEdges() { seeEdges = !seeEdges; }
 
@@ -207,4 +213,5 @@ private:
     bool seeEdges = false;
 
     std::unique_ptr<Grid> grid = nullptr;
+    DebugDraw* debugDraw;
 };

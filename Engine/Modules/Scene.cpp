@@ -36,16 +36,17 @@ std::vector<GameObject*> Scene::GetGameObjects()
 
 void Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 {
-	auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH)); //TODO: set up AABB
+	auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH)); //set up AABB
 	if (meshComponent) {
 		gameObject->SetAABB(meshComponent->mesh.m_BoundingBox.min, meshComponent->mesh.m_BoundingBox.max);
 	}
 	if (!rootGameObject) {
 		//gameObject->SetAABB();
 		rootGameObject = std::move(gameObject);
-		rootGameObject->SetAABB({ 0,0,0 }, { 20,20,20 });
+		rootGameObject->SetAABB({ -20,-20,-20 }, { 20,20,20 });
 		return;
 	}
+	octree->Insert(gameObject.get());
 	rootGameObject->AddChild(std::move(gameObject));
 }
 

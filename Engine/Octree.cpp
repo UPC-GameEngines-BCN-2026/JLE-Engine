@@ -1,6 +1,7 @@
 #include "Octree.h"
 #include "Components/MeshComponent.h"
-
+#include "../Modules/ShaderManager.h"
+#include "../Modules/Render.h"
 #include "../Editor/Log.h"
 
 Engine::Octree::Octree(const AABB& sceneAABB, uint8_t maxDepth, uint32_t maxObjectsPerNode) {
@@ -42,66 +43,7 @@ void Engine::Octree::RenderDebugInternal(Node* node) {
 
 void Engine::Octree::AABBDebugDraw(GameObject* gameObject)
 {
-	Mesh mesh;
-	for (const auto& vertex : gameObject->GetAABB().GetVertex()) {
-		mesh.m_Positions.emplace_back(vertex.x);
-		mesh.m_Positions.emplace_back(vertex.y);
-		mesh.m_Positions.emplace_back(vertex.z);
-
-		/*mesh.
-		vertices.emplace_back(255.f);
-		vertices.emplace_back(255.f);
-		vertices.emplace_back(255.f);*/
-
-		mesh.m_TextCoords.emplace_back(Vector2f(1.f, 1.f));
-	}
-
-	mesh.m_Indices = {
-
-	3, 2, 6,
-	6, 7, 3,
-
-	0, 1, 5,
-	5, 4, 0,
-
-	0, 4, 7,
-	7, 3, 0,
-
-	1, 5, 6,
-	6, 2, 1,
-
-	0, 1, 2,
-	2, 3, 0,
-
-	4, 5, 6,
-	6, 7, 4
-
-	};
-
-	glGenVertexArrays(1, &mesh.m_VAO);
-	glGenBuffers(1, &mesh.m_VBO);
-	glGenBuffers(1, &mesh.m_EBO);
-
-	glBindVertexArray(mesh.m_VAO);
-
-	glBindBuffer(GL_ARRAY_BUFFER, mesh.m_VBO);
-	glBufferData(GL_ARRAY_BUFFER, mesh.m_Positions.size() * sizeof(float), mesh.m_Positions.data(), GL_STATIC_DRAW);
-
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.m_EBO);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, mesh.m_Indices.size() * sizeof(int), mesh.m_Indices.data(), GL_STATIC_DRAW);
-
-	glEnableVertexAttribArray(0);
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
-	glEnableVertexAttribArray(1);
-	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(3 * sizeof(float)));
-	glEnableVertexAttribArray(2);
-	glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)(6 * sizeof(float)));
-
-	glBindVertexArray(0);
-	glBindBuffer(GL_ARRAY_BUFFER, 0);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
-
-	mesh.Render(nullptr);
+	App::GetInstance().render->GetDebugDraw()->AddAABB(gameObject->GetAABB());
 }
 
 void Engine::Octree::Insert(GameObject* gameObject)
