@@ -256,7 +256,7 @@ std::unique_ptr<GameObject> ModelLoader::ProcessNode(const aiNode* node, const a
 			meshChild->SetParent(gameObject.get());
 
 			ApplyNodeTransform(meshChild.get(), node->mTransformation);
-			gameObject->children.push_back(std::move(meshChild));
+			gameObject->GetChildren().push_back(std::move(meshChild));
 		}
 	}
 	for (unsigned int a = 0; a < node->mNumChildren; a++) {
