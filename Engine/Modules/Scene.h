@@ -36,9 +36,6 @@ public:
 	void RegisterInOctree(GameObject* go);
 
 private:
-	void ApplyTransformationInternal(GameObject* gameObject, const glm::mat4& transform);
-
-private:
 	std::unique_ptr<GameObject> rootGameObject;
 	std::vector<std::unique_ptr<GameObject>> gameObjects;
 	GameObject* selectedGameObject = nullptr;

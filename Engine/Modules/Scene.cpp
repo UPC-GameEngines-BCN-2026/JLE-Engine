@@ -45,7 +45,6 @@ void Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 		gameObject->SetAABB(meshComponent->mesh.m_BoundingBox.min, meshComponent->mesh.m_BoundingBox.max);
 	}
 	if (!rootGameObject) {
-		//gameObject->SetAABB();
 		rootGameObject = std::move(gameObject);
 		rootGameObject->SetAABB({ -20,-20,-20 }, { 20,20,20 });
 		return;
@@ -127,12 +126,20 @@ bool Scene::Start() {
 		auto* transformComponent = static_cast<TransformComponent*>(bakerHouse->GetComponent(ComponentType::TRANSFORM));
 		auto* materialComponent = static_cast<MaterialComponent*>(bakerHouse->GetComponent(ComponentType::MATERIAL));
 
-		transformComponent->position = { 0, 0, 0 };
+		transformComponent->position = { 10, 0, 10 };
 		if (materialComponent) {
 			if (!materialComponent->hasTexture) {
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
 			}
 		}
+
+		//
+		glm::mat4 model = glm::mat4(1.0f);
+
+		model = glm::translate(model, transformComponent->position);
+
+		ApplyTransformation(bakerHouse.get(), transformComponent, model);
+		//
 
 		AddGameObject(std::move(bakerHouse));
 	}
