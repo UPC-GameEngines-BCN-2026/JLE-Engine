@@ -19,7 +19,7 @@ public:
 	std::vector<GameObject*> GetGameObjects();
 	GameObject* GetRootGameObject() { return rootGameObject.get(); }
 
-	void AddGameObject(std::unique_ptr<GameObject> gameObject);
+	void AddGameObject(std::unique_ptr<GameObject>& gameObject);
 
 	GameObject* GetSelectedGameObject() { return selectedGameObject; }
 	void SetSelectedGameObject(GameObject* newSelectedGameObject) { selectedGameObject = newSelectedGameObject; }
