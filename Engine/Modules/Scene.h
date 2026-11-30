@@ -6,6 +6,7 @@
 
 class GameObject;
 class Primitive;
+class TransformComponent;
 
 namespace Engine {
 	class Octree;
@@ -27,11 +28,15 @@ public:
 
 	GameObject* GetSelectedGameObject() { return selectedGameObject; }
 	void SetSelectedGameObject(GameObject* newSelectedGameObject) { selectedGameObject = newSelectedGameObject; }
+	void ApplyTransformation(GameObject* gameObject, TransformComponent* transformComponent,const glm::mat4& model);
 
 	std::unique_ptr<GameObject> CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name = "Primitive");
 
 	Engine::Octree* const GetOctree() { return octree; }
 	void RegisterInOctree(GameObject* go);
+
+private:
+	void ApplyTransformationInternal(GameObject* gameObject, const glm::mat4& transform);
 
 private:
 	std::unique_ptr<GameObject> rootGameObject;

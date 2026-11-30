@@ -18,6 +18,9 @@
 
 #include "../Octree.h"
 
+#define GLM_ENABLE_EXPERIMENTAL
+#include <glm/gtx/euler_angles.hpp>
+
 Scene::Scene() {
 	name = "Scene";
 }
@@ -51,6 +54,29 @@ void Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 	GameObject* raw = gameObject.get();
 	rootGameObject->AddChild(std::move(gameObject));
 	RegisterInOctree(raw);
+}
+
+void Scene::ApplyTransformation(GameObject* gameObject, TransformComponent* transform ,const glm::mat4& model)
+{
+	transform->position = glm::vec3(model[3]);
+
+	glm::mat4 rotationMatrix = glm::mat4(1.0f);
+	rotationMatrix[0] = glm::vec4(glm::vec3(model[0]) / transform->scale.x, 0.0f);
+	rotationMatrix[1] = glm::vec4(glm::vec3(model[1]) / transform->scale.y, 0.0f);
+	rotationMatrix[2] = glm::vec4(glm::vec3(model[2]) / transform->scale.z, 0.0f);
+	float x, y, z;
+	glm::extractEulerAngleXYZ(rotationMatrix, x, y, z); //THIS IS AN EXPERIMENTAL GLM FUNCTION
+	transform->rotation = glm::degrees(glm::vec3(x, y, z));
+
+	transform->scale = glm::vec3(glm::length(glm::vec3(model[0])), glm::length(glm::vec3(model[1])), glm::length(glm::vec3(model[2])));
+
+	//iterate childs
+	for (auto& child : gameObject->GetChildren()) {
+		auto* childTransform = static_cast<TransformComponent*>(child->GetComponent(ComponentType::TRANSFORM));
+		if (transform) {
+			ApplyTransformation(child.get(), childTransform, model);
+		}
+	}
 }
 
 std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {

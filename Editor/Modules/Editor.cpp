@@ -177,7 +177,7 @@ bool Editor::PostUpdate() {
                 ImGuizmo::Manipulate(glm::value_ptr(App::GetInstance().render->viewMatrix),glm::value_ptr(App::GetInstance().render->projectionMatrix),currentOperation, ImGuizmo::WORLD,glm::value_ptr(model));
 
                 transform->position = glm::vec3(model[3]);
-                
+
                 glm::mat4 rotationMatrix = glm::mat4(1.0f);
                 rotationMatrix[0] = glm::vec4(glm::vec3(model[0]) / transform->scale.x, 0.0f);
                 rotationMatrix[1] = glm::vec4(glm::vec3(model[1]) / transform->scale.y, 0.0f);
@@ -186,7 +186,9 @@ bool Editor::PostUpdate() {
                 glm::extractEulerAngleXYZ(rotationMatrix, x, y, z); //THIS IS AN EXPERIMENTAL GLM FUNCTION
                 transform->rotation = glm::degrees(glm::vec3(x, y, z));
 
-                transform->scale = glm::vec3(glm::length(glm::vec3(model[0])),glm::length(glm::vec3(model[1])),glm::length(glm::vec3(model[2])));
+                transform->scale = glm::vec3(glm::length(glm::vec3(model[0])), glm::length(glm::vec3(model[1])), glm::length(glm::vec3(model[2])));
+
+                App::GetInstance().scene->ApplyTransformation(selectedObject, transform, model);
 			}
 		}
         glEnable(GL_DEPTH_TEST);
