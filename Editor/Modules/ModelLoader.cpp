@@ -39,6 +39,7 @@ std::unique_ptr<GameObject> ModelLoader::LoadMesh(const std::string& filename) {
 	
 	if (!pScene) {
 		LOG("Error parsing " + filename + ": " + importer.GetErrorString());
+		return nullptr;
 	}
 
 	auto root = ProcessNode(pScene->mRootNode, pScene, filename);
@@ -253,6 +254,8 @@ std::unique_ptr<GameObject> ModelLoader::ProcessNode(const aiNode* node, const a
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
 			}
 			meshChild->SetParent(gameObject.get());
+
+			ApplyNodeTransform(meshChild.get(), node->mTransformation);
 			gameObject->GetChildren().push_back(std::move(meshChild));
 		}
 	}
