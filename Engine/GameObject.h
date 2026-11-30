@@ -10,6 +10,8 @@
 
 #include "AABB.h"
 
+class TransformComponent;
+
 class GameObject {
 public:
 	GameObject();
@@ -47,6 +49,9 @@ public:
 	std::unique_ptr<GameObject> RemoveChild(GameObject* child);
 
 	bool IsDescendantOf(GameObject* ancestor);
+
+	void ApplyTransformation(const glm::mat4& model); //Use when multiple transforms value can change. If only one, use specific functions.
+	void SetPosition(const glm::vec3& pos); //Also applies to descendants
 
 	std::string name = "GameObject";
 	bool active = true;

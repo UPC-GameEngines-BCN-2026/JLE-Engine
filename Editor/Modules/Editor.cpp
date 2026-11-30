@@ -174,9 +174,9 @@ bool Editor::PostUpdate() {
 
                 model = glm::scale(model, transform->scale);
 
-                ImGuizmo::Manipulate(glm::value_ptr(App::GetInstance().render->viewMatrix),glm::value_ptr(App::GetInstance().render->projectionMatrix),currentOperation, ImGuizmo::WORLD,glm::value_ptr(model));
-
-                App::GetInstance().scene->ApplyTransformation(selectedObject, transform, model);
+                if (ImGuizmo::Manipulate(glm::value_ptr(App::GetInstance().render->viewMatrix), glm::value_ptr(App::GetInstance().render->projectionMatrix), currentOperation, ImGuizmo::WORLD, glm::value_ptr(model))) {
+                    selectedObject->ApplyTransformation(model);
+                }
 			}
 		}
         glEnable(GL_DEPTH_TEST);

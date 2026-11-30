@@ -18,9 +18,6 @@
 
 #include "../Octree.h"
 
-#define GLM_ENABLE_EXPERIMENTAL
-#include <glm/gtx/euler_angles.hpp>
-
 Scene::Scene() {
 	name = "Scene";
 }
@@ -53,29 +50,6 @@ void Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 	GameObject* raw = gameObject.get();
 	rootGameObject->AddChild(std::move(gameObject));
 	RegisterInOctree(raw);
-}
-
-void Scene::ApplyTransformation(GameObject* gameObject, TransformComponent* transform ,const glm::mat4& model)
-{
-	transform->position = glm::vec3(model[3]);
-
-	glm::mat4 rotationMatrix = glm::mat4(1.0f);
-	rotationMatrix[0] = glm::vec4(glm::vec3(model[0]) / transform->scale.x, 0.0f);
-	rotationMatrix[1] = glm::vec4(glm::vec3(model[1]) / transform->scale.y, 0.0f);
-	rotationMatrix[2] = glm::vec4(glm::vec3(model[2]) / transform->scale.z, 0.0f);
-	float x, y, z;
-	glm::extractEulerAngleXYZ(rotationMatrix, x, y, z); //THIS IS AN EXPERIMENTAL GLM FUNCTION
-	transform->rotation = glm::degrees(glm::vec3(x, y, z));
-
-	transform->scale = glm::vec3(glm::length(glm::vec3(model[0])), glm::length(glm::vec3(model[1])), glm::length(glm::vec3(model[2])));
-
-	//iterate childs
-	for (auto& child : gameObject->GetChildren()) {
-		auto* childTransform = static_cast<TransformComponent*>(child->GetComponent(ComponentType::TRANSFORM));
-		if (transform) {
-			ApplyTransformation(child.get(), childTransform, model);
-		}
-	}
 }
 
 std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
@@ -116,6 +90,7 @@ bool Scene::Awake() {
 bool Scene::Start() {
 	auto root = std::make_unique<GameObject>();
 	root->CreateComponents({ ComponentType::TRANSFORM });
+	root->SetPosition({ 0,0,0 });
 
 	AddGameObject(root);
 
@@ -123,49 +98,41 @@ bool Scene::Start() {
 	if (bakerHouse) {
 		bakerHouse->name = "Baker House";
 
-		auto* transformComponent = static_cast<TransformComponent*>(bakerHouse->GetComponent(ComponentType::TRANSFORM));
 		auto* materialComponent = static_cast<MaterialComponent*>(bakerHouse->GetComponent(ComponentType::MATERIAL));
 
-		transformComponent->position = { 10, 0, 10 };
+		bakerHouse->SetPosition({ 10, 0, 10 });
 		if (materialComponent) {
 			if (!materialComponent->hasTexture) {
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
 			}
 		}
 
-		//
-		glm::mat4 model = glm::mat4(1.0f);
-
-		model = glm::translate(model, transformComponent->position);
-
-		ApplyTransformation(bakerHouse.get(), transformComponent, model);
-		//
-
 		AddGameObject(std::move(bakerHouse));
 	}
+
 	auto lash = App::GetInstance().modelLoader->LoadMesh("Data/lash.fbx");
 	if (lash) {
 		lash->name = "LAsh";
 
-		auto* transformComponent = static_cast<TransformComponent*>(lash->GetComponent(ComponentType::TRANSFORM));
 		auto* materialComponent = static_cast<MaterialComponent*>(lash->GetComponent(ComponentType::MATERIAL));
 
-		transformComponent->position = { -10, 0, 0 };
+		lash->SetPosition({ -10, 0, 0 });
 		if (materialComponent) {
 			if (!materialComponent->hasTexture) {
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
 			}
 		}
+
 		AddGameObject(std::move(lash));
 	}
+
 	auto srChina = App::GetInstance().modelLoader->LoadMesh("Data/Sr.China.fbx");
 	if (srChina) {
 		srChina->name = "Sr. China";
 
-		auto* transformComponent = static_cast<TransformComponent*>(srChina->GetComponent(ComponentType::TRANSFORM));
 		auto* materialComponent = static_cast<MaterialComponent*>(srChina->GetComponent(ComponentType::MATERIAL));
 
-		transformComponent->position = { 10, 0, 0 };
+		srChina->SetPosition({ 10, 0, 0 });
 		if (materialComponent) {
 			if (!materialComponent->hasTexture) {
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);

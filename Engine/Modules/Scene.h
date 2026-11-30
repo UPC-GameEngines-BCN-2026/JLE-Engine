@@ -28,7 +28,6 @@ public:
 
 	GameObject* GetSelectedGameObject() { return selectedGameObject; }
 	void SetSelectedGameObject(GameObject* newSelectedGameObject) { selectedGameObject = newSelectedGameObject; }
-	void ApplyTransformation(GameObject* gameObject, TransformComponent* transformComponent,const glm::mat4& model);
 
 	std::unique_ptr<GameObject> CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name = "Primitive");
 
