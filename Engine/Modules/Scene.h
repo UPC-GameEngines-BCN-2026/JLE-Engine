@@ -6,6 +6,11 @@
 
 class GameObject;
 class Primitive;
+class TransformComponent;
+
+namespace Engine {
+	class Octree;
+}
 
 class Scene : public Module {
 public:
@@ -27,8 +32,13 @@ public:
 	std::unique_ptr<GameObject> CreateCamera(glm::vec3 position, std::string name);
 	std::unique_ptr<GameObject> CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name = "Primitive");
 
+	Engine::Octree* const GetOctree() { return octree; }
+	void RegisterInOctree(GameObject* go);
+
 private:
 	std::unique_ptr<GameObject> rootGameObject;
 	std::vector<std::unique_ptr<GameObject>> gameObjects;
 	GameObject* selectedGameObject = nullptr;
+
+	Engine::Octree* octree;
 };

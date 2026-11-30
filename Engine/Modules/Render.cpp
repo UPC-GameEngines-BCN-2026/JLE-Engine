@@ -78,6 +78,8 @@ bool Render::Start() {
     projectionMatrix = glm::perspective(glm::radians(FOV), static_cast<float>(App::GetInstance().windows->SCREEN_WIDTH) / static_cast<float>(App::GetInstance().windows->SCREEN_HEIGHT), NEAR_PLANE, FAR_PLANE);
 
     grid = std::make_unique<Grid>();
+    debugDraw = new DebugDraw();
+
     return true;
 }
 
@@ -190,6 +192,8 @@ bool Render::Update() {
         glBindTexture(GL_TEXTURE_2D, 0);
     }
 
+    debugDraw->RenderDebug(App::GetInstance().shaderManager->GetCurrentProgram().program, projectionMatrix * viewMatrix);
+
     // Unbind frame buffer, back to default
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
@@ -206,6 +210,9 @@ bool Render::CleanUp() {
 
     SDL_GL_DestroyContext(glContext);
     SDL_Quit();
+
+    grid.release();
+    delete debugDraw;
     
     return true;
 }

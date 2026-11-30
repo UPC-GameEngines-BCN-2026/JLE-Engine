@@ -1,5 +1,8 @@
 #include "Octree.h"
 #include "Components/MeshComponent.h"
+#include "../Modules/ShaderManager.h"
+#include "../Modules/Render.h"
+#include "../Editor/Log.h"
 
 Engine::Octree::Octree(const AABB& sceneAABB, uint8_t maxDepth, uint32_t maxObjectsPerNode) {
 	m_root = new Node(sceneAABB);
@@ -22,17 +25,17 @@ void Engine::Octree::ClearInternal(Node* node)
 	delete node;
 }
 
-void Engine::Octree::RenderDebug() const {
+void Engine::Octree::RenderDebug() {
 	RenderDebugInternal(m_root);
 }
 
-void Engine::Octree::RenderDebugInternal(Node* node) const {
+void Engine::Octree::RenderDebugInternal(Node* node) {
 	if (node == nullptr) return;
 
-	//Mesh* mesh = GetAABBfromMesh(node->aabb);
-	//mesh->Render();
+	App::GetInstance().render->GetDebugDraw()->AddAABB(node->aabb, OwnerAABB::NODE);
+
 	for (GameObject* gameObject : node->gameObjects) {
-		
+		AABBDebugDraw(gameObject);
 	}
 
 	for (Node* child : node->children) {
@@ -42,58 +45,7 @@ void Engine::Octree::RenderDebugInternal(Node* node) const {
 
 void Engine::Octree::AABBDebugDraw(GameObject* gameObject)
 {
-	/*Mesh mesh;
-	std::vector<float> vertices;
-	for (const auto& vertex : gameObject->GetAABB().GetVertex()) {
-		vertices.emplace_back(vertex.x);
-		vertices.emplace_back(vertex.y);
-		vertices.emplace_back(vertex.z);
-
-		vertices.emplace_back(255.f);
-		vertices.emplace_back(255.f);
-		vertices.emplace_back(255.f);
-
-		vertices.emplace_back(1);
-		vertices.emplace_back(1);
-	}
-	std::vector<GLuint> indices = {
-
-	3, 2, 6,
-	6, 7, 3,
-
-	0, 1, 5,
-	5, 4, 0,
-
-	0, 4, 7,
-	7, 3, 0,
-
-	1, 5, 6,
-	6, 2, 1,
-
-	0, 1, 2,
-	2, 3, 0,
-
-	4, 5, 6,
-	6, 7, 4
-	};
-
-	glGenVertexArrays(1, &mesh.m_VAO);
-
-	glGenVertexArrays(1, &mesh.m_VBO);
-	glGenVertexArrays(1, &mesh.m_EBO);
-
-	glBindVertexArray(mesh.m_VAO);
-
-	glBufferData(GL_ARRAY_BUFFER, sizeof(vertices), vertices.data(), GL_STATIC_DRAW);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices.data(), GL_STATIC_DRAW);
-
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
-	glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
-	glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 8 * sizeof(float), (void*)0);
-
-	glBindVertexArray(0);
-	glBindBuffer(GL_ARRAY_BUFFER, 0);
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);*/
+	App::GetInstance().render->GetDebugDraw()->AddAABB(gameObject->GetAABB(), OwnerAABB::GAME_OBJECT);
 }
 
 void Engine::Octree::Insert(GameObject* gameObject)
