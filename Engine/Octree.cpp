@@ -32,6 +32,8 @@ void Engine::Octree::RenderDebug() {
 void Engine::Octree::RenderDebugInternal(Node* node) {
 	if (node == nullptr) return;
 
+	App::GetInstance().render->GetDebugDraw()->AddAABB(node->aabb, OwnerAABB::NODE);
+
 	for (GameObject* gameObject : node->gameObjects) {
 		AABBDebugDraw(gameObject);
 	}
@@ -43,7 +45,7 @@ void Engine::Octree::RenderDebugInternal(Node* node) {
 
 void Engine::Octree::AABBDebugDraw(GameObject* gameObject)
 {
-	App::GetInstance().render->GetDebugDraw()->AddAABB(gameObject->GetAABB());
+	App::GetInstance().render->GetDebugDraw()->AddAABB(gameObject->GetAABB(), OwnerAABB::GAME_OBJECT);
 }
 
 void Engine::Octree::Insert(GameObject* gameObject)
