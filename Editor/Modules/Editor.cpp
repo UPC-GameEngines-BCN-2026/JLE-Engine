@@ -576,6 +576,7 @@ bool Editor::PostUpdate() {
 
                     if (ImGui::Button("Set Active Camera")) {
                         Camera& camera = *App::GetInstance().camera;
+                        camera.SetActiveCamera(cameraComponent);
                     }
                 }
             }
