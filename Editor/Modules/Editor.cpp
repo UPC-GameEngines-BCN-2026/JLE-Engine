@@ -575,7 +575,7 @@ bool Editor::PostUpdate() {
                     ImGui::SliderFloat("Far Plane", &cameraComponent->farPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
 
                     if (ImGui::Button("Set Active Camera")) {
-                        
+                        Camera& camera = *App::GetInstance().camera;
                     }
                 }
             }

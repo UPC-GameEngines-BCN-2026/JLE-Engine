@@ -157,7 +157,9 @@ bool Scene::Start() {
 	}
 
 	auto cameraMain = CreateCamera({ 0,0,0 }, "Main Camera");
+	App::GetInstance().camera->SetActiveCamera(static_cast<CameraComponent*>(cameraMain->GetComponent(ComponentType::CAMERA)));
 	AddGameObject(std::move(cameraMain));
+
 	octree->Insert(rootGameObject.get());
 
 	return true;

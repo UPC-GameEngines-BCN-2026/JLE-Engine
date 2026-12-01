@@ -1,6 +1,7 @@
 #pragma once
 
 #include "../Module.h"
+#include "../../Editor/Log.h"
 
 #include <iostream>
 #include <memory>
@@ -21,6 +22,10 @@
 
 #include "ImGuizmo.h"
 
+#include "../../Engine/Components/CameraComponent.h"
+
+class GameObject;
+
 class Camera : public Module {
 public:
 	Camera();
@@ -29,26 +34,23 @@ public:
 	// Called each loop iteration
 	bool Update();
 
+	void SetActiveCamera(CameraComponent* camera);
+	CameraComponent* GetActiveCamera() const;
+
 private:
 	void UpdateCameraPosition();
 	void UpdateOrbitPosition();
 
 public:
-	glm::vec3 position = glm::vec3(0.0f, 0.0f, 5.0f);
 
 	glm::vec3 y_axis = glm::vec3(0.0f, 1.0f, 0.0f);
 
-	glm::mat4 viewMatrix = glm::lookAt(position, position + glm::vec3(0.0f, 0.0f, 1.0f), y_axis);
-	glm::mat4 projectionMatrix;
 	glm::mat4 modelMatrix = 1.0f;
 
 	glm::vec3 direction = glm::vec3(0.0f, 0.0f, 1.0f);
-	
-	float yaw = -90.0f;
-	float pitch = 0.0f;
 
-	float radYaw = glm::radians(yaw);
-	float radPitch = glm::radians(pitch);
+	float radYaw;
+	float radPitch;
 	float rotation = 0.0f;
 
 	float sensitivity = 0.5f;
@@ -59,6 +61,7 @@ public:
 	glm::vec3 orbitCentre{ 0.0f };
 	float obitDistasnce = -10.0f;
 	bool isOrbiting = false;
+
 private:
-	
+	CameraComponent* activeCamera = nullptr;
 };

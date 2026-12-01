@@ -85,11 +85,12 @@ bool Render::Start() {
 
 bool Render::Update() {
     // UPDATE
-    Camera& camera= *App::GetInstance().camera;
+    Camera& camera = *App::GetInstance().camera;
+    CameraComponent* activeCamera = camera.GetActiveCamera();
 
     direction = camera.direction;
-
-    viewMatrix = camera.viewMatrix;
+    viewMatrix = activeCamera->viewMatrix;
+	projectionMatrix = activeCamera->projectionMatrix;
     // Model Matrix
     modelMatrix = camera.modelMatrix;
     glm::mat4 modelViewProj = projectionMatrix * viewMatrix * modelMatrix;
