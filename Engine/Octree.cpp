@@ -5,6 +5,7 @@
 #include "../Editor/Log.h"
 
 Engine::Octree::Octree(const AABB& sceneAABB, uint8_t maxDepth, uint32_t maxObjectsPerNode) {
+	m_lastRootAABB = sceneAABB;
 	m_root = new Node(sceneAABB);
 	m_maxDepth = maxDepth;
 	m_maxObjectsPerNode = maxObjectsPerNode;
@@ -12,6 +13,11 @@ Engine::Octree::Octree(const AABB& sceneAABB, uint8_t maxDepth, uint32_t maxObje
 
 void Engine::Octree::Clear() {
 	ClearInternal(m_root);
+}
+
+void Engine::Octree::Reset() 
+{
+	m_root = new Node(m_lastRootAABB);
 }
 
 void Engine::Octree::ClearInternal(Node* node)
@@ -119,7 +125,7 @@ void Engine::Octree::CollectGameObjectsIntersectionWithRay(glm::vec3& rayOrigin,
 	CollectGameObjectsIntersectionWithRayInternal(m_root, rayOrigin, rayDirection, &objects);
 }
 
-GameObject* Engine::Octree::GetClickedGameObject(const glm::vec3& rayOrigin, const glm::vec3 rayDirection)
+GameObject* Engine::Octree::GetClickedGameObject(const glm::vec3& rayOrigin, const glm::vec3& rayDirection)
 {
 	ClosestHit closestHit;
 	CollectGameObjectsIntersectionWithRayInternal(m_root, rayOrigin, rayDirection, nullptr, &closestHit);

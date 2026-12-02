@@ -34,6 +34,7 @@ public:
 
 	Engine::Octree* const GetOctree() { return octree; }
 	void RegisterInOctree(GameObject* go);
+	void ResetOctree();
 
 private:
 	std::unique_ptr<GameObject> rootGameObject;

@@ -42,6 +42,8 @@ namespace Engine
 		uint8_t m_maxDepth = 20;
 		uint32_t m_maxObjectsPerNode = 5;
 
+		AABB m_lastRootAABB;
+
 	private:
 		void ClearInternal(Node* node);
 
@@ -63,6 +65,8 @@ namespace Engine
 		void Insert(GameObject* gameObject);
 		void Remove(GameObject* gameObject);
 		void CollectGameObjectsIntersectionWithRay(glm::vec3& rayOrigin, glm::vec3& rayDirection, std::vector<GameObject*>& objects);
-		GameObject* GetClickedGameObject(const glm::vec3& rayOrigin, const glm::vec3 rayDirection);
+		GameObject* GetClickedGameObject(const glm::vec3& rayOrigin, const glm::vec3& rayDirection);
+		//Call only after clearing!
+		void Reset();
 	};
 }

@@ -98,6 +98,8 @@ public:
 
     FrameBufferObject frameBufferObject;
     ImVec2 sceneWindowSize; //This is from ImGui it may not belong here
+    ImVec2 sceneMousePos; //position of the fbo
+    //ImVec2 viewportSize;
     bool shouldRefreshSceneWindow = false;
 
 private:

@@ -149,6 +149,7 @@ bool Editor::PostUpdate() {
         ImGui::Begin("Scene", nullptr, flags);
         AddWindow("Scene");
         ImVec2 cursorScreenPos = ImGui::GetCursorScreenPos();
+        App::GetInstance().render->sceneMousePos = {cursorScreenPos.x, cursorScreenPos.y};
         ImVec2 newSceneWindowSize = ImGui::GetContentRegionAvail();
         App::GetInstance().render->shouldRefreshSceneWindow = (newSceneWindowSize.x != App::GetInstance().render->sceneWindowSize.x || newSceneWindowSize.y != App::GetInstance().render->sceneWindowSize.y);
         App::GetInstance().render->sceneWindowSize = newSceneWindowSize;
@@ -162,6 +163,7 @@ bool Editor::PostUpdate() {
         GameObject* selectedObject = App::GetInstance().scene->GetSelectedGameObject();
         if (selectedObject != nullptr) {
             auto* transform = static_cast<TransformComponent*>(selectedObject->GetComponent(ComponentType::TRANSFORM));
+
             if (transform != nullptr) {
                 glm::mat4 model = glm::mat4(1.0f);
 
@@ -175,10 +177,35 @@ bool Editor::PostUpdate() {
 
                 model = glm::scale(model, transform->scale);
 
-                if (ImGuizmo::Manipulate(glm::value_ptr(App::GetInstance().render->viewMatrix), glm::value_ptr(App::GetInstance().render->projectionMatrix), currentOperation, ImGuizmo::WORLD, glm::value_ptr(model))) {
+                bool transformChanged = ImGuizmo::Manipulate(glm::value_ptr(App::GetInstance().render->viewMatrix), glm::value_ptr(App::GetInstance().render->projectionMatrix), currentOperation, ImGuizmo::WORLD, glm::value_ptr(model));
+
+                /*ImGui::Text("IsOver: %s", ImGuizmo::IsOver() ? "true" : "false");
+                ImGui::Text("IsUsing: %s", ImGuizmo::IsUsing() ? "true" : "false");
+                ImGui::Text("TransformChanged: %s", transformChanged ? "true" : "false");*/
+
+                if (transformChanged) {
+                    glm::vec3 newPosition;
+                    glm::vec3 newRotation;
+                    glm::vec3 newScale;
+
+                    ImGuizmo::DecomposeMatrixToComponents(
+                        glm::value_ptr(model),
+                        glm::value_ptr(newPosition),
+                        glm::value_ptr(newRotation),
+                        glm::value_ptr(newScale)
+                    );
+
+                    transform->position = newPosition;
+                    transform->rotation = newRotation;
+                    transform->scale = newScale;
+
+                    transform->Update();
                     selectedObject->ApplyTransformation(model);
+
+                    App::GetInstance().scene->ResetOctree();
                 }
 			}
+
 		}
         glEnable(GL_DEPTH_TEST);
         ImGui::End();
@@ -474,41 +501,54 @@ bool Editor::PostUpdate() {
                 ImGui::Text("Name: %s", selectedObject->name.c_str());
                 auto* transform = static_cast<TransformComponent*>(selectedObject->GetComponent(ComponentType::TRANSFORM));
 
-                ImGui::Text("TRANSFORM");
-                ImGui::SliderFloat("Transform Increments", &transformIncrements, 0.1, 5.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                if (transform != nullptr) {
+                    bool transformChanged = false;
 
-                ImGui::Text("TRANSFORM");
-                ImGui::Text("");
-                    //Position
-                ImGui::Text("Position");
-                ImGui::DragFloat3("P", &transform->position.x, transformIncrements); //DO NOT REMOVE THE STRING IN ANY OF THESE DRAGFLOAT3
-                ImGui::Text("X: %f", transform->position.x);
-                ImGui::Text("Y: %f", transform->position.y);
-                ImGui::Text("Z: %f", transform->position.z);
-                ImGui::Text("");
-                    //Rotation
-                ImGui::Text("Rotation");
-                ImGui::DragFloat3("R", &transform->rotation.x, transformIncrements);
-                ImGui::Text("X: %f", transform->rotation.x);
-                ImGui::Text("Y: %f", transform->rotation.y);
-                ImGui::Text("Z: %f", transform->rotation.z);
-                ImGui::Text("");
-                    //Scale
-                ImGui::Text("Scale");
-                ImGui::DragFloat3("S", &transform->scale.x, transformIncrements, 0.01f, 9999.0f);
-                ImGui::Text("X: %f", transform->scale.x);
-                ImGui::Text("Y: %f", transform->scale.y);
-                ImGui::Text("Z: %f", transform->scale.z);
-                ImGui::Text("");
+                    ImGui::Text("TRANSFORM");
+                    ImGui::SliderFloat("Transform Increments", &transformIncrements, 0.1f, 5.0f);
+                    ImGui::Separator();
 
-                if (ImGui::Button("RESET TO DEFAULT")) {
-                    transform->position = glm::vec3(0.0f);
-                    transform->rotation = glm::vec3(0.0f);
-                    transform->scale = glm::vec3(1.0f);
+                    ImGui::Text("Position");
+                    if (ImGui::DragFloat3("P", &transform->position.x, transformIncrements)) {
+                        ImGui::Text("X: %f", transform->position.x);
+                        ImGui::Text("Y: %f", transform->position.y);
+                        ImGui::Text("Z: %f", transform->position.z);
+                        transformChanged = true;
+                    }
+
+                    ImGui::Text("Rotation");
+                    if (ImGui::DragFloat3("R", &transform->rotation.x, transformIncrements)) {
+                        ImGui::Text("X: %f", transform->rotation.x);
+                        ImGui::Text("Y: %f", transform->rotation.y);
+                        ImGui::Text("Z: %f", transform->rotation.z);
+                        transformChanged = true;
+                    }
+
+                    ImGui::Text("Scale");
+                    if (ImGui::DragFloat3("S", &transform->scale.x, transformIncrements, 0.01f, 9999.0f)) {
+                        ImGui::Text("X: %f", transform->scale.x);
+                        ImGui::Text("Y: %f", transform->scale.y);
+                        ImGui::Text("Z: %f", transform->scale.z);
+                        transformChanged = true;
+                    }
+
+                    ImGui::Separator();
+
+                    if (ImGui::Button("RESET TO DEFAULT"))
+                    {
+                        transform->position = glm::vec3(0.0f);
+                        transform->rotation = glm::vec3(0.0f);
+                        transform->scale = glm::vec3(1.0f);
+
+                        transformChanged = true;
+                    }
+
+                    if (transformChanged) {
+                        transform->Update();
+                        selectedObject->ApplyTransformation(transform->modelMat);
+                        App::GetInstance().scene->ResetOctree();
+                    }
                 }
-                transform->Update();
-                selectedObject->ApplyTransformation(transform->modelMat);
-
                 // Mesh information
                 if (ImGui::CollapsingHeader("MESH", ImGuiTreeNodeFlags_DefaultOpen)) {
                     auto* meshComponent = static_cast<MeshComponent*>(selectedObject->GetComponent(ComponentType::MESH));
