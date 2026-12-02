@@ -50,7 +50,7 @@ void Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 
 	GameObject* raw = gameObject.get();
 	rootGameObject->AddChild(std::move(gameObject));
-	RegisterInOctree(raw);
+	/*RegisterInOctree(raw);*/
 }
 
 std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
@@ -162,6 +162,8 @@ bool Scene::Start() {
 
 	octree->Insert(rootGameObject.get());
 
+	RegisterInOctree(rootGameObject.get());
+
 	return true;
 }
 
@@ -203,5 +205,5 @@ void Scene::RegisterInOctree(GameObject* gameObject)
 
 	glm::vec3 min, max;
 	gameObject->GetAABB().GetMinMax(min, max);
-	LOG("GameObject registered. AABB (min, max): {%f,%f,%f} {%f,%f,%f}", min.x, min.y, min.z, max.x, max.y, max.z);
+	LOG("GameObject registered.AABB(min, max) : {" + std::to_string(min.x) + ", " + std::to_string(min.y) + ", " + std::to_string(min.z) + "}, {" + std::to_string(max.x) + ", " + std::to_string(max.y) + ", " + std::to_string(max.z) + "}");
 }
