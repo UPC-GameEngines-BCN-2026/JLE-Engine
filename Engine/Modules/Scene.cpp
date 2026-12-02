@@ -114,7 +114,7 @@ bool Scene::Start() {
 
 		auto* materialComponent = static_cast<MaterialComponent*>(bakerHouse->GetComponent(ComponentType::MATERIAL));
 
-		bakerHouse->SetPosition({ 10, 0, 10 });
+		bakerHouse->SetPosition({ -10, 10, -10 });
 		if (materialComponent) {
 			if (!materialComponent->hasTexture) {
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
@@ -130,7 +130,7 @@ bool Scene::Start() {
 
 		auto* materialComponent = static_cast<MaterialComponent*>(lash->GetComponent(ComponentType::MATERIAL));
 
-		lash->SetPosition({ -10, 0, 0 });
+		lash->SetPosition({ -9, -10, -10 });
 		if (materialComponent) {
 			if (!materialComponent->hasTexture) {
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
@@ -146,7 +146,7 @@ bool Scene::Start() {
 
 		auto* materialComponent = static_cast<MaterialComponent*>(srChina->GetComponent(ComponentType::MATERIAL));
 
-		srChina->SetPosition({ 10, 0, 0 });
+		srChina->SetPosition({ 10, 10, 10 });
 		if (materialComponent) {
 			if (!materialComponent->hasTexture) {
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
@@ -159,8 +159,6 @@ bool Scene::Start() {
 	auto cameraMain = CreateCamera({ 0,0,0 }, "Main Camera");
 	App::GetInstance().camera->SetActiveCamera(static_cast<CameraComponent*>(cameraMain->GetComponent(ComponentType::CAMERA)));
 	AddGameObject(std::move(cameraMain));
-
-	octree->Insert(rootGameObject.get());
 
 	RegisterInOctree(rootGameObject.get());
 

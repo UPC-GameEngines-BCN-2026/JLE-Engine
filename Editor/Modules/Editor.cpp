@@ -474,37 +474,40 @@ bool Editor::PostUpdate() {
                 ImGui::Text("Name: %s", selectedObject->name.c_str());
                 auto* transform = static_cast<TransformComponent*>(selectedObject->GetComponent(ComponentType::TRANSFORM));
 
-                ImGui::Text("TRAMSFORM");
+                ImGui::Text("TRANSFORM");
                 ImGui::SliderFloat("Transform Increments", &transformIncrements, 0.1, 5.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
 
                 ImGui::Text("TRANSFORM");
                 ImGui::Text("");
-                //Position
+                    //Position
                 ImGui::Text("Position");
                 ImGui::DragFloat3("P", &transform->position.x, transformIncrements); //DO NOT REMOVE THE STRING IN ANY OF THESE DRAGFLOAT3
                 ImGui::Text("X: %f", transform->position.x);
                 ImGui::Text("Y: %f", transform->position.y);
                 ImGui::Text("Z: %f", transform->position.z);
                 ImGui::Text("");
-                //Rotation
+                    //Rotation
                 ImGui::Text("Rotation");
                 ImGui::DragFloat3("R", &transform->rotation.x, transformIncrements);
                 ImGui::Text("X: %f", transform->rotation.x);
                 ImGui::Text("Y: %f", transform->rotation.y);
                 ImGui::Text("Z: %f", transform->rotation.z);
                 ImGui::Text("");
-                //Scale
+                    //Scale
                 ImGui::Text("Scale");
-                ImGui::DragFloat3("S", &transform->scale.x, transformIncrements, 0.01f,9999.0f);
+                ImGui::DragFloat3("S", &transform->scale.x, transformIncrements, 0.01f, 9999.0f);
                 ImGui::Text("X: %f", transform->scale.x);
                 ImGui::Text("Y: %f", transform->scale.y);
                 ImGui::Text("Z: %f", transform->scale.z);
                 ImGui::Text("");
+
                 if (ImGui::Button("RESET TO DEFAULT")) {
                     transform->position = glm::vec3(0.0f);
                     transform->rotation = glm::vec3(0.0f);
                     transform->scale = glm::vec3(1.0f);
                 }
+                transform->Update();
+                selectedObject->ApplyTransformation(transform->modelMat);
 
                 // Mesh information
                 if (ImGui::CollapsingHeader("MESH", ImGuiTreeNodeFlags_DefaultOpen)) {

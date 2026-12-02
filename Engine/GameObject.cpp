@@ -158,6 +158,7 @@ void GameObject::ApplyTransformation(const glm::mat4& model)
 		transform->rotation = glm::degrees(glm::vec3(x, y, z));
 
 		transform->scale = glm::vec3(glm::length(glm::vec3(model[0])), glm::length(glm::vec3(model[1])), glm::length(glm::vec3(model[2])));
+		transform->Update();
 	}
 	
 
