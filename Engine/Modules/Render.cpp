@@ -181,6 +181,37 @@ bool Render::Update() {
             nullptr
         );
         //---
+        GameObject* outline = App::GetInstance().scene->GetSelectedGameObject();
+        if (outline) {
+            auto* transformComponent = static_cast<TransformComponent*>(outline->GetComponent(ComponentType::TRANSFORM));
+            auto* meshComponent = static_cast<MeshComponent*>(outline->GetComponent(ComponentType::MESH));
+            auto* materialComponent = static_cast<MaterialComponent*>(outline->GetComponent(ComponentType::MATERIAL));
+            if (transformComponent && meshComponent && materialComponent) { // core Components that need to exist. We can change this.
+                glEnable(GL_DEPTH_TEST);
+                glEnable(GL_STENCIL_TEST);
+
+                glStencilFunc(GL_ALWAYS, 1, 0xFF);
+                glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
+                // Enable write to stencil
+                glStencilMask(0xFF);
+
+                GLuint program = materialComponent->GetShaderProgram().program;
+                //glUseProgram(program);
+                glUniform1f(glGetUniformLocation(program, "isOutline"), 1.0f);
+
+                glm::mat4 mvp = projectionMatrix * viewMatrix * transformComponent->modelMat;
+                glUniformMatrix4fv(modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(mvp));
+
+                glBindVertexArray(meshComponent->mesh.m_VAO);
+                glDrawElements(GL_TRIANGLES, meshComponent->mesh.m_Indices.size(), GL_UNSIGNED_INT, 0);
+                glBindVertexArray(0);
+
+                glStencilMask(0xFF);
+                glEnable(GL_DEPTH_TEST);
+                glDisable(GL_STENCIL_TEST);
+            }
+        }
+        //---
 
         glBindVertexArray(0);
         if (meshComponent->showFaceNormals) {
