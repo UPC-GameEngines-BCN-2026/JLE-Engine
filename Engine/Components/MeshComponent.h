@@ -16,6 +16,7 @@ public:
 	void CleanUp() override { mesh.Clear(); }
 
 	void SetData(const MeshComponent& meshComponent);
+	glm::vec3 GetCenter();
 
 	GLsizei n_index = 0;
 

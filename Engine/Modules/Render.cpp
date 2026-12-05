@@ -124,6 +124,7 @@ bool Render::Update() {
     glClearColor(0.5f, 0.5f, 0.5f, 1.0f);
 
     // Clear Color Buffer and Depth Buffer from render to texture
+    glStencilMask(0xFF);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
 
     glUseProgram(shaderProgram);
@@ -133,8 +134,8 @@ bool Render::Update() {
     }
 
     glStencilFunc(GL_ALWAYS, 1, 0xFF);
-    glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
-    glStencilMask(0xFF);
+    glStencilOp(GL_KEEP, GL_REPLACE, GL_REPLACE);
+    glStencilMask(0x00);
     glUniform1f(isOutlineLocation, 0.0f);
     
     //grids matrix
@@ -144,6 +145,7 @@ bool Render::Update() {
     glUniformMatrix4fv(modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(gridMVP));
 
     //draw grid
+    glStencilMask(0x00);
     grid->Render();
 
     for (auto gameObject : App::GetInstance().scene->GetGameObjects()) {
@@ -174,44 +176,11 @@ bool Render::Update() {
             materialComponent->m_Texture->Bind(GL_TEXTURE0);
         }
 
-        glDrawElements(
-            GL_TRIANGLES,
-            meshComponent->mesh.m_Indices.size(),
-            GL_UNSIGNED_INT,
-            nullptr
-        );
-        //---
-        GameObject* outline = App::GetInstance().scene->GetSelectedGameObject();
-        if (outline) {
-            auto* transformComponent = static_cast<TransformComponent*>(outline->GetComponent(ComponentType::TRANSFORM));
-            auto* meshComponent = static_cast<MeshComponent*>(outline->GetComponent(ComponentType::MESH));
-            auto* materialComponent = static_cast<MaterialComponent*>(outline->GetComponent(ComponentType::MATERIAL));
-            if (transformComponent && meshComponent && materialComponent) { // core Components that need to exist. We can change this.
-                glEnable(GL_DEPTH_TEST);
-                glEnable(GL_STENCIL_TEST);
+        bool isSelected = gameObject == App::GetInstance().scene->GetSelectedGameObject();
 
-                glStencilFunc(GL_ALWAYS, 1, 0xFF);
-                glStencilOp(GL_KEEP, GL_KEEP, GL_REPLACE);
-                // Enable write to stencil
-                glStencilMask(0xFF);
-
-                GLuint program = materialComponent->GetShaderProgram().program;
-                //glUseProgram(program);
-                glUniform1f(glGetUniformLocation(program, "isOutline"), 1.0f);
-
-                glm::mat4 mvp = projectionMatrix * viewMatrix * transformComponent->modelMat;
-                glUniformMatrix4fv(modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(mvp));
-
-                glBindVertexArray(meshComponent->mesh.m_VAO);
-                glDrawElements(GL_TRIANGLES, meshComponent->mesh.m_Indices.size(), GL_UNSIGNED_INT, 0);
-                glBindVertexArray(0);
-
-                glStencilMask(0xFF);
-                glEnable(GL_DEPTH_TEST);
-                glDisable(GL_STENCIL_TEST);
-            }
-        }
-        //---
+        glStencilMask(isSelected ? 0xFF : 0x00);
+        glDrawElements(GL_TRIANGLES, meshComponent->mesh.m_Indices.size(), GL_UNSIGNED_INT, nullptr);
+        glStencilMask(0x00);
 
         glBindVertexArray(0);
         if (meshComponent->showFaceNormals) {
@@ -224,9 +193,41 @@ bool Render::Update() {
         glBindTexture(GL_TEXTURE_2D, 0);
     }
 
+    auto selected = App::GetInstance().scene->GetSelectedGameObject();
+    if (selected) {
+        auto* transformComponent = static_cast<TransformComponent*>(selected->GetComponent(ComponentType::TRANSFORM));
+        auto* materialComponent = static_cast<MaterialComponent*>(selected->GetComponent(ComponentType::MATERIAL));
+        auto* meshComponent = static_cast<MeshComponent*>(selected->GetComponent(ComponentType::MESH));
+
+        if (transformComponent && materialComponent && meshComponent) {
+            glm::mat4 model = transformComponent->modelMat;
+            model = glm::translate(model, meshComponent->GetCenter());
+            model = glm::scale(model, glm::vec3(1.1f));
+            model = glm::translate(model, -meshComponent->GetCenter());
+            glm::mat4 outlineMVP = projectionMatrix * viewMatrix * model;
+
+            GLuint program = materialComponent->GetShaderProgram().program;
+            glUseProgram(program);
+            glUniformMatrix4fv(modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(outlineMVP));
+            glUniform1f(glGetUniformLocation(program, "isOutline"), 1.0f);
+
+            glStencilFunc(GL_NOTEQUAL, 1, 0xFF);
+            glDisable(GL_DEPTH_TEST);
+
+            glBindVertexArray(meshComponent->mesh.m_VAO);
+            glDrawElements(GL_TRIANGLES, meshComponent->mesh.m_Indices.size(), GL_UNSIGNED_INT, nullptr);
+            glBindVertexArray(0);
+
+            glUniform1f(glGetUniformLocation(program, "isOutline"), 0.0f);
+            glStencilFunc(GL_ALWAYS, 1, 0xFF);
+            glEnable(GL_DEPTH_TEST);
+        }
+    }
+
     debugDraw->RenderDebug(App::GetInstance().shaderManager->GetCurrentProgram().program, projectionMatrix * viewMatrix);
 
     // Unbind frame buffer, back to default
+    glStencilMask(0x00);
     glBindFramebuffer(GL_FRAMEBUFFER, 0);
 
     return true;

@@ -16,3 +16,14 @@ void MeshComponent::SetData(const MeshComponent& meshComponent) {
 	mesh.m_EBO = meshComponent.mesh.m_EBO;
 	n_index = meshComponent.n_index;
 }
+
+glm::vec3 MeshComponent::GetCenter()
+{
+	glm::vec3 minP(1e10);
+	glm::vec3 maxP(-1e10);
+	for (const auto& v : mesh.m_Positions) {
+		minP = glm::min(minP, v);
+		maxP = glm::max(maxP, v);
+	}
+	return (minP + maxP) * 0.5f;
+}
