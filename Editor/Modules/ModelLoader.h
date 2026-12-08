@@ -30,10 +30,6 @@ private:
 
 	void InitSingleMesh(Mesh& mesh, const aiMesh* paiMesh);
 
-	void PopulateBuffers(Mesh& mesh);
-
-	std::vector<float> PutAllStridesIntoOneVector(const Mesh& mesh);
-
 	std::unique_ptr<GameObject> ProcessNode(const aiNode* node,	const aiScene* pScene, const std::string& filename);
 
 	void ApplyNodeTransform(GameObject* gameObject,	const aiMatrix4x4& transformation);

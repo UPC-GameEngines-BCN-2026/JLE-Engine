@@ -85,13 +85,12 @@ public:
 
 	void Clear();
 	void Render(MaterialComponent* materialComponent);
-
+	void PopulateBuffers();
 public:
 	GLuint m_VAO = 0;
 	GLuint m_VBO = 0;
 	GLuint m_EBO = 0;
 
-	//std::vector<MeshEntry> m_Meshes;
 	unsigned int numIndices;
 	unsigned int baseVertex;
 	unsigned int baseIndex;
@@ -121,4 +120,7 @@ public:
 	VertexLayout m_vertexLayout;
 
 	BoundingBox m_BoundingBox;
+
+private:
+	std::vector<float> PutAllStridesIntoOneVector();
 };

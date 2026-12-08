@@ -152,3 +152,46 @@ void Mesh::PopulateVertexNormalBuffers()
 
 	glBindVertexArray(0);
 }
+
+void Mesh::PopulateBuffers() {
+	glGenVertexArrays(1, &m_VAO);
+	glGenBuffers(1, &m_VBO);
+	glGenBuffers(1, &m_EBO);
+	glBindVertexArray(m_VAO);
+
+	std::vector<float> allVerticesData = PutAllStridesIntoOneVector();
+	glBindVertexArray(m_VAO);
+	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
+	glBufferData(GL_ARRAY_BUFFER, sizeof(float) * allVerticesData.size(), allVerticesData.data(), GL_STATIC_DRAW);
+
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_EBO);
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(unsigned int) * m_Indices.size(), m_Indices.data(), GL_STATIC_DRAW);
+
+	for (auto& attribute : m_vertexLayout.attributes) {
+		glEnableVertexAttribArray(attribute.index);
+		glVertexAttribPointer(attribute.index, attribute.numComponents, GL_FLOAT, GL_FALSE, m_vertexLayout.stride, (void*)attribute.offset);
+	}
+	glBindVertexArray(0);
+	glBindBuffer(GL_ARRAY_BUFFER, 0);
+}
+
+std::vector<float> Mesh::PutAllStridesIntoOneVector() {
+	std::vector<float> ret;
+	ret.reserve(m_Positions.size() * (m_vertexLayout.stride / sizeof(float)));
+	for (unsigned int a = 0; a < m_Positions.size(); a++) {
+		ret.push_back(m_Positions[a].x);
+		ret.push_back(m_Positions[a].y);
+		ret.push_back(m_Positions[a].z);
+		if (m_vertexLayout.type == VertexLayoutType::PosN ||
+			m_vertexLayout.type == VertexLayoutType::PosNUV) {
+			ret.push_back(m_vertexNormals[a].x);
+			ret.push_back(m_vertexNormals[a].y);
+			ret.push_back(m_vertexNormals[a].z);
+		}
+		if (m_vertexLayout.type == VertexLayoutType::PosNUV) {
+			ret.push_back(m_TextCoords[a].x);
+			ret.push_back(m_TextCoords[a].y);
+		}
+	}
+	return ret;
+}

@@ -96,7 +96,7 @@ bool ModelLoader::InitFromScene(Mesh& mesh, const aiScene* pScene, const std::st
 	unsigned int numIndices = paiMesh->mNumFaces * 3;
 	ReserveSpace(mesh, numVertices, numIndices);
 	InitSingleMesh(mesh, paiMesh);
-	PopulateBuffers(mesh);
+	mesh.PopulateBuffers();
 	return true;
 }
 
@@ -143,24 +143,6 @@ void ModelLoader::InitSingleMesh(Mesh& mesh, const aiMesh* paiMesh) {
 	}
 }
 
-void ModelLoader::PopulateBuffers(Mesh& mesh) {
-	std::vector<float> allVerticesData = PutAllStridesIntoOneVector(mesh);
-	glBindVertexArray(mesh.m_VAO);
-	glBindBuffer(GL_ARRAY_BUFFER, mesh.m_VBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(allVerticesData[0]) * allVerticesData.size(), allVerticesData.data(), GL_STATIC_DRAW);
-
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.m_EBO);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(mesh.m_Indices[0]) * mesh.m_Indices.size(), mesh.m_Indices.data(), GL_STATIC_DRAW);
-	
-	for (auto& attribute : mesh.m_vertexLayout.attributes) {
-		glEnableVertexAttribArray(attribute.index);
-		glVertexAttribPointer(attribute.index, attribute.numComponents, GL_FLOAT, GL_FALSE, mesh.m_vertexLayout.stride, (void*)attribute.offset);
-	}
-	glBindVertexArray(0);
-	glBindBuffer(GL_ARRAY_BUFFER, 0);
-}
-
-
 FaceNormal ModelLoader::GetNormal(const glm::vec3& A, const glm::vec3 B, const glm::vec3 C) { //TODO: move the FaceNormal code to mesh and load the FaceNormal vector after creating the mesh
 	//calculate normal
 	glm::vec3 vector1 = B - A;
@@ -194,27 +176,6 @@ void ModelLoader::LoadFaceNormals(Mesh& mesh) {
 		}
 		mesh.m_triangleNormals.emplace_back(GetNormal(vertices[i1], vertices[i2], vertices[i3]));
 	}
-}
-
-std::vector<float> ModelLoader::PutAllStridesIntoOneVector(const Mesh& mesh) {
-	std::vector<float> ret;
-	ret.reserve(mesh.m_Positions.size() * (mesh.m_vertexLayout.stride / sizeof(float)));
-	for (unsigned int a = 0; a < mesh.m_Positions.size(); a++) {
-		ret.push_back(mesh.m_Positions[a].x);
-		ret.push_back(mesh.m_Positions[a].y);
-		ret.push_back(mesh.m_Positions[a].z);
-		if (mesh.m_vertexLayout.type == VertexLayoutType::PosN ||
-			mesh.m_vertexLayout.type == VertexLayoutType::PosNUV) {
-			ret.push_back(mesh.m_vertexNormals[a].x);
-			ret.push_back(mesh.m_vertexNormals[a].y);
-			ret.push_back(mesh.m_vertexNormals[a].z);
-		}
-		if (mesh.m_vertexLayout.type == VertexLayoutType::PosNUV) {
-			ret.push_back(mesh.m_TextCoords[a].x);
-			ret.push_back(mesh.m_TextCoords[a].y);
-		}
-	}
-	return ret;
 }
 
 std::unique_ptr<GameObject> ModelLoader::ProcessNode(const aiNode* node, const aiScene* pScene, const std::string& filename) {
