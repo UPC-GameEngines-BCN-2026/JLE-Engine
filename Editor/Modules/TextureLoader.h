@@ -6,30 +6,33 @@
 #include <assimp/postprocess.h>
 #include <vector>
 class Texture;
-class TextureLoader : public Module {
-public:
-	TextureLoader();
 
-	~TextureLoader();
+namespace Editor {
+	class TextureLoader : public Module {
+	public:
+		TextureLoader();
 
-	bool Awake();
-	bool CleanUp();
+		~TextureLoader();
 
-	//Textures from the fbx
-	Texture* InitMaterial(const aiScene* pScene, const std::string& filename, unsigned int materialIndex, bool& hasTexture);
+		bool Awake();
+		bool CleanUp();
 
-	bool LoadFromFile(Texture* tex, const std::string& fileName, bool& hasTexture);
+		//Textures from the fbx
+		Texture* InitMaterial(const aiScene* pScene, const std::string& filename, unsigned int materialIndex, bool& hasTexture);
 
-	bool ChangeTexture(std::vector<Texture*>& m_Tex, unsigned int materialIndex, const std::string& fileName, bool& hasTexture);
+		bool LoadFromFile(Texture* tex, const std::string& fileName, bool& hasTexture);
 
-	bool LoadCheckers(Texture* tex);
+		bool ChangeTexture(std::vector<Texture*>& m_Tex, unsigned int materialIndex, const std::string& fileName, bool& hasTexture);
 
-	bool ReturnFromCheckers(Texture* tex);
+		bool LoadCheckers(Texture* tex);
 
-	bool LoadTexture(Texture* tex, const std::string& fileName);
+		bool ReturnFromCheckers(Texture* tex);
 
-	std::string GetCheckersPath() { return m_checkersPath; }
-private:
+		bool LoadTexture(Texture* tex, const std::string& fileName);
 
-	std::string m_checkersPath = "Data/PrimitiveTextures/checkerboard.dds";
-};
+		std::string GetCheckersPath() { return m_checkersPath; }
+	private:
+
+		std::string m_checkersPath = "Data/PrimitiveTextures/checkerboard.dds";
+	};
+}

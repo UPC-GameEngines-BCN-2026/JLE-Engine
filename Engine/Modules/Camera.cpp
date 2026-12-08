@@ -4,20 +4,19 @@
 #include "Render.h"
 #include "../../Engine/Components/CameraComponent.h"
 
-
-Camera::Camera() : Module() {
+Engine::Camera::Camera() : Module() {
     m_name = "camera";
 }
 
-Camera::~Camera() {
+Engine::Camera::~Camera() {
 }
 
-bool Camera::Update() {
+bool Engine::Camera::Update() {
     UpdateCameraPosition();
     return true;
 }
 
-void Camera::UpdateCameraPosition() {
+void Engine::Camera::UpdateCameraPosition() {
 	if (m_activeCamera == nullptr) return;
 
     float cameraFov = m_activeCamera->m_fov;
@@ -44,7 +43,7 @@ void Camera::UpdateCameraPosition() {
     return;
 }
 
-void Camera::UpdateOrbitPosition() {
+void Engine::Camera::UpdateOrbitPosition() {
     glm::vec3 offset;
     glm::vec3& position = m_activeCamera->GetTransform()->m_position;
     m_radYaw = glm::radians(m_activeCamera->m_yaw);
@@ -63,10 +62,10 @@ void Camera::UpdateOrbitPosition() {
 	return;
 }
 
-void Camera::SetActiveCamera(CameraComponent* camera) {
+void Engine::Camera::SetActiveCamera(CameraComponent* camera) {
     m_activeCamera = camera;
 }
 
-CameraComponent* Camera::GetActiveCamera() const {
+CameraComponent* Engine::Camera::GetActiveCamera() const {
     return m_activeCamera;
 }

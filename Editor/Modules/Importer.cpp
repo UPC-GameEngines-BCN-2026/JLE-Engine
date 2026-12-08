@@ -7,13 +7,13 @@
 #include "../../Engine/Mesh.h"
 
 #define TAB '\t'
-Importer::Importer() {
+Editor::Importer::Importer() {
 
 }
-Importer::~Importer() {
+Editor::Importer::~Importer() {
 
 }
-bool Importer::Awake() {
+bool Editor::Importer::Awake() {
 	wchar_t path[] = L"Library";
 	if (CreateDirectoryW(path, NULL) || ERROR_ALREADY_EXISTS == GetLastError())
 	{
@@ -26,7 +26,7 @@ bool Importer::Awake() {
 	}
 	return true;
 }
-void Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::string name) {
+void Editor::Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::string name) {
 	std::string path = "Library/" + name + ".jleMesh";
 	std::ofstream meshFile(path, std::ios::binary);
 

@@ -6,34 +6,33 @@
 #include <memory>
 #include <vector>
 class Mesh;
-/// <summary>
-/// Also known as Assimp loader
-/// </summary>
-class ModelLoader : public Module {
-public:
-	ModelLoader();
+namespace Editor{
+	class ModelLoader : public Module {
+	public:
+		ModelLoader();
 
-	~ModelLoader();
+		~ModelLoader();
 
-	std::unique_ptr<GameObject> LoadMesh(const std::string& filename);
+		std::unique_ptr<GameObject> LoadMesh(const std::string& filename);
 
-	Mesh LoadPrimitive(const std::vector<float>& vertices, const std::vector<int>& indices);
+		Mesh LoadPrimitive(const std::vector<float>& vertices, const std::vector<int>& indices);
 
-	void LoadFaceNormals(Mesh& mesh);
+		void LoadFaceNormals(Mesh& mesh);
 
-private:
-	bool InitFromScene(Mesh& mesh, const aiScene* pScene, const std::string& filename, const unsigned int meshIndex);
+	private:
+		bool InitFromScene(Mesh& mesh, const aiScene* pScene, const std::string& filename, const unsigned int meshIndex);
 
-	void CountVerticesAndIndices(Mesh& mesh, const aiScene* pScene, unsigned int& numVertices, unsigned int& numIndices, const unsigned int meshIndex);
+		void CountVerticesAndIndices(Mesh& mesh, const aiScene* pScene, unsigned int& numVertices, unsigned int& numIndices, const unsigned int meshIndex);
 
-	void ReserveSpace(Mesh& mesh, unsigned int numVertices, unsigned int numIndices);
+		void ReserveSpace(Mesh& mesh, unsigned int numVertices, unsigned int numIndices);
 
-	void InitSingleMesh(Mesh& mesh, const aiMesh* paiMesh);
+		void InitSingleMesh(Mesh& mesh, const aiMesh* paiMesh);
 
-	std::unique_ptr<GameObject> ProcessNode(const aiNode* node,	const aiScene* pScene, const std::string& filename);
+		std::unique_ptr<GameObject> ProcessNode(const aiNode* node, const aiScene* pScene, const std::string& filename);
 
-	void ApplyNodeTransform(GameObject* gameObject,	const aiMatrix4x4& transformation);
-private:
-	//FaceNormal
-	FaceNormal GetNormal(const glm::vec3& A, const glm::vec3 B, const glm::vec3 C);
-};
+		void ApplyNodeTransform(GameObject* gameObject, const aiMatrix4x4& transformation);
+	private:
+		//FaceNormal
+		FaceNormal GetNormal(const glm::vec3& A, const glm::vec3 B, const glm::vec3 C);
+	};
+}

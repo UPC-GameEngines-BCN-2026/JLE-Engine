@@ -19,15 +19,15 @@
 //Additional C++ Headers
 #include <vector>
 
-Windows::Windows() : Module(){
+Engine::Windows::Windows() : Module(){
 	m_name = "windows";
 }
 
-Windows::~Windows() {
+Engine::Windows::~Windows() {
 
 }
 
-bool Windows::Awake() {
+bool Engine::Windows::Awake() {
     // Init SDL
     if (!SDL_Init(SDL_INIT_VIDEO))
     {
@@ -61,7 +61,7 @@ bool Windows::Awake() {
     return true;
 }
 
-bool Windows::CleanUp() {
+bool Engine::Windows::CleanUp() {
     SDL_DestroyWindow(m_window);
     return true;
 }

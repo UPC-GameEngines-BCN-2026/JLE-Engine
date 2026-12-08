@@ -19,13 +19,13 @@
 
 #include "../Octree.h"
 
-Scene::Scene() {
+Engine::Scene::Scene() {
 	m_name = "Scene";
 }
 
-Scene::~Scene() {}
+Engine::Scene::~Scene() {}
 
-std::vector<GameObject*> Scene::GetGameObjects()
+std::vector<GameObject*> Engine::Scene::GetGameObjects()
 {
 	if (!m_rootGameObject) {
 
@@ -36,7 +36,7 @@ std::vector<GameObject*> Scene::GetGameObjects()
 	return ret;
 }
 
-void Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
+void Engine::Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 {
 	auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH)); //set up AABB
 	if (meshComponent) {
@@ -53,7 +53,7 @@ void Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 	/*RegisterInOctree(raw);*/
 }
 
-std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
+std::unique_ptr<GameObject> Engine::Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
 	auto newGameObject = std::make_unique<GameObject>();
 	newGameObject->m_name = name;
 	newGameObject->CreateComponents({ ComponentType::TRANSFORM, ComponentType::MESH, ComponentType::MATERIAL });
@@ -83,7 +83,7 @@ std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::ve
 	return newGameObject;
 }
 
-std::unique_ptr<GameObject> Scene::CreateCamera(glm::vec3 position, std::string name) {
+std::unique_ptr<GameObject> Engine::Scene::CreateCamera(glm::vec3 position, std::string name) {
 	auto newGameObject = std::make_unique<GameObject>();
 	newGameObject->m_name = name;
 	newGameObject->CreateComponents({ ComponentType::TRANSFORM, ComponentType::CAMERA});
@@ -96,12 +96,12 @@ std::unique_ptr<GameObject> Scene::CreateCamera(glm::vec3 position, std::string 
 	return newGameObject;
 }
 
-bool Scene::Awake() {
+bool Engine::Scene::Awake() {
 	m_octree = new Engine::Octree(AABB({20, 20, 20}, { 0, 0, 0 }), 8, 3);
 	return true;
 }
 
-bool Scene::Start() {
+bool Engine::Scene::Start() {
 	auto root = std::make_unique<GameObject>();
 	root->CreateComponents({ ComponentType::TRANSFORM });
 	root->SetPosition({ 0,0,0 });
@@ -165,13 +165,13 @@ bool Scene::Start() {
 	return true;
 }
 
-bool Scene::Update() {
+bool Engine::Scene::Update() {
 	if (m_rootGameObject) m_rootGameObject->Update();
 	m_octree->RenderDebug();
 	return true;
 }
 
-void TransformAABB(const AABB& local, const glm::mat4& model, glm::vec3& outMin, glm::vec3& outMax)
+void Engine::TransformAABB(const AABB& local, const glm::mat4& model, glm::vec3& outMin, glm::vec3& outMax)
 {
 	outMin = glm::vec3(1e10);
 	outMax = glm::vec3(-1e10);
@@ -183,7 +183,7 @@ void TransformAABB(const AABB& local, const glm::mat4& model, glm::vec3& outMin,
 	}
 }
 
-void Scene::RegisterInOctree(GameObject* gameObject)
+void Engine::Scene::RegisterInOctree(GameObject* gameObject)
 {
 	auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH));
 	auto* transformComponent = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
@@ -192,7 +192,7 @@ void Scene::RegisterInOctree(GameObject* gameObject)
 		local.Set(meshComponent->m_mesh.m_BoundingBox.min, meshComponent->m_mesh.m_BoundingBox.max);
 
 		glm::vec3 min, max;
-		TransformAABB(local, transformComponent->m_modelMat, min, max);
+		Engine::TransformAABB(local, transformComponent->m_modelMat, min, max);
 
 		gameObject->SetAABB(min, max);
 		m_octree->Insert(gameObject);
@@ -206,7 +206,7 @@ void Scene::RegisterInOctree(GameObject* gameObject)
 	LOG("GameObject registered.AABB(min, max) : {" + std::to_string(min.x) + ", " + std::to_string(min.y) + ", " + std::to_string(min.z) + "}, {" + std::to_string(max.x) + ", " + std::to_string(max.y) + ", " + std::to_string(max.z) + "}");
 }
 
-void Scene::ResetOctree()
+void Engine::Scene::ResetOctree()
 {
 	m_octree->Clear();
 	m_octree->Reset();

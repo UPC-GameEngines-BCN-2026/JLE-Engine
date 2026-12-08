@@ -42,97 +42,99 @@ struct FrameBufferObject
 
 };
 
-class Render : public Module {
-public:
-    Render();
+namespace Engine {
+    class Render : public Module {
+    public:
+        Render();
 
-    ~Render();
+        ~Render();
 
-    // Called before render is available
-    bool Awake();
+        // Called before render is available
+        bool Awake();
 
-    bool Start();
+        bool Start();
 
-    // Called each loop iteration
-    bool Update();
+        // Called each loop iteration
+        bool Update();
 
-    // Called before quitting
-    bool CleanUp();
+        // Called before quitting
+        bool CleanUp();
 
-    //Create a Frame Buffer Object
-    void CreateFBO(int width, int height, FrameBufferObject& frameBufferObject);
+        //Create a Frame Buffer Object
+        void CreateFBO(int width, int height, FrameBufferObject& frameBufferObject);
 
-    //Create a mesh
-    MeshComponent CreateMesh(float* vertices, Uint32 vertexBytes, int* indices, GLsizei indexCount);
+        //Create a mesh
+        MeshComponent CreateMesh(float* vertices, Uint32 vertexBytes, int* indices, GLsizei indexCount);
 
-    //PrimitiveManager* GetPrimitiveManager() {
-    //    return primitiveManager.get();
-    //}
+        //PrimitiveManager* GetPrimitiveManager() {
+        //    return primitiveManager.get();
+        //}
 
-    SDL_GLContext GetGLContext() const {
-        return m_glContext;
-    }
+        SDL_GLContext GetGLContext() const {
+            return m_glContext;
+        }
 
-    void RenderGrid();
+        void RenderGrid();
 
-    DebugDraw* GetDebugDraw() const{ return m_debugDraw; }
+        DebugDraw* GetDebugDraw() const { return m_debugDraw; }
 
-    void ToggleEdges() { m_seeEdges = !m_seeEdges; }
+        void ToggleEdges() { m_seeEdges = !m_seeEdges; }
 
-public:
-    glm::vec3 m_position = glm::vec3(0.0f, 0.0f, 5.0f);
+    public:
+        glm::vec3 m_position = glm::vec3(0.0f, 0.0f, 5.0f);
 
-    glm::vec3 m_x_axis = glm::vec3(1.0f, 0.0f, 0.0f);
-    glm::vec3 m_y_axis = glm::vec3(0.0f, 1.0f, 0.0f);
-    glm::vec3 m_z_axis = glm::vec3(0.0f, 0.0f, 1.0f);
+        glm::vec3 m_x_axis = glm::vec3(1.0f, 0.0f, 0.0f);
+        glm::vec3 m_y_axis = glm::vec3(0.0f, 1.0f, 0.0f);
+        glm::vec3 m_z_axis = glm::vec3(0.0f, 0.0f, 1.0f);
 
-    glm::vec3 m_direction = glm::vec3(0.0f, 0.0f, 1.0f);
+        glm::vec3 m_direction = glm::vec3(0.0f, 0.0f, 1.0f);
 
-    const float m_sensitivity = 0.5f;
-    float m_yaw = -90.0f;
-    float m_pitch = 0.0f;
+        const float m_sensitivity = 0.5f;
+        float m_yaw = -90.0f;
+        float m_pitch = 0.0f;
 
-    glm::mat4 m_viewMatrix = glm::lookAt(m_position, m_position + m_z_axis, m_y_axis);
-    glm::mat4 m_projectionMatrix;
-    glm::mat4 m_modelMatrix = 1.0f;   
+        glm::mat4 m_viewMatrix = glm::lookAt(m_position, m_position + m_z_axis, m_y_axis);
+        glm::mat4 m_projectionMatrix;
+        glm::mat4 m_modelMatrix = 1.0f;
 
-    FrameBufferObject m_frameBufferObject;
-    ImVec2 m_sceneWindowSize; //This is from ImGui it may not belong here
-    ImVec2 m_sceneMousePos; //position of the fbo
-    //ImVec2 viewportSize;
-    bool m_shouldRefreshSceneWindow = false;
+        FrameBufferObject m_frameBufferObject;
+        ImVec2 m_sceneWindowSize; //This is from ImGui it may not belong here
+        ImVec2 m_sceneMousePos; //position of the fbo
+        //ImVec2 viewportSize;
+        bool m_shouldRefreshSceneWindow = false;
 
-private:
-    SDL_GLContext m_glContext;
+    private:
+        SDL_GLContext m_glContext;
 
-    ShaderManager m_shaderManager;
-    // Create & compile vertex and fragment shaders
-    GLuint m_vertexShader;
+        Engine::ShaderManager m_shaderManager;
+        // Create & compile vertex and fragment shaders
+        GLuint m_vertexShader;
 
-    GLuint m_fragmentShader;
+        GLuint m_fragmentShader;
 
-    GLuint m_shaderProgram;
+        GLuint m_shaderProgram;
 
-    // Projection Matrix
-    const float m_FOV = 45.0f;
-    const float m_NEAR_PLANE = 0.1f;
-    const float m_FAR_PLANE = 100.0f;
+        // Projection Matrix
+        const float m_FOV = 45.0f;
+        const float m_NEAR_PLANE = 0.1f;
+        const float m_FAR_PLANE = 100.0f;
 
-    // Create ModelViewProjection matrix
-    GLuint m_modelViewProjLocation;
-    GLint m_isOutlineLocation;
+        // Create ModelViewProjection matrix
+        GLuint m_modelViewProjLocation;
+        GLint m_isOutlineLocation;
 
-    // Create VAO & VBO & EBO
-    GLuint m_VAO;
-    GLuint m_VBO;
-    GLuint m_EBO;
+        // Create VAO & VBO & EBO
+        GLuint m_VAO;
+        GLuint m_VBO;
+        GLuint m_EBO;
 
-    bool m_isRunning = true;
+        bool m_isRunning = true;
 
-    RenderSettings m_renderSettings;
+        RenderSettings m_renderSettings;
 
-    bool m_seeEdges = false;
+        bool m_seeEdges = false;
 
-    std::unique_ptr<Grid> m_grid = nullptr;
-    DebugDraw* m_debugDraw;
-};
+        std::unique_ptr<Grid> m_grid = nullptr;
+        DebugDraw* m_debugDraw;
+    };
+}

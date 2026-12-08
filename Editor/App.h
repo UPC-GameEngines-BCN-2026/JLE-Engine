@@ -7,19 +7,22 @@
 #include <SDL3/SDL.h>
 
 // Editor Modules
-class Editor;
-class ModelLoader;
-class TextureLoader;
-class Importer;
+namespace Editor {
+	class EditorModule;
+	class ModelLoader;
+	class TextureLoader;
+	class Importer;
+}
 
 // Modules
-class Render;
-class Windows;
-class Input;
-class Scene;
-class Camera;
-class ShaderManager;
-
+namespace Engine {
+	class Render;
+	class Windows;
+	class Input;
+	class Scene;
+	class Camera;
+	class ShaderManager;
+}
 
 class App
 {
@@ -85,18 +88,18 @@ public:
 	Log log;
 
 	//Editor Modules
-	std::shared_ptr<Editor> editor;
-	std::shared_ptr<ModelLoader> modelLoader;
-	std::shared_ptr<TextureLoader> textureLoader;
-	std::shared_ptr<Importer> importer;
+	std::shared_ptr<Editor::EditorModule> editor;
+	std::shared_ptr<Editor::ModelLoader> modelLoader;
+	std::shared_ptr<Editor::TextureLoader> textureLoader;
+	std::shared_ptr<Editor::Importer> importer;
 
 	//Modules
-	std::shared_ptr<Render> render;
-	std::shared_ptr<Windows> windows;
-	std::shared_ptr<Input> input;
-	std::shared_ptr<Scene> scene;
-	std::shared_ptr<Camera> camera;
-	std::shared_ptr<ShaderManager> shaderManager;
+	std::shared_ptr<Engine::Render> render;
+	std::shared_ptr<Engine::Windows> windows;
+	std::shared_ptr<Engine::Input> input;
+	std::shared_ptr<Engine::Scene> scene;
+	std::shared_ptr<Engine::Camera> camera;
+	std::shared_ptr<Engine::ShaderManager> shaderManager;
 
 	//Time
 	SDL_Time prevTime;

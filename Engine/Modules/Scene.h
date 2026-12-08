@@ -1,5 +1,6 @@
 #pragma once
 #include "../Module.h"
+#include "../GameObject.h"
 #include <iostream>
 #include <vector>
 #include "glm/glm.hpp"
@@ -12,34 +13,38 @@ namespace Engine {
 	class Octree;
 }
 
-class Scene : public Module {
-public:
-	Scene();
-	~Scene();
+namespace Engine {
+	class Scene : public Module {
+	public:
+		Scene();
+		~Scene();
 
-	bool Awake();
-	bool Start();
-	bool Update();
+		bool Awake();
+		bool Start();
+		bool Update();
 
-	std::vector<GameObject*> GetGameObjects();
-	GameObject* GetRootGameObject() { return m_rootGameObject.get(); }
+		std::vector<GameObject*> GetGameObjects();
+		GameObject* GetRootGameObject() { return m_rootGameObject.get(); }
 
-	void AddGameObject(std::unique_ptr<GameObject>& gameObject);
+		void AddGameObject(std::unique_ptr<GameObject>& gameObject);
 
-	GameObject* GetSelectedGameObject() { return m_selectedGameObject; }
-	void SetSelectedGameObject(GameObject* newSelectedGameObject) { m_selectedGameObject = newSelectedGameObject; }
-	
-	std::unique_ptr<GameObject> CreateCamera(glm::vec3 position, std::string name);
-	std::unique_ptr<GameObject> CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name = "Primitive");
+		GameObject* GetSelectedGameObject() { return m_selectedGameObject; }
+		void SetSelectedGameObject(GameObject* newSelectedGameObject) { m_selectedGameObject = newSelectedGameObject; }
 
-	Engine::Octree* const GetOctree() { return m_octree; }
-	void RegisterInOctree(GameObject* go);
-	void ResetOctree();
+		std::unique_ptr<GameObject> CreateCamera(glm::vec3 position, std::string name);
+		std::unique_ptr<GameObject> CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name = "Primitive");
 
-private:
-	std::unique_ptr<GameObject> m_rootGameObject;
-	std::vector<std::unique_ptr<GameObject>> m_gameObjects;
-	GameObject* m_selectedGameObject = nullptr;
+		Engine::Octree* const GetOctree() { return m_octree; }
+		void RegisterInOctree(GameObject* go);
+		void ResetOctree();
+	private:
+		friend void TransformAABB(const AABB& local, const glm::mat4& model, glm::vec3& outMin, glm::vec3& outMax);
+		
+	private:
+		std::unique_ptr<GameObject> m_rootGameObject;
+		std::vector<std::unique_ptr<GameObject>> m_gameObjects;
+		GameObject* m_selectedGameObject = nullptr;
 
-	Engine::Octree* m_octree;
-};
+		Engine::Octree* m_octree;
+	};
+}

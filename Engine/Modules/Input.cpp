@@ -10,14 +10,14 @@
 #include "../Component.h"
 #include <iostream>
 
-Input::Input() : Module() {
+Engine::Input::Input() : Module() {
 	m_name = "input";
 }
-Input::~Input() {
+Engine::Input::~Input() {
 
 }
 
-bool Input::PreUpdate() {
+bool Engine::Input::PreUpdate() {
 
     Camera& camera = *App::GetInstance().camera;
     CameraComponent* activeCamera = camera.GetActiveCamera();
@@ -114,7 +114,7 @@ bool Input::PreUpdate() {
     }
     //Guizmo toggles for different controllers
     else {
-        Editor& editor = *App::GetInstance().editor;
+        Editor::EditorModule& editor = *App::GetInstance().editor;
         if (keyboard[SDL_SCANCODE_W]) {
             editor.m_currentOperation = ImGuizmo::TRANSLATE;
         }
@@ -134,7 +134,7 @@ bool Input::PreUpdate() {
     return true;
 }
 
-bool Input::PostUpdate() {
+bool Engine::Input::PostUpdate() {
     m_currentEvents.clear();
     return true;
 }

@@ -25,15 +25,15 @@
 #include "../../Engine/Modules/Scene.h"
 #include "../../Engine/Octree.h"
 
-ModelLoader::ModelLoader() : Module() {
+Editor::ModelLoader::ModelLoader() : Module() {
 	m_name = "ModelLoader";
 }
 
-ModelLoader::~ModelLoader() {
+Editor::ModelLoader::~ModelLoader() {
 
 }
 
-std::unique_ptr<GameObject> ModelLoader::LoadMesh(const std::string& filename) {
+std::unique_ptr<GameObject> Editor::ModelLoader::LoadMesh(const std::string& filename) {
 	std::filesystem::path fileName = filename;
 
 	Assimp::Importer importer;
@@ -57,7 +57,7 @@ std::unique_ptr<GameObject> ModelLoader::LoadMesh(const std::string& filename) {
 	return root;
 }
 
-Mesh ModelLoader::LoadPrimitive(const std::vector<float>& vertices, const std::vector<int>& indices) {
+Mesh Editor::ModelLoader::LoadPrimitive(const std::vector<float>& vertices, const std::vector<int>& indices) {
 	Mesh newMesh;
 
 	glGenVertexArrays(1, &newMesh.m_VAO);
@@ -90,7 +90,7 @@ Mesh ModelLoader::LoadPrimitive(const std::vector<float>& vertices, const std::v
 
 	return newMesh;
 }
-bool ModelLoader::InitFromScene(Mesh& mesh, const aiScene* pScene, const std::string& filename, const unsigned int meshIndex) {
+bool Editor::ModelLoader::InitFromScene(Mesh& mesh, const aiScene* pScene, const std::string& filename, const unsigned int meshIndex) {
 	const aiMesh* paiMesh = pScene->mMeshes[meshIndex];
 	unsigned int numVertices = paiMesh->mNumVertices;
 	unsigned int numIndices = paiMesh->mNumFaces * 3;
@@ -100,7 +100,7 @@ bool ModelLoader::InitFromScene(Mesh& mesh, const aiScene* pScene, const std::st
 	return true;
 }
 
-void ModelLoader::CountVerticesAndIndices(Mesh& mesh, const aiScene* pScene, unsigned int& numVertices, unsigned int& numIndices, const unsigned int meshIndex) {
+void Editor::ModelLoader::CountVerticesAndIndices(Mesh& mesh, const aiScene* pScene, unsigned int& numVertices, unsigned int& numIndices, const unsigned int meshIndex) {
 	mesh.materialIndex = pScene->mMeshes[meshIndex]->mMaterialIndex;
 	mesh.numIndices = pScene->mMeshes[meshIndex]->mNumFaces * 3;
 	mesh.baseVertex = numVertices;
@@ -110,14 +110,14 @@ void ModelLoader::CountVerticesAndIndices(Mesh& mesh, const aiScene* pScene, uns
 	numIndices += mesh.numIndices;
 }
 
-void ModelLoader::ReserveSpace(Mesh& mesh, unsigned int numVertices, unsigned int numIndices) {
+void Editor::ModelLoader::ReserveSpace(Mesh& mesh, unsigned int numVertices, unsigned int numIndices) {
 	mesh.m_Positions.reserve(numVertices);
 	mesh.m_vertexNormals.reserve(numVertices);
 	mesh.m_TextCoords.reserve(numVertices);
 	mesh.m_Indices.reserve(numIndices);
 }
 
-void ModelLoader::InitSingleMesh(Mesh& mesh, const aiMesh* paiMesh) {
+void Editor::ModelLoader::InitSingleMesh(Mesh& mesh, const aiMesh* paiMesh) {
 	const aiVector3D Zero3D(0.0f, 0.0f, 0.0f);
 	mesh.m_BoundingBox.max = { paiMesh->mAABB.mMax.x, paiMesh->mAABB.mMax.y, paiMesh->mAABB.mMax.z };
 	mesh.m_BoundingBox.min = { paiMesh->mAABB.mMin.x, paiMesh->mAABB.mMin.y, paiMesh->mAABB.mMin.z };
@@ -143,7 +143,7 @@ void ModelLoader::InitSingleMesh(Mesh& mesh, const aiMesh* paiMesh) {
 	}
 }
 
-FaceNormal ModelLoader::GetNormal(const glm::vec3& A, const glm::vec3 B, const glm::vec3 C) { //TODO: move the FaceNormal code to mesh and load the FaceNormal vector after creating the mesh
+FaceNormal Editor::ModelLoader::GetNormal(const glm::vec3& A, const glm::vec3 B, const glm::vec3 C) { //TODO: move the FaceNormal code to mesh and load the FaceNormal vector after creating the mesh
 	//calculate normal
 	glm::vec3 vector1 = B - A;
 	glm::vec3 vector2 = C - A;
@@ -163,7 +163,7 @@ FaceNormal ModelLoader::GetNormal(const glm::vec3& A, const glm::vec3 B, const g
 	return FaceNormal(normal, position, 1);
 }
 
-void ModelLoader::LoadFaceNormals(Mesh& mesh) {
+void Editor::ModelLoader::LoadFaceNormals(Mesh& mesh) {
 	mesh.m_triangleNormals.clear();
 
 	const auto& vertices = mesh.m_Positions;
@@ -178,7 +178,7 @@ void ModelLoader::LoadFaceNormals(Mesh& mesh) {
 	}
 }
 
-std::unique_ptr<GameObject> ModelLoader::ProcessNode(const aiNode* node, const aiScene* pScene, const std::string& filename) {
+std::unique_ptr<GameObject> Editor::ModelLoader::ProcessNode(const aiNode* node, const aiScene* pScene, const std::string& filename) {
 	auto gameObject = std::make_unique<GameObject>();
 	gameObject->m_name = node->mName.C_Str();
 	gameObject->CreateComponents({ ComponentType::TRANSFORM});
@@ -234,7 +234,7 @@ std::unique_ptr<GameObject> ModelLoader::ProcessNode(const aiNode* node, const a
 	return gameObject;
 }
 
-void ModelLoader::ApplyNodeTransform(GameObject* gameObject, const aiMatrix4x4& transformation) {
+void Editor::ModelLoader::ApplyNodeTransform(GameObject* gameObject, const aiMatrix4x4& transformation) {
 	glm::mat4 matrix(1.0f);
 	matrix[0][0] = transformation.a1;
 	matrix[1][0] = transformation.a2;

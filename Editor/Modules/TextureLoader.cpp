@@ -13,27 +13,27 @@
 #include "../Log.h"
 #include <il.h>
 
-TextureLoader::TextureLoader() : Module() {
+Editor::TextureLoader::TextureLoader() : Module() {
 	m_name = "TextureLoader";
 }
 
-TextureLoader::~TextureLoader() {
+Editor::TextureLoader::~TextureLoader() {
 
 }
-bool TextureLoader::Awake() {
+bool Editor::TextureLoader::Awake() {
 	ilInit();
 	LOG("DevIL initialized");
 
 	return true;
 }
 
-bool TextureLoader::CleanUp() {
+bool Editor::TextureLoader::CleanUp() {
 	ilShutDown();
 
 	return true;
 }
 
-Texture* TextureLoader::InitMaterial(const aiScene* pScene, const std::string& filename, unsigned int materialIndex, bool& hasTexture) {
+Texture* Editor::TextureLoader::InitMaterial(const aiScene* pScene, const std::string& filename, unsigned int materialIndex, bool& hasTexture) {
 	//Extract the directory part from the file name
 	std::filesystem::path filePath = filename;
 	std::filesystem::path fileDir = filePath.parent_path();
@@ -76,13 +76,13 @@ Texture* TextureLoader::InitMaterial(const aiScene* pScene, const std::string& f
 	return newTexture;
 }
 
-bool TextureLoader::LoadFromFile(Texture* tex,const std::string& fileName, bool& hasTexture) {
+bool Editor::TextureLoader::LoadFromFile(Texture* tex,const std::string& fileName, bool& hasTexture) {
 	tex->m_fileName = fileName;
 	hasTexture = LoadTexture(tex, fileName);
 	return hasTexture;
 }
 
-bool TextureLoader::ChangeTexture(std::vector<Texture*>& m_Tex, unsigned int materialIndex, const std::string& fileName, bool& hasTexture) {
+bool Editor::TextureLoader::ChangeTexture(std::vector<Texture*>& m_Tex, unsigned int materialIndex, const std::string& fileName, bool& hasTexture) {
 	if (materialIndex >= m_Tex.size()) {
 		m_Tex.resize(materialIndex + 1, nullptr);
 	}
@@ -102,15 +102,15 @@ bool TextureLoader::ChangeTexture(std::vector<Texture*>& m_Tex, unsigned int mat
 	return true;
 }
 
-bool TextureLoader::LoadCheckers(Texture* tex) {
+bool Editor::TextureLoader::LoadCheckers(Texture* tex) {
 	return LoadTexture(tex, m_checkersPath);
 }
 
-bool TextureLoader::ReturnFromCheckers(Texture* tex) {
+bool Editor::TextureLoader::ReturnFromCheckers(Texture* tex) {
 	return LoadTexture(tex, tex->m_fileName);
 }
 
-bool TextureLoader::LoadTexture(Texture* tex, const std::string& fileName) {
+bool Editor::TextureLoader::LoadTexture(Texture* tex, const std::string& fileName) {
 	ILuint imageID = 0;
 	ilGenImages(1, &imageID);
 	ilBindImage(imageID);

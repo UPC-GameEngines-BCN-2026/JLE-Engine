@@ -10,28 +10,30 @@
 
 #include "../settings.h"
 
-class Windows : public Module {
-public:
-	Windows();
+namespace Engine {
+	class Windows : public Module {
+	public:
+		Windows();
 
-	~Windows();
+		~Windows();
 
-	// Called before render is available
-	bool Awake();
+		// Called before render is available
+		bool Awake();
 
-	// Called before quitting
-	bool CleanUp();
+		// Called before quitting
+		bool CleanUp();
 
-private:
+	private:
 
 
-public:
-    SDL_Window* m_window = NULL;
+	public:
+		SDL_Window* m_window = NULL;
 
-    // Window Resolution
-    const int m_SCREEN_WIDTH = 1920;
-    const int m_SCREEN_HEIGHT = 1080;
+		// Window Resolution
+		const int m_SCREEN_WIDTH = 1920;
+		const int m_SCREEN_HEIGHT = 1080;
 
-private:
+	private:
 
-};
+	};
+}

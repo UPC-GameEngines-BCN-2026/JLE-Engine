@@ -55,15 +55,15 @@
 #include <cpuinfo_x86.h> //<----- needed to check the caps of the cpu
 #include <filesystem>
 
-Editor::Editor() : Module() {
+Editor::EditorModule::EditorModule() : Module() {
     m_name = "Editor";
 }
 
-Editor::~Editor() {
+Editor::EditorModule::~EditorModule() {
 
 }
 
-bool Editor::Awake() {
+bool Editor::EditorModule::Awake() {
     SDL_Window* window = App::GetInstance().windows->m_window;
     SDL_GLContext glContext = App::GetInstance().render->GetGLContext();
 
@@ -92,7 +92,7 @@ bool Editor::Awake() {
     return true;
 }
 
-bool Editor::PreUpdate() {
+bool Editor::EditorModule::PreUpdate() {
     //Load drag and dropped model
     if (!m_fileToLoad3D.empty()) {
         ProcessDropFile(m_fileToLoad3D);
@@ -129,7 +129,7 @@ bool Editor::PreUpdate() {
     return true;
 }
 
-bool Editor::PostUpdate() {
+bool Editor::EditorModule::PostUpdate() {
 
     ImGui_ImplOpenGL3_NewFrame();
     ImGui_ImplSDL3_NewFrame();
@@ -399,7 +399,7 @@ bool Editor::PostUpdate() {
                 LOG("Camera created.\n");
             }
             if (ImGui::CollapsingHeader("Camera Movement Settings")) {
-                Camera& camera = *App::GetInstance().camera;
+                Engine::Camera& camera = *App::GetInstance().camera;
                 ImGui::SliderFloat("Movement Speed", &camera.m_movementSpeed, 0.1, 15.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
                 ImGui::SliderFloat("Mouse Sensitivity", &camera.m_sensitivity, 0.1, 2.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
                 ImGui::SliderFloat("Panning Sensitivity", &camera.m_panningSensitivity, 0.01, 1.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
@@ -618,7 +618,7 @@ bool Editor::PostUpdate() {
                     ImGui::SliderFloat("Far Plane", &cameraComponent->m_farPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
 
                     if (ImGui::Button("Set Active Camera")) {
-                        Camera& camera = *App::GetInstance().camera;
+                        Engine::Camera& camera = *App::GetInstance().camera;
                         camera.SetActiveCamera(cameraComponent);
                     }
                 }
@@ -644,7 +644,7 @@ bool Editor::PostUpdate() {
     return true;
 }
 
-bool Editor::CleanUp() {
+bool Editor::EditorModule::CleanUp() {
     // Deinit ImGui
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplSDL3_Shutdown();
@@ -652,14 +652,14 @@ bool Editor::CleanUp() {
     return true;
 }
 
-void Editor::AddWindow(std::string newWindow) {
+void Editor::EditorModule::AddWindow(std::string newWindow) {
     for (const auto& window : m_windows) {
         if (window == newWindow) return;
     }
     m_windows.emplace_back(newWindow);
 }
 
-void Editor::ResizeWindows(ImVec2 windowSize) {
+void Editor::EditorModule::ResizeWindows(ImVec2 windowSize) {
     m_currentWindowSize = windowSize;
     for (auto& window : m_windows) {
         RescaleWindow(window);
@@ -670,7 +670,7 @@ void Editor::ResizeWindows(ImVec2 windowSize) {
 //privates
 
 //Changes appearance of Editor
-void Editor::SetStyle() {
+void Editor::EditorModule::SetStyle() {
     ImGuiStyle& style = ImGui::GetStyle();
     style.Alpha = 1.0;
     style.WindowRounding = 3;
@@ -717,7 +717,7 @@ void Editor::SetStyle() {
 }
 
 
-void Editor::RescaleWindow(std::string window) {
+void Editor::EditorModule::RescaleWindow(std::string window) {
     ImGuiWindow* win = ImGui::FindWindowByName(window.c_str());
     if (!win) return;
 
@@ -731,7 +731,7 @@ void Editor::RescaleWindow(std::string window) {
     ImGui::SetWindowSize(window.c_str(), newSize, ImGuiCond_Always);
 }
 
-std::string Editor::GetCapsFromCpu(const cpu_features::X86Features& features) {
+std::string Editor::EditorModule::GetCapsFromCpu(const cpu_features::X86Features& features) {
     std::string listOfFeatures = "";
     if (features.sse) { listOfFeatures += "SSE, "; }
     if (features.sse2) { listOfFeatures += "SSE2, "; }
@@ -762,7 +762,7 @@ std::string Editor::GetCapsFromCpu(const cpu_features::X86Features& features) {
     return listOfFeatures;
 }
 
-void Editor::HandleDragDrop(GameObject* gameObject) {
+void Editor::EditorModule::HandleDragDrop(GameObject* gameObject) {
     if (ImGui::BeginDragDropSource()) {
         GameObject* draggedObject = gameObject;
 
@@ -788,7 +788,7 @@ void Editor::HandleDragDrop(GameObject* gameObject) {
     }
 }
 
-void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
+void Editor::EditorModule::ShowGameObjectHierarchy(GameObject* gameObject) {
     ImGui::PushID(gameObject);
 
     App::GetInstance().camera->m_orbitCentre = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM))->m_position;
@@ -836,14 +836,14 @@ void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
     ImGui::PopID();
 }
 
-void Editor::ReparentGameObject(GameObject* gameObject, GameObject* parent) {
+void Editor::EditorModule::ReparentGameObject(GameObject* gameObject, GameObject* parent) {
     if (!gameObject->m_parent || gameObject == parent || parent->IsDescendantOf(gameObject)) return;
 
     std::unique_ptr<GameObject> owned = gameObject->m_parent->RemoveChild(gameObject);
     parent->AddChild(std::move(owned));
 }
 
-void Editor::DeleteGameObject(GameObject* gameObject) {
+void Editor::EditorModule::DeleteGameObject(GameObject* gameObject) {
     GameObject* parent = gameObject->m_parent;
     if (!parent) return;
     std::unique_ptr<GameObject> owned = parent->RemoveChild(gameObject);
@@ -858,7 +858,7 @@ void Editor::DeleteGameObject(GameObject* gameObject) {
     }
 }
 
-void Editor::ProcessDropFile(const std::string fileFullPath) {
+void Editor::EditorModule::ProcessDropFile(const std::string fileFullPath) {
     std::filesystem::path fileName = fileFullPath;
     if (fileName.extension() == ".fbx" ||
         fileName.extension() == ".obj" ||
@@ -898,7 +898,7 @@ void Editor::ProcessDropFile(const std::string fileFullPath) {
     }
 }
 
-void Editor::FileExplorerFor3D() {
+void Editor::EditorModule::FileExplorerFor3D() {
     std::string selectedPath;
     const SDL_DialogFileFilter filters[] = {
         { "3D Models", "fbx;obj" }
@@ -920,7 +920,7 @@ void Editor::FileExplorerFor3D() {
     );
 }
 
-void Editor::FileExplorerTextures() {
+void Editor::EditorModule::FileExplorerTextures() {
     std::string selectedPath;
     const SDL_DialogFileFilter filters[] = {
         { "Texture", "png;dds" }
@@ -942,7 +942,7 @@ void Editor::FileExplorerTextures() {
     );
 }
 
-void Editor::ChangeSavedTexture() {
+void Editor::EditorModule::ChangeSavedTexture() {
     bool hasTexture = false;
     App::GetInstance().textureLoader->LoadFromFile(m_textureToChange, m_fileTextureToChange, hasTexture);
     if (!hasTexture) {

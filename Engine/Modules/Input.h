@@ -21,25 +21,28 @@
 #include "imgui_impl_opengl3.h"
 
 #include "ImGuizmo.h"
-class Input : public Module {
-public:
-	Input();
-	~Input();
 
-	// Called each loop iteration
-	bool PreUpdate();
+namespace Engine {
+	class Input : public Module {
+	public:
+		Input();
+		~Input();
 
-	// Called each loop iteration after the main update 
-	bool PostUpdate();
+		// Called each loop iteration
+		bool PreUpdate();
 
-	// Get the events fromt this loop
-	const std::vector<SDL_Event>& GetEvents() const { return m_currentEvents; }
-private:
-public:
-	bool m_isHoveringScene = false;
-private:
-	std::vector<SDL_Event> m_currentEvents;
-	SDL_Event m_event;
-	// SDL KEYS
-	int m_numKeys;
-};
+		// Called each loop iteration after the main update 
+		bool PostUpdate();
+
+		// Get the events fromt this loop
+		const std::vector<SDL_Event>& GetEvents() const { return m_currentEvents; }
+	private:
+	public:
+		bool m_isHoveringScene = false;
+	private:
+		std::vector<SDL_Event> m_currentEvents;
+		SDL_Event m_event;
+		// SDL KEYS
+		int m_numKeys;
+	};
+}

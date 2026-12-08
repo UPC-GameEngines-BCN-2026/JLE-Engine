@@ -37,35 +37,37 @@ struct ShaderProgram {
 	}
 };
 
-class ShaderManager : public Module {
-public:
-	ShaderManager() {}
-	~ShaderManager() {}
+namespace Engine {
+	class ShaderManager : public Module {
+	public:
+		ShaderManager() {}
+		~ShaderManager() {}
 
-	bool Awake();
+		bool Awake();
 
-	bool Start();
+		bool Start();
 
-	const ShaderProgram GetCurrentProgram() { return m_currentProgram; }
-	const ShaderProgram GetDefaultShaderProgram() { return m_defaultShaderProgram; }
+		const ShaderProgram GetCurrentProgram() { return m_currentProgram; }
+		const ShaderProgram GetDefaultShaderProgram() { return m_defaultShaderProgram; }
 
-private:
-	void InitShaderPrograms();
+	private:
+		void InitShaderPrograms();
 
-	ShaderObject CreateShaderObject(GLenum shaderType, const std::string& shaderPath);
-	void CreateShaderProgram(ShaderProgram& shaderProgram);
+		ShaderObject CreateShaderObject(GLenum shaderType, const std::string& shaderPath);
+		void CreateShaderProgram(ShaderProgram& shaderProgram);
 
-	bool AttachBinaryProgram(GLuint& program, const std::string& binaryFilePath);
+		bool AttachBinaryProgram(GLuint& program, const std::string& binaryFilePath);
 
-	void SaveBinaryProgram(GLuint& program, const std::string& fileName);
+		void SaveBinaryProgram(GLuint& program, const std::string& fileName);
 
-	std::string GetShaderSource(const std::string& fileName);
+		std::string GetShaderSource(const std::string& fileName);
 
-private:
-	std::vector<ShaderProgram*> m_shaderPrograms;
+	private:
+		std::vector<ShaderProgram*> m_shaderPrograms;
 
-	ShaderProgram m_defaultShaderProgram;
-	ShaderProgram m_currentProgram;
+		ShaderProgram m_defaultShaderProgram;
+		ShaderProgram m_currentProgram;
 
-	std::string m_shadersPath = "Data/ShadersData/";
-};
+		std::string m_shadersPath = "Data/ShadersData/";
+	};
+}

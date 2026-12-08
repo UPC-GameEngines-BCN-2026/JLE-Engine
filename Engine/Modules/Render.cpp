@@ -30,15 +30,15 @@
 //Grid
 #include "../Grid/Grid.h"
 
-Render::Render() : Module() {
+Engine::Render::Render() : Module() {
 	m_name = "render";
 }
 
-Render::~Render() {
+Engine::Render::~Render() {
 
 }
 
-bool Render::Awake() {
+bool Engine::Render::Awake() {
 	SDL_Window* window = App::GetInstance().windows->m_window;
 	// OpenGL is context based and thread local
 		// Link OpenGL context to SDL, after this you can load OpenGL functions and start rendering
@@ -57,7 +57,7 @@ bool Render::Awake() {
     return true;
 }
 
-bool Render::Start() {
+bool Engine::Render::Start() {
     m_renderSettings = FileReader::GetRenderSettings();
     glViewport(0, 0, m_renderSettings.windowsSizeX, m_renderSettings.windowsSizeY);
 
@@ -83,7 +83,7 @@ bool Render::Start() {
     return true;
 }
 
-bool Render::Update() {
+bool Engine::Render::Update() {
     // UPDATE
     Camera& camera = *App::GetInstance().camera;
     CameraComponent* activeCamera = camera.GetActiveCamera();
@@ -233,7 +233,7 @@ bool Render::Update() {
     return true;
 }
 
-bool Render::CleanUp() {
+bool Engine::Render::CleanUp() {
 
     // Delete VAO, VBO and shader program
     glDeleteVertexArrays(1, &m_VAO);
@@ -250,7 +250,7 @@ bool Render::CleanUp() {
     return true;
 }
 
-void Render::CreateFBO(int width, int height, FrameBufferObject& frameBufferObject)
+void Engine::Render::CreateFBO(int width, int height, FrameBufferObject& frameBufferObject)
 {
     /// Generate Frame buffer textures if not done earlier
     if (frameBufferObject.FBO_ID == 0)
@@ -284,7 +284,7 @@ void Render::CreateFBO(int width, int height, FrameBufferObject& frameBufferObje
     glBindRenderbuffer(GL_RENDERBUFFER, 0);
 }
 
-MeshComponent Render::CreateMesh(float* vertices, Uint32 vertexBytes, int* indices, GLsizei indexCount)
+MeshComponent Engine::Render::CreateMesh(float* vertices, Uint32 vertexBytes, int* indices, GLsizei indexCount)
 {
     MeshComponent meshComponent;
     meshComponent.m_index = indexCount;

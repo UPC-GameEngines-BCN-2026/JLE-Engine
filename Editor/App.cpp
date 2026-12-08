@@ -22,18 +22,18 @@ App::App() {
 	std::cout << "adding modules-----------" << std::endl;
 
 	//Editor Modules
-	editor = std::make_shared<Editor>();
-	modelLoader = std::make_shared<ModelLoader>();
-	textureLoader = std::make_shared<TextureLoader>();
-	importer = std::make_shared<Importer>();
+	editor = std::make_shared<Editor::EditorModule>();
+	modelLoader = std::make_shared<Editor::ModelLoader>();
+	textureLoader = std::make_shared<Editor::TextureLoader>();
+	importer = std::make_shared<Editor::Importer>();
 
 	//Modules
-	windows = std::make_shared<Windows>();
-	input = std::make_shared<Input>();
-	render = std::make_shared<Render>();
-	scene = std::make_shared<Scene>();
-	camera = std::make_shared<Camera>();
-	shaderManager = std::make_shared<ShaderManager>();
+	windows = std::make_shared<Engine::Windows>();
+	input = std::make_shared<Engine::Input>();
+	render = std::make_shared<Engine::Render>();
+	scene = std::make_shared<Engine::Scene>();
+	camera = std::make_shared<Engine::Camera>();
+	shaderManager = std::make_shared<Engine::ShaderManager>();
 
 	//add the modules in the list
 	//App Modules
