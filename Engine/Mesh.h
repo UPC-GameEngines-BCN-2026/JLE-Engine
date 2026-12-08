@@ -25,15 +25,7 @@ struct Vector2f {
 	Vector2f() : Vector2f(0, 0) {}
 	Vector2f(float x, float y) : x(x), y(y) {}
 };
-//struct MeshEntry {
-//	MeshEntry() {
-//		numIndices = 0;
-//		baseVertex = 0;
-//		baseIndex = 0;
-//		materialIndex = INVALID_MATERIAL;
-//	}
-//	
-//};
+
 #define FACE_NORMAL_LENGTH 1
 
 struct FaceNormal {

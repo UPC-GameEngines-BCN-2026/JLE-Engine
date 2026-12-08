@@ -31,7 +31,7 @@
 #include "../Grid/Grid.h"
 
 Render::Render() : Module() {
-	name = "render";
+	m_name = "render";
 }
 
 Render::~Render() {
@@ -89,8 +89,8 @@ bool Render::Update() {
     CameraComponent* activeCamera = camera.GetActiveCamera();
 
     m_direction = camera.m_direction;
-    m_viewMatrix = activeCamera->viewMatrix;
-	m_projectionMatrix = activeCamera->projectionMatrix;
+    m_viewMatrix = activeCamera->m_viewMatrix;
+	m_projectionMatrix = activeCamera->m_projectionMatrix;
     // Model Matrix
     m_modelMatrix = camera.m_modelMatrix;
     glm::mat4 modelViewProj = m_projectionMatrix * m_viewMatrix * m_modelMatrix;
@@ -158,19 +158,19 @@ bool Render::Update() {
         glUseProgram(program);
         glUniform1f(glGetUniformLocation(program, "isOutline"), 0.0f);
 
-        glm::mat4 mvp = m_projectionMatrix * m_viewMatrix * transformComponent->modelMat;
+        glm::mat4 mvp = m_projectionMatrix * m_viewMatrix * transformComponent->m_modelMat;
         glUniformMatrix4fv(m_modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(mvp));
 
         glActiveTexture(GL_TEXTURE0);
         if (materialComponent) {
-            glBindTexture(GL_TEXTURE_2D, materialComponent->id);
+            glBindTexture(GL_TEXTURE_2D, materialComponent->m_id);
         }
         else {
             glBindTexture(GL_TEXTURE_2D, 0);
         }
 
         //Render GameObject---
-        glBindVertexArray(meshComponent->mesh.m_VAO);
+        glBindVertexArray(meshComponent->m_mesh.m_VAO);
 
         if (materialComponent && materialComponent->m_Texture) {
             materialComponent->m_Texture->Bind(GL_TEXTURE0);
@@ -179,14 +179,14 @@ bool Render::Update() {
         bool isSelected = gameObject == App::GetInstance().scene->GetSelectedGameObject();
 
         glStencilMask(isSelected ? 0xFF : 0x00);
-        glDrawElements(GL_TRIANGLES, meshComponent->mesh.m_Indices.size(), GL_UNSIGNED_INT, nullptr);
+        glDrawElements(GL_TRIANGLES, meshComponent->m_mesh.m_Indices.size(), GL_UNSIGNED_INT, nullptr);
         glStencilMask(0x00);
 
         glBindVertexArray(0);
-        if (meshComponent->showFaceNormals) {
+        if (meshComponent->m_showFaceNormals) {
             gameObject->RenderNormalsPerTriangle();
         }
-        if (meshComponent->showVertexNormals) {
+        if (meshComponent->m_showVertexNormals) {
             gameObject->RenderVertexNormals();
         }
 
@@ -200,7 +200,7 @@ bool Render::Update() {
         auto* meshComponent = static_cast<MeshComponent*>(selected->GetComponent(ComponentType::MESH));
 
         if (transformComponent && materialComponent && meshComponent) {
-            glm::mat4 model = transformComponent->modelMat;
+            glm::mat4 model = transformComponent->m_modelMat;
             model = glm::translate(model, meshComponent->GetCenter());
             model = glm::scale(model, glm::vec3(1.1f));
             model = glm::translate(model, -meshComponent->GetCenter());
@@ -214,8 +214,8 @@ bool Render::Update() {
             glStencilFunc(GL_NOTEQUAL, 1, 0xFF);
             glDisable(GL_DEPTH_TEST);
 
-            glBindVertexArray(meshComponent->mesh.m_VAO);
-            glDrawElements(GL_TRIANGLES, meshComponent->mesh.m_Indices.size(), GL_UNSIGNED_INT, nullptr);
+            glBindVertexArray(meshComponent->m_mesh.m_VAO);
+            glDrawElements(GL_TRIANGLES, meshComponent->m_mesh.m_Indices.size(), GL_UNSIGNED_INT, nullptr);
             glBindVertexArray(0);
 
             glUniform1f(glGetUniformLocation(program, "isOutline"), 0.0f);
@@ -287,26 +287,26 @@ void Render::CreateFBO(int width, int height, FrameBufferObject& frameBufferObje
 MeshComponent Render::CreateMesh(float* vertices, Uint32 vertexBytes, int* indices, GLsizei indexCount)
 {
     MeshComponent meshComponent;
-    meshComponent.n_index = indexCount;
+    meshComponent.m_index = indexCount;
 
-    glGenVertexArrays(1, &meshComponent.mesh.m_VAO);
+    glGenVertexArrays(1, &meshComponent.m_mesh.m_VAO);
 
-    glGenBuffers(1, &meshComponent.mesh.m_VBO);
+    glGenBuffers(1, &meshComponent.m_mesh.m_VBO);
 
-    glGenBuffers(1, &meshComponent.mesh.m_EBO);
+    glGenBuffers(1, &meshComponent.m_mesh.m_EBO);
 
     // Bind VAO and VBO
-    glBindVertexArray(meshComponent.mesh.m_VAO);
+    glBindVertexArray(meshComponent.m_mesh.m_VAO);
 
     // Link GL_ARRAY_BUFFER to vertices data
-    glBindBuffer(GL_ARRAY_BUFFER, meshComponent.mesh.m_VBO);
+    glBindBuffer(GL_ARRAY_BUFFER, meshComponent.m_mesh.m_VBO);
     //glBufferData(GL_ARRAY_BUFFER, sizeof(cubeVertices), cubeVertices, GL_STATIC_DRAW);
         
     glBufferData(GL_ARRAY_BUFFER, vertexBytes, vertices, GL_STATIC_DRAW);
 
 
     // Link GL_ELEMENT_ARRAY_BUFFER to indices data
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, meshComponent.mesh.m_EBO);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, meshComponent.m_mesh.m_EBO);
     //glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(cubeIndices), cubeIndices, GL_STATIC_DRAW);
 
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, indexCount * sizeof(int), indices, GL_STATIC_DRAW);

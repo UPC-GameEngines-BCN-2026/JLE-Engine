@@ -14,7 +14,7 @@
 #include <il.h>
 
 TextureLoader::TextureLoader() : Module() {
-	name = "TextureLoader";
+	m_name = "TextureLoader";
 }
 
 TextureLoader::~TextureLoader() {
@@ -121,7 +121,7 @@ bool TextureLoader::LoadTexture(Texture* tex, const std::string& fileName) {
 		return false;
 	}
 
-	tex->byteSize = ilGetInteger(IL_IMAGE_SIZE_OF_DATA);
+	tex->m_byteSize = ilGetInteger(IL_IMAGE_SIZE_OF_DATA);
 
 	ilConvertImage(IL_RGBA, IL_UNSIGNED_BYTE);
 

@@ -4,11 +4,11 @@
 class Module {
 public:
 	//Start with false as maybe the module is activated later
-	Module() : active(false) {}
+	Module() : m_active(false) {}
 
 	//Called when initialise the module
 	void Init() {
-		active = true;
+		m_active = true;
 	}
 
 	// Called before render is available
@@ -41,6 +41,6 @@ public:
 	}
 
 public:
-	std::string name;
-	bool active;
+	std::string m_name;
+	bool m_active;
 };

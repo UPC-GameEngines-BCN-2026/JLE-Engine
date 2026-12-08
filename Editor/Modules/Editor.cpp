@@ -56,7 +56,7 @@
 #include <filesystem>
 
 Editor::Editor() : Module() {
-    name = "Editor";
+    m_name = "Editor";
 }
 
 Editor::~Editor() {
@@ -167,15 +167,15 @@ bool Editor::PostUpdate() {
             if (transform != nullptr) {
                 glm::mat4 model = glm::mat4(1.0f);
 
-                model = glm::translate(model, transform->position);
+                model = glm::translate(model, transform->m_position);
 
-                model = glm::rotate(model, glm::radians(transform->rotation.x), glm::vec3(1, 0, 0));
+                model = glm::rotate(model, glm::radians(transform->m_rotation.x), glm::vec3(1, 0, 0));
 
-                model = glm::rotate(model, glm::radians(transform->rotation.y), glm::vec3(0, 1, 0));
+                model = glm::rotate(model, glm::radians(transform->m_rotation.y), glm::vec3(0, 1, 0));
 
-                model = glm::rotate(model, glm::radians(transform->rotation.z), glm::vec3(0, 0, 1));
+                model = glm::rotate(model, glm::radians(transform->m_rotation.z), glm::vec3(0, 0, 1));
 
-                model = glm::scale(model, transform->scale);
+                model = glm::scale(model, transform->m_scale);
 
                 bool transformChanged = ImGuizmo::Manipulate(glm::value_ptr(App::GetInstance().render->m_viewMatrix), glm::value_ptr(App::GetInstance().render->m_projectionMatrix), m_currentOperation, ImGuizmo::WORLD, glm::value_ptr(model));
 
@@ -195,9 +195,9 @@ bool Editor::PostUpdate() {
                         glm::value_ptr(newScale)
                     );
 
-                    transform->position = newPosition;
-                    transform->rotation = newRotation;
-                    transform->scale = newScale;
+                    transform->m_position = newPosition;
+                    transform->m_rotation = newRotation;
+                    transform->m_scale = newScale;
 
                     transform->Update();
                     selectedObject->ApplyTransformation(model);
@@ -498,7 +498,7 @@ bool Editor::PostUpdate() {
             GameObject* selectedObject = App::GetInstance().scene->GetSelectedGameObject();
 
             if (selectedObject != nullptr) {
-                ImGui::Text("Name: %s", selectedObject->name.c_str());
+                ImGui::Text("Name: %s", selectedObject->m_name.c_str());
                 auto* transform = static_cast<TransformComponent*>(selectedObject->GetComponent(ComponentType::TRANSFORM));
 
                 if (transform != nullptr) {
@@ -509,26 +509,26 @@ bool Editor::PostUpdate() {
                     ImGui::Separator();
 
                     ImGui::Text("Position");
-                    if (ImGui::DragFloat3("P", &transform->position.x, m_transformIncrements)) {
-                        ImGui::Text("X: %f", transform->position.x);
-                        ImGui::Text("Y: %f", transform->position.y);
-                        ImGui::Text("Z: %f", transform->position.z);
+                    if (ImGui::DragFloat3("P", &transform->m_position.x, m_transformIncrements)) {
+                        ImGui::Text("X: %f", transform->m_position.x);
+                        ImGui::Text("Y: %f", transform->m_position.y);
+                        ImGui::Text("Z: %f", transform->m_position.z);
                         transformChanged = true;
                     }
 
                     ImGui::Text("Rotation");
-                    if (ImGui::DragFloat3("R", &transform->rotation.x, m_transformIncrements)) {
-                        ImGui::Text("X: %f", transform->rotation.x);
-                        ImGui::Text("Y: %f", transform->rotation.y);
-                        ImGui::Text("Z: %f", transform->rotation.z);
+                    if (ImGui::DragFloat3("R", &transform->m_rotation.x, m_transformIncrements)) {
+                        ImGui::Text("X: %f", transform->m_rotation.x);
+                        ImGui::Text("Y: %f", transform->m_rotation.y);
+                        ImGui::Text("Z: %f", transform->m_rotation.z);
                         transformChanged = true;
                     }
 
                     ImGui::Text("Scale");
-                    if (ImGui::DragFloat3("S", &transform->scale.x, m_transformIncrements, 0.01f, 9999.0f)) {
-                        ImGui::Text("X: %f", transform->scale.x);
-                        ImGui::Text("Y: %f", transform->scale.y);
-                        ImGui::Text("Z: %f", transform->scale.z);
+                    if (ImGui::DragFloat3("S", &transform->m_scale.x, m_transformIncrements, 0.01f, 9999.0f)) {
+                        ImGui::Text("X: %f", transform->m_scale.x);
+                        ImGui::Text("Y: %f", transform->m_scale.y);
+                        ImGui::Text("Z: %f", transform->m_scale.z);
                         transformChanged = true;
                     }
 
@@ -536,16 +536,16 @@ bool Editor::PostUpdate() {
 
                     if (ImGui::Button("RESET TO DEFAULT"))
                     {
-                        transform->position = glm::vec3(0.0f);
-                        transform->rotation = glm::vec3(0.0f);
-                        transform->scale = glm::vec3(1.0f);
+                        transform->m_position = glm::vec3(0.0f);
+                        transform->m_rotation = glm::vec3(0.0f);
+                        transform->m_scale = glm::vec3(1.0f);
 
                         transformChanged = true;
                     }
 
                     if (transformChanged) {
                         transform->Update();
-                        selectedObject->ApplyTransformation(transform->modelMat);
+                        selectedObject->ApplyTransformation(transform->m_modelMat);
                         App::GetInstance().scene->ResetOctree();
                     }
                 }
@@ -553,7 +553,7 @@ bool Editor::PostUpdate() {
                 if (ImGui::CollapsingHeader("MESH", ImGuiTreeNodeFlags_DefaultOpen)) {
                     auto* meshComponent = static_cast<MeshComponent*>(selectedObject->GetComponent(ComponentType::MESH));
                     if (meshComponent) {
-                        Mesh& mesh = meshComponent->mesh;
+                        Mesh& mesh = meshComponent->m_mesh;
 
                         ImGui::Text("Vertices: %i", mesh.m_Positions.size());
                         ImGui::Text("Normals: %i", mesh.m_vertexNormals.size());
@@ -563,8 +563,8 @@ bool Editor::PostUpdate() {
 
                         ImGui::Text("");
 
-                        ImGui::Checkbox("Show Vertex Normals", &meshComponent->showVertexNormals);
-                        ImGui::Checkbox("Show Face Normals", &meshComponent->showFaceNormals);
+                        ImGui::Checkbox("Show Vertex Normals", &meshComponent->m_showVertexNormals);
+                        ImGui::Checkbox("Show Face Normals", &meshComponent->m_showFaceNormals);
                     }
                     else {
                         if (ImGui::Button("Create mesh component")) {
@@ -576,16 +576,16 @@ bool Editor::PostUpdate() {
                 if (ImGui::CollapsingHeader("MATERIAL", ImGuiTreeNodeFlags_DefaultOpen)) {
                     auto* materialComponent = static_cast<MaterialComponent*>(selectedObject->GetComponent(ComponentType::MATERIAL));
                     if (materialComponent) {
-                        ImGui::Checkbox("Checkers Texture", &materialComponent->checkersTexture);
-                        if (materialComponent->checkersTexture != materialComponent->changeToCheckers) {
-                            if (materialComponent->checkersTexture) {
+                        ImGui::Checkbox("Checkers Texture", &materialComponent->m_checkersTexture);
+                        if (materialComponent->m_checkersTexture != materialComponent->m_changeToCheckers) {
+                            if (materialComponent->m_checkersTexture) {
                                 App::GetInstance().textureLoader->LoadCheckers(materialComponent->m_Texture);
                             }
                             else {
                                 App::GetInstance().textureLoader->ReturnFromCheckers(materialComponent->m_Texture);
                             }
                         }
-                        materialComponent->changeToCheckers = materialComponent->checkersTexture;
+                        materialComponent->m_changeToCheckers = materialComponent->m_checkersTexture;
 
                         if (ImGui::Button("Change Texture")) {
                             FileExplorerTextures();
@@ -597,7 +597,7 @@ bool Editor::PostUpdate() {
                         }
                         else {
                             ImGui::Text("Texture path: %s", materialComponent->m_Texture->m_fileName.c_str());
-                            ImGui::Text("Texture size: %i", materialComponent->m_Texture->byteSize, " bytes");
+                            ImGui::Text("Texture size: %i", materialComponent->m_Texture->m_byteSize, " bytes");
                             ImGui::Separator();
                         }
                     }
@@ -613,9 +613,9 @@ bool Editor::PostUpdate() {
                 auto* cameraComponent = static_cast<CameraComponent*>(selectedObject->GetComponent(ComponentType::CAMERA));
                 if (cameraComponent && ImGui::CollapsingHeader("CAMERA", ImGuiTreeNodeFlags_DefaultOpen)) {
                     ImGui::Text("Camera be Selected");
-                    ImGui::SliderFloat("FOV", &cameraComponent->fov, 0.1, 360.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
-                    ImGui::SliderFloat("Near Plane", &cameraComponent->nearPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
-                    ImGui::SliderFloat("Far Plane", &cameraComponent->farPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                    ImGui::SliderFloat("FOV", &cameraComponent->m_fov, 0.1, 360.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                    ImGui::SliderFloat("Near Plane", &cameraComponent->m_nearPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                    ImGui::SliderFloat("Far Plane", &cameraComponent->m_farPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
 
                     if (ImGui::Button("Set Active Camera")) {
                         Camera& camera = *App::GetInstance().camera;
@@ -767,7 +767,7 @@ void Editor::HandleDragDrop(GameObject* gameObject) {
         GameObject* draggedObject = gameObject;
 
         ImGui::SetDragDropPayload("GAMEOBJECT", &draggedObject, sizeof(GameObject*));
-        ImGui::Text("%s", gameObject->name.c_str());
+        ImGui::Text("%s", gameObject->m_name.c_str());
 
         ImGui::EndDragDropSource();
     }
@@ -791,7 +791,7 @@ void Editor::HandleDragDrop(GameObject* gameObject) {
 void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
     ImGui::PushID(gameObject);
 
-    App::GetInstance().camera->m_orbitCentre = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM))->position;
+    App::GetInstance().camera->m_orbitCentre = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM))->m_position;
 
     ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_SpanAvailWidth;
 
@@ -802,7 +802,7 @@ void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
         flags |= ImGuiTreeNodeFlags_Selected;
     }
 
-    bool open = ImGui::TreeNodeEx(gameObject->name.c_str(), flags);
+    bool open = ImGui::TreeNodeEx(gameObject->m_name.c_str(), flags);
 
     if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) {
         App::GetInstance().scene->SetSelectedGameObject(gameObject);
@@ -837,14 +837,14 @@ void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
 }
 
 void Editor::ReparentGameObject(GameObject* gameObject, GameObject* parent) {
-    if (!gameObject->parent || gameObject == parent || parent->IsDescendantOf(gameObject)) return;
+    if (!gameObject->m_parent || gameObject == parent || parent->IsDescendantOf(gameObject)) return;
 
-    std::unique_ptr<GameObject> owned = gameObject->parent->RemoveChild(gameObject);
+    std::unique_ptr<GameObject> owned = gameObject->m_parent->RemoveChild(gameObject);
     parent->AddChild(std::move(owned));
 }
 
 void Editor::DeleteGameObject(GameObject* gameObject) {
-    GameObject* parent = gameObject->parent;
+    GameObject* parent = gameObject->m_parent;
     if (!parent) return;
     std::unique_ptr<GameObject> owned = parent->RemoveChild(gameObject);
 
@@ -867,12 +867,12 @@ void Editor::ProcessDropFile(const std::string fileFullPath) {
         LOG("Loading 3D Model: " + fileName.filename().string());
 
         auto newGameObject = App::GetInstance().modelLoader->LoadMesh(fileFullPath);
-        newGameObject->name = fileName.filename().string().substr(0, fileName.filename().string().size() - fileName.extension().string().size());
+        newGameObject->m_name = fileName.filename().string().substr(0, fileName.filename().string().size() - fileName.extension().string().size());
 
         auto* materialComponent = static_cast<MaterialComponent*>(newGameObject->GetComponent(ComponentType::MATERIAL));
         if (materialComponent) {
-            if (!materialComponent->hasTexture) {
-                App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
+            if (!materialComponent->m_hasTexture) {
+                App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
             }
         }
         App::GetInstance().scene->AddGameObject(std::move(newGameObject));
@@ -890,7 +890,7 @@ void Editor::ProcessDropFile(const std::string fileFullPath) {
             LOG("No texture to update");
         }
         else {
-            App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
+            App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
         }
     }
     else {

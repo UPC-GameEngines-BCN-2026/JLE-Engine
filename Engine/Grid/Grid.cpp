@@ -57,14 +57,14 @@ void Grid::Init() {
 }
 
 void Grid::Render() {
-    glBindVertexArray(meshComponent->mesh.m_VAO);
-    glDrawElements(GL_LINES, meshComponent->n_index, GL_UNSIGNED_INT, 0);
+    glBindVertexArray(meshComponent->m_mesh.m_VAO);
+    glDrawElements(GL_LINES, meshComponent->m_index, GL_UNSIGNED_INT, 0);
 
     glBindVertexArray(0);
 }
 
 void Grid::Clean() {
-    auto& mesh = meshComponent->mesh;
+    auto& mesh = meshComponent->m_mesh;
     if (mesh.m_VAO != 0) glDeleteVertexArrays(1, &mesh.m_VAO);
     if (mesh.m_VBO != 0) glDeleteBuffers(1, &mesh.m_VBO);
     if (mesh.m_EBO != 0) glDeleteBuffers(1, &mesh.m_EBO);

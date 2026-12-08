@@ -26,7 +26,7 @@
 #include "../../Engine/Octree.h"
 
 ModelLoader::ModelLoader() : Module() {
-	name = "ModelLoader";
+	m_name = "ModelLoader";
 }
 
 ModelLoader::~ModelLoader() {
@@ -51,7 +51,7 @@ std::unique_ptr<GameObject> ModelLoader::LoadMesh(const std::string& filename) {
 		LOG("Failed to init the model");
 		return nullptr;
 	}
-	root->name = fileName.stem().string();
+	root->m_name = fileName.stem().string();
 	glBindVertexArray(0);
 
 	return root;
@@ -180,43 +180,43 @@ void ModelLoader::LoadFaceNormals(Mesh& mesh) {
 
 std::unique_ptr<GameObject> ModelLoader::ProcessNode(const aiNode* node, const aiScene* pScene, const std::string& filename) {
 	auto gameObject = std::make_unique<GameObject>();
-	gameObject->name = node->mName.C_Str();
+	gameObject->m_name = node->mName.C_Str();
 	gameObject->CreateComponents({ ComponentType::TRANSFORM});
 	ApplyNodeTransform(gameObject.get(), node->mTransformation);
 	if (node->mNumMeshes != 0) {
 		for (int a = 0; a < node->mNumMeshes; a++) {
 			auto meshChild = std::make_unique<GameObject>();
-			meshChild->name = pScene->mMeshes[node->mMeshes[a]]->mName.C_Str();
+			meshChild->m_name = pScene->mMeshes[node->mMeshes[a]]->mName.C_Str();
 			meshChild->CreateComponents({ ComponentType::TRANSFORM, ComponentType::MESH, ComponentType::MATERIAL });
 
 			auto* meshChildmeshComponent = static_cast<MeshComponent*>(meshChild->GetComponent(ComponentType::MESH));
-			glGenVertexArrays(1, &meshChildmeshComponent->mesh.m_VAO);
-			glGenBuffers(1, &meshChildmeshComponent->mesh.m_VBO);
-			glGenBuffers(1, &meshChildmeshComponent->mesh.m_EBO);
-			glBindVertexArray(meshChildmeshComponent->mesh.m_VAO);
+			glGenVertexArrays(1, &meshChildmeshComponent->m_mesh.m_VAO);
+			glGenBuffers(1, &meshChildmeshComponent->m_mesh.m_VBO);
+			glGenBuffers(1, &meshChildmeshComponent->m_mesh.m_EBO);
+			glBindVertexArray(meshChildmeshComponent->m_mesh.m_VAO);
 			if (pScene->mMeshes[node->mMeshes[a]]->HasNormals() && pScene->mMeshes[node->mMeshes[a]]->HasTextureCoords(0)) {
-				meshChildmeshComponent->mesh.m_vertexLayout.SetLayout(VertexLayoutType::PosNUV);
+				meshChildmeshComponent->m_mesh.m_vertexLayout.SetLayout(VertexLayoutType::PosNUV);
 			}
 			else if (pScene->mMeshes[node->mMeshes[a]]->HasNormals()) {
-				meshChildmeshComponent->mesh.m_vertexLayout.SetLayout(VertexLayoutType::PosN);
+				meshChildmeshComponent->m_mesh.m_vertexLayout.SetLayout(VertexLayoutType::PosN);
 			}
 			else {
-				meshChildmeshComponent->mesh.m_vertexLayout.SetLayout(VertexLayoutType::Pos);
+				meshChildmeshComponent->m_mesh.m_vertexLayout.SetLayout(VertexLayoutType::Pos);
 			}
-			InitFromScene(meshChildmeshComponent->mesh, pScene, filename, node->mMeshes[a]);
+			InitFromScene(meshChildmeshComponent->m_mesh, pScene, filename, node->mMeshes[a]);
 			//triangle/face normals
-			LoadFaceNormals(meshChildmeshComponent->mesh);
-			meshChildmeshComponent->mesh.PopulateFaceNormalsBuffers();
-			meshChildmeshComponent->mesh.PopulateVertexNormalBuffers();
+			LoadFaceNormals(meshChildmeshComponent->m_mesh);
+			meshChildmeshComponent->m_mesh.PopulateFaceNormalsBuffers();
+			meshChildmeshComponent->m_mesh.PopulateVertexNormalBuffers();
 
 			auto* materialComponent = static_cast<MaterialComponent*>(meshChild->GetComponent(ComponentType::MATERIAL));
 			unsigned int materialIndex = pScene->mMeshes[node->mMeshes[a]]->mMaterialIndex;
 
-			materialComponent->m_Texture = App::GetInstance().textureLoader->InitMaterial(pScene, filename, materialIndex, materialComponent->hasTexture);
+			materialComponent->m_Texture = App::GetInstance().textureLoader->InitMaterial(pScene, filename, materialIndex, materialComponent->m_hasTexture);
 
-			if(!materialComponent->hasTexture){
+			if(!materialComponent->m_hasTexture){
 				materialComponent->m_Texture = new Texture(App::GetInstance().textureLoader->GetCheckersPath());
-				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
+				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
 			}
 			meshChild->SetParent(gameObject.get());
 
@@ -265,7 +265,7 @@ void ModelLoader::ApplyNodeTransform(GameObject* gameObject, const aiMatrix4x4& 
 
 	auto* transform = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
 
-	transform->position = translation;
-	transform->scale = scale;
-	transform->rotation = glm::degrees(glm::eulerAngles(rotation));
+	transform->m_position = translation;
+	transform->m_scale = scale;
+	transform->m_rotation = glm::degrees(glm::eulerAngles(rotation));
 }

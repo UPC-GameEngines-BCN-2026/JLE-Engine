@@ -4,27 +4,27 @@
 
 class MeshComponent : public Component { //TODO: Add the assimp for loading meshes
 public:
-	MeshComponent() { type = ComponentType::MESH; }
+	MeshComponent() { m_type = ComponentType::MESH; }
 	MeshComponent(GameObject* owner);
 
 	~MeshComponent() { }
 
-	void Enable() { active = true; }
+	void Enable() { m_active = true; }
 	void Update();
-	void Disable() { active = false; }
+	void Disable() { m_active = false; }
 
-	void CleanUp() override { mesh.Clear(); }
+	void CleanUp() override { m_mesh.Clear(); }
 
 	void SetData(const MeshComponent& meshComponent);
 	glm::vec3 GetCenter();
 
-	GLsizei n_index = 0;
+	GLsizei m_index = 0;
 
-	bool showVertexNormals = false;
-	bool showTriangles = false;
-	bool showFaceNormals = false;
-	bool showCheckers = false;
+	bool m_showVertexNormals = false;
+	bool m_showTriangles = false;
+	bool m_showFaceNormals = false;
+	bool m_showCheckers = false;
 
 	//Loading Meshes and textures
-	Mesh mesh;
+	Mesh m_mesh;
 };

@@ -20,7 +20,7 @@
 #include <vector>
 
 Windows::Windows() : Module(){
-	name = "windows";
+	m_name = "windows";
 }
 
 Windows::~Windows() {

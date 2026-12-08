@@ -15,26 +15,26 @@
 #include "ImGuizmo.h"
 
 void Log::LogMessage(std::string message) {
-	msgLog.push_back(message);
-    while (msgLog.size() > 300) {
-        msgLog.erase(msgLog.begin());
+	m_msgLog.push_back(message);
+    while (m_msgLog.size() > 300) {
+        m_msgLog.erase(m_msgLog.begin());
     }
 }
 void Log::LogMessage(const char* message, ...) {
-    msgLog.push_back(std::string(message));
-    while (msgLog.size() > 300) {
-        msgLog.erase(msgLog.begin());
+    m_msgLog.push_back(std::string(message));
+    while (m_msgLog.size() > 300) {
+        m_msgLog.erase(m_msgLog.begin());
     }
 }
 
 void Log::Clear() {
-	msgLog.clear();
+	m_msgLog.clear();
 }
 
 void Log::DrawConsole() {
     //Console window
     ImGui::Begin("Console", nullptr);
-    for (const auto& a : msgLog) {
+    for (const auto& a : m_msgLog) {
         ImGui::Text(a.c_str());
     }
     ImGui::End();

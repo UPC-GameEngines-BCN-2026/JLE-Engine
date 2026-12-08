@@ -11,7 +11,7 @@
 #include <iostream>
 
 Input::Input() : Module() {
-	name = "input";
+	m_name = "input";
 }
 Input::~Input() {
 
@@ -41,12 +41,12 @@ bool Input::PreUpdate() {
             if (SDL_GetModState() & SDL_KMOD_ALT && mouse & SDL_BUTTON_LMASK) {
                 if (!camera.m_isOrbiting) {
                     camera.m_isOrbiting = true;
-                    camera.m_obitDistasnce = -glm::distance(transform->position, camera.m_orbitCentre);
+                    camera.m_obitDistasnce = -glm::distance(transform->m_position, camera.m_orbitCentre);
                 }
-                activeCamera->yaw += m_event.motion.xrel * camera.m_sensitivity;
-                activeCamera->pitch -= m_event.motion.yrel * camera.m_sensitivity;
+                activeCamera->m_yaw += m_event.motion.xrel * camera.m_sensitivity;
+                activeCamera->m_pitch -= m_event.motion.yrel * camera.m_sensitivity;
                 //clamps camera to prevent the user from looking so far up or down the pitch the camera turns upside down
-                activeCamera->pitch = glm::clamp(activeCamera->pitch, -89.0f, 89.0f);
+                activeCamera->m_pitch = glm::clamp(activeCamera->m_pitch, -89.0f, 89.0f);
                 //clamps orbit distance to prevent the user from going way past the object
                 camera.m_obitDistasnce = glm::clamp(camera.m_obitDistasnce, -150.0f, -1.0f);
             }
@@ -54,14 +54,14 @@ bool Input::PreUpdate() {
                 camera.m_isOrbiting = false;
             }
             if (mouse & SDL_BUTTON_RMASK) {
-                activeCamera->yaw += m_event.motion.xrel * camera.m_sensitivity;
-                activeCamera->pitch -= m_event.motion.yrel * camera.m_sensitivity;
+                activeCamera->m_yaw += m_event.motion.xrel * camera.m_sensitivity;
+                activeCamera->m_pitch -= m_event.motion.yrel * camera.m_sensitivity;
                 //clamps camera to prevent the user from looking so far up or down the pitch the camera turns upside down
-                activeCamera->pitch = glm::clamp(activeCamera->pitch, -89.0f, 89.0f);
+                activeCamera->m_pitch = glm::clamp(activeCamera->m_pitch, -89.0f, 89.0f);
             }
             if (mouse & SDL_BUTTON_MMASK) {
-                transform->position += right*m_event.motion.xrel * camera.m_panningSensitivity;
-                transform->position -= up*m_event.motion.yrel * camera.m_panningSensitivity;
+                transform->m_position += right*m_event.motion.xrel * camera.m_panningSensitivity;
+                transform->m_position -= up*m_event.motion.yrel * camera.m_panningSensitivity;
             }
         }
 
@@ -71,7 +71,7 @@ bool Input::PreUpdate() {
                 camera.m_obitDistasnce += m_event.wheel.y * 2.0f;
             }
             else{
-                transform->position += camera.m_direction * m_event.wheel.y * 2.0f;
+                transform->m_position += camera.m_direction * m_event.wheel.y * 2.0f;
             }
         }
     }
@@ -88,27 +88,27 @@ bool Input::PreUpdate() {
 
         //Camera movement
         if (keyboard[SDL_SCANCODE_W]) {
-            transform->position += forward * speed;
+            transform->m_position += forward * speed;
         }
 
         if (keyboard[SDL_SCANCODE_S]) {
-            transform->position -= forward * speed;
+            transform->m_position -= forward * speed;
         }
 
         if (keyboard[SDL_SCANCODE_A]) {
-            transform->position -= right * speed;
+            transform->m_position -= right * speed;
         }
 
         if (keyboard[SDL_SCANCODE_D]) {
-            transform->position += right * speed;
+            transform->m_position += right * speed;
         }
 
         if (keyboard[SDL_SCANCODE_Q]) {
-            transform->position -= camera.m_Y_axis * speed;
+            transform->m_position -= camera.m_Y_axis * speed;
         }
 
         if (keyboard[SDL_SCANCODE_E]) {
-            transform->position += camera.m_Y_axis * speed;
+            transform->m_position += camera.m_Y_axis * speed;
         }
 
     }
@@ -128,7 +128,7 @@ bool Input::PreUpdate() {
 
     //Focus on selected object when F is pressed
     if (keyboard[SDL_SCANCODE_F]&& !(scene.GetSelectedGameObject() == nullptr) && m_isHoveringScene) {
-        transform->position = static_cast<TransformComponent*>(scene.GetSelectedGameObject()->GetComponent(ComponentType::TRANSFORM))->position;
+        transform->m_position = static_cast<TransformComponent*>(scene.GetSelectedGameObject()->GetComponent(ComponentType::TRANSFORM))->m_position;
     }
 
     return true;

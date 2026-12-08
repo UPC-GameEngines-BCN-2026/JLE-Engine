@@ -12,27 +12,27 @@ public:
 	MaterialComponent(GameObject* owner);
 	~MaterialComponent() {}
 
-	void Enable() { active = true; }
+	void Enable() { m_active = true; }
 	void Update() {}
-	void Disable() { active = false; }
+	void Disable() { m_active = false; }
 
 	void CleanUp() override;
 
-	const ShaderProgram& GetShaderProgram() { return shaderProgram; }
-	void UpdateShaderProgram(const ShaderProgram& shaderProgram) { this->shaderProgram = shaderProgram; }
+	const ShaderProgram& GetShaderProgram() { return m_shaderProgram; }
+	void UpdateShaderProgram(const ShaderProgram& shaderProgram) { this->m_shaderProgram = shaderProgram; }
 
 public:
-	ILint width = 1;
-	ILint height = 1;
-	GLuint id = 0;
+	ILint m_width = 1;
+	ILint m_height = 1;
+	GLuint m_id = 0;
 
-	bool changeToCheckers = false;
-	bool checkersTexture = false;
-	bool hasTexture = false;
+	bool m_changeToCheckers = false;
+	bool m_checkersTexture = false;
+	bool m_hasTexture = false;
 	Texture* m_Texture = nullptr;
 
 private:
 	void CreateDefaultTexture();
 
-	ShaderProgram shaderProgram;
+	ShaderProgram m_shaderProgram;
 };

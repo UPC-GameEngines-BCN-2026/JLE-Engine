@@ -15,17 +15,17 @@
 #define COLOR_TEXTURE_UNIT GL_TEXTURE0
 
 GameObject::GameObject() {
-	id = uuid::generate_uuid_v4();
+	m_id = uuid::generate_uuid_v4();
 }
 
 GameObject::GameObject(std::string name) {
-	this->name = name;
-	id = uuid::generate_uuid_v4();
+	this->m_name = name;
+	m_id = uuid::generate_uuid_v4();
 }
 
 GameObject::GameObject(std::string name, std::string id) {
-	this->name = name;
-	this->id = id;
+	this->m_name = name;
+	this->m_id = id;
 }
 
 GameObject::~GameObject() {}
@@ -64,13 +64,13 @@ Component& GameObject::CreateComponent(const ComponentType& type) {
 	}
 
 	Component* ret = component.get();
-	components.emplace_back(std::move(component));
+	m_components.emplace_back(std::move(component));
 	return *ret;
 }
 
 Component* GameObject::GetComponent(const ComponentType& type) {
-	for (auto& component : components) {
-		if (component->type == type) {
+	for (auto& component : m_components) {
+		if (component->m_type == type) {
 			return component.get();
 		}
 	}
@@ -79,13 +79,13 @@ Component* GameObject::GetComponent(const ComponentType& type) {
 }
 
 void GameObject::Update() {
-	if (components.size() != 0) {
-		for (auto& component : components) {
+	if (m_components.size() != 0) {
+		for (auto& component : m_components) {
 			if (component) component->Update();
 		}
 	}
-	if (children.size() != 0) {
-		for (auto& child : children) {
+	if (m_children.size() != 0) {
+		for (auto& child : m_children) {
 			if (child) child->Update();
 		}
 	}
@@ -96,16 +96,16 @@ glm::vec3 GameObject::GetPosition(){
 	auto* transform = static_cast<TransformComponent*>(GetComponent(ComponentType::TRANSFORM));
 
 	if (transform) {
-		return transform->position;
+		return transform->m_position;
 	}
 
 	return glm::vec3(0.0f);
 }
 
 void GameObject::GetAllGameObjects(std::vector<GameObject*>& vec) {
-	if (children.size() != 0) {
+	if (m_children.size() != 0) {
 		vec.push_back(this);
-		for (auto& child : children) {
+		for (auto& child : m_children) {
 			child->GetAllGameObjects(vec);
 		}
 	}
@@ -118,24 +118,24 @@ void GameObject::GetAllGameObjects(std::vector<GameObject*>& vec) {
 void GameObject::AddChild(std::unique_ptr<GameObject> gameObject)
 {
 	if (!gameObject) return;
-	gameObject->parent = this;
-	children.emplace_back(std::move(gameObject));
+	gameObject->m_parent = this;
+	m_children.emplace_back(std::move(gameObject));
 }
 
 std::unique_ptr<GameObject> GameObject::RemoveChild(GameObject* child)
 {
-	auto it = std::find_if(children.begin(), children.end(), [child](const std::unique_ptr<GameObject>& gameObject) { return gameObject.get() == child; });
-	if (it == children.end()) return nullptr;
+	auto it = std::find_if(m_children.begin(), m_children.end(), [child](const std::unique_ptr<GameObject>& gameObject) { return gameObject.get() == child; });
+	if (it == m_children.end()) return nullptr;
 
 	std::unique_ptr<GameObject> removed = std::move(*it);
-	children.erase(it);
-	removed->parent = nullptr;
+	m_children.erase(it);
+	removed->m_parent = nullptr;
 	return removed;
 }
 
 bool GameObject::IsDescendantOf(GameObject* ancestor)
 {
-	for (GameObject* parent = this->parent; parent != nullptr; parent = parent->parent)
+	for (GameObject* parent = this->m_parent; parent != nullptr; parent = parent->m_parent)
 	{
 		if (parent == ancestor) return true;
 	}
@@ -147,22 +147,22 @@ void GameObject::ApplyTransformation(const glm::mat4& model)
 	auto* transform = static_cast<TransformComponent*>(GetComponent(ComponentType::TRANSFORM));
 
 	if(transform) {
-		transform->position = glm::vec3(model[3]);
+		transform->m_position = glm::vec3(model[3]);
 
 		glm::mat4 rotationMatrix = glm::mat4(1.0f);
-		rotationMatrix[0] = glm::vec4(glm::vec3(model[0]) / transform->scale.x, 0.0f);
-		rotationMatrix[1] = glm::vec4(glm::vec3(model[1]) / transform->scale.y, 0.0f);
-		rotationMatrix[2] = glm::vec4(glm::vec3(model[2]) / transform->scale.z, 0.0f);
+		rotationMatrix[0] = glm::vec4(glm::vec3(model[0]) / transform->m_scale.x, 0.0f);
+		rotationMatrix[1] = glm::vec4(glm::vec3(model[1]) / transform->m_scale.y, 0.0f);
+		rotationMatrix[2] = glm::vec4(glm::vec3(model[2]) / transform->m_scale.z, 0.0f);
 		float x, y, z;
 		glm::extractEulerAngleXYZ(rotationMatrix, x, y, z); //THIS IS AN EXPERIMENTAL GLM FUNCTION
-		transform->rotation = glm::degrees(glm::vec3(x, y, z));
+		transform->m_rotation = glm::degrees(glm::vec3(x, y, z));
 
-		transform->scale = glm::vec3(glm::length(glm::vec3(model[0])), glm::length(glm::vec3(model[1])), glm::length(glm::vec3(model[2])));
+		transform->m_scale = glm::vec3(glm::length(glm::vec3(model[0])), glm::length(glm::vec3(model[1])), glm::length(glm::vec3(model[2])));
 		transform->Update();
 	}
 	
 
-	for (auto& child : children) {
+	for (auto& child : m_children) {
 		child->ApplyTransformation(model);
 	}
 }
@@ -203,7 +203,7 @@ void GameObject::RenderWireframe() { //TOO: Make it work when also rendering the
 	auto* materialComponent = static_cast<MaterialComponent*>(GetComponent(ComponentType::MATERIAL));
 	if (!materialComponent) return;
 
-	glBindVertexArray(meshComponent->mesh.m_VAO);
+	glBindVertexArray(meshComponent->m_mesh.m_VAO);
 
 	glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 
@@ -234,7 +234,7 @@ void GameObject::RenderNormalsPerTriangle()
 	auto* meshComponent = static_cast<MeshComponent*>(GetComponent(ComponentType::MESH));
 	if (!meshComponent) return;
 
-	Mesh& mesh = meshComponent->mesh;
+	Mesh& mesh = meshComponent->m_mesh;
 	if (mesh.m_FaceNormalsVAO == 0 || mesh.m_triangleNormals.size() == 0) return;
 
 	glBindVertexArray(mesh.m_FaceNormalsVAO);
@@ -247,7 +247,7 @@ void GameObject::RenderVertexNormals()
 	auto* meshComponent = static_cast<MeshComponent*>(GetComponent(ComponentType::MESH));
 	if (!meshComponent) return;
 
-	Mesh& mesh = meshComponent->mesh;
+	Mesh& mesh = meshComponent->m_mesh;
 	if (mesh.m_vertexNormals.size() == 0) return;
 
 	glBindVertexArray(mesh.m_VertexNormalsVAO);
