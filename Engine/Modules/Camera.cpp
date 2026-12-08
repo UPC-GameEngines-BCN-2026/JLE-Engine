@@ -18,55 +18,55 @@ bool Camera::Update() {
 }
 
 void Camera::UpdateCameraPosition() {
-	if (activeCamera == nullptr) return;
+	if (m_activeCamera == nullptr) return;
 
-    float cameraFov = activeCamera->fov;
-    auto* transform = activeCamera->GetTransform();
+    float cameraFov = m_activeCamera->fov;
+    auto* transform = m_activeCamera->GetTransform();
     if (transform == nullptr) return;
     glm::vec3& position = transform->position;
-    radYaw = glm::radians(activeCamera->yaw);
-    radPitch = glm::radians(activeCamera->pitch);
+    m_radYaw = glm::radians(m_activeCamera->yaw);
+    m_radPitch = glm::radians(m_activeCamera->pitch);
 
-    if (isOrbiting) {
+    if (m_isOrbiting) {
         UpdateOrbitPosition();
     }
 
     // View Matrix
-    direction.x = cos(radYaw) * cos(radPitch);
-    direction.y = sin(radPitch);
-    direction.z = sin(radYaw) * cos(radPitch);
+    m_direction.x = cos(m_radYaw) * cos(m_radPitch);
+    m_direction.y = sin(m_radPitch);
+    m_direction.z = sin(m_radYaw) * cos(m_radPitch);
 
-    activeCamera->viewMatrix = glm::lookAt(position, position + direction, y_axis);
+    m_activeCamera->viewMatrix = glm::lookAt(position, position + m_direction, m_Y_axis);
     // Model Matrix
-    activeCamera->projectionMatrix = glm::rotate(modelMatrix, glm::radians(rotation), y_axis);
-    activeCamera->projectionMatrix = glm::perspective(glm::radians(activeCamera->fov), static_cast<float>(App::GetInstance().windows->SCREEN_WIDTH) / static_cast<float>(App::GetInstance().windows->SCREEN_HEIGHT), activeCamera->nearPlane, activeCamera->farPlane);
+    m_activeCamera->projectionMatrix = glm::rotate(m_modelMatrix, glm::radians(m_rotation), m_Y_axis);
+    m_activeCamera->projectionMatrix = glm::perspective(glm::radians(m_activeCamera->fov), static_cast<float>(App::GetInstance().windows->m_SCREEN_WIDTH) / static_cast<float>(App::GetInstance().windows->m_SCREEN_HEIGHT), m_activeCamera->nearPlane, m_activeCamera->farPlane);
 
     return;
 }
 
 void Camera::UpdateOrbitPosition() {
     glm::vec3 offset;
-    glm::vec3& position = activeCamera->GetTransform()->position;
-    radYaw = glm::radians(activeCamera->yaw);
-    radPitch = glm::radians(activeCamera->pitch);
+    glm::vec3& position = m_activeCamera->GetTransform()->position;
+    m_radYaw = glm::radians(m_activeCamera->yaw);
+    m_radPitch = glm::radians(m_activeCamera->pitch);
 
-    offset.x = obitDistasnce * cos(radPitch) * cos(radYaw);
-    offset.y = obitDistasnce * sin(radPitch);
-    offset.z = obitDistasnce * cos(radPitch) * sin(radYaw);
+    offset.x = m_obitDistasnce * cos(m_radPitch) * cos(m_radYaw);
+    offset.y = m_obitDistasnce * sin(m_radPitch);
+    offset.z = m_obitDistasnce * cos(m_radPitch) * sin(m_radYaw);
 
-    position = orbitCentre + offset;
+    position = m_orbitCentre + offset;
 
-	direction = glm::normalize(orbitCentre - position);
+	m_direction = glm::normalize(m_orbitCentre - position);
 
-    activeCamera->viewMatrix = glm::lookAt(position, orbitCentre, y_axis);
+    m_activeCamera->viewMatrix = glm::lookAt(position, m_orbitCentre, m_Y_axis);
 
 	return;
 }
 
 void Camera::SetActiveCamera(CameraComponent* camera) {
-    activeCamera = camera;
+    m_activeCamera = camera;
 }
 
 CameraComponent* Camera::GetActiveCamera() const {
-    return activeCamera;
+    return m_activeCamera;
 }

@@ -27,12 +27,12 @@ Scene::~Scene() {}
 
 std::vector<GameObject*> Scene::GetGameObjects()
 {
-	if (!rootGameObject) {
+	if (!m_rootGameObject) {
 
 		return std::vector<GameObject*>();
 	}
 	std::vector<GameObject*> ret;
-	rootGameObject->GetAllGameObjects(ret);
+	m_rootGameObject->GetAllGameObjects(ret);
 	return ret;
 }
 
@@ -42,14 +42,14 @@ void Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 	if (meshComponent) {
 		gameObject->SetAABB(meshComponent->mesh.m_BoundingBox.min, meshComponent->mesh.m_BoundingBox.max);
 	}
-	if (!rootGameObject) {
-		rootGameObject = std::move(gameObject);
-		rootGameObject->SetAABB({ -20,-20,-20 }, { 20,20,20 });
+	if (!m_rootGameObject) {
+		m_rootGameObject = std::move(gameObject);
+		m_rootGameObject->SetAABB({ -20,-20,-20 }, { 20,20,20 });
 		return;
 	}
 
 	GameObject* raw = gameObject.get();
-	rootGameObject->AddChild(std::move(gameObject));
+	m_rootGameObject->AddChild(std::move(gameObject));
 	/*RegisterInOctree(raw);*/
 }
 
@@ -97,7 +97,7 @@ std::unique_ptr<GameObject> Scene::CreateCamera(glm::vec3 position, std::string 
 }
 
 bool Scene::Awake() {
-	octree = new Engine::Octree(AABB({20, 20, 20}, { 0, 0, 0 }), 8, 3);
+	m_octree = new Engine::Octree(AABB({20, 20, 20}, { 0, 0, 0 }), 8, 3);
 	return true;
 }
 
@@ -160,14 +160,14 @@ bool Scene::Start() {
 	App::GetInstance().camera->SetActiveCamera(static_cast<CameraComponent*>(cameraMain->GetComponent(ComponentType::CAMERA)));
 	AddGameObject(std::move(cameraMain));
 
-	RegisterInOctree(rootGameObject.get());
+	RegisterInOctree(m_rootGameObject.get());
 
 	return true;
 }
 
 bool Scene::Update() {
-	if (rootGameObject) rootGameObject->Update();
-	octree->RenderDebug();
+	if (m_rootGameObject) m_rootGameObject->Update();
+	m_octree->RenderDebug();
 	return true;
 }
 
@@ -195,7 +195,7 @@ void Scene::RegisterInOctree(GameObject* gameObject)
 		TransformAABB(local, transformComponent->modelMat, min, max);
 
 		gameObject->SetAABB(min, max);
-		octree->Insert(gameObject);
+		m_octree->Insert(gameObject);
 	}
 	for (auto& child : gameObject->GetChildren()) {
 		RegisterInOctree(child.get());
@@ -208,7 +208,7 @@ void Scene::RegisterInOctree(GameObject* gameObject)
 
 void Scene::ResetOctree()
 {
-	octree->Clear();
-	octree->Reset();
-	RegisterInOctree(rootGameObject.get());
+	m_octree->Clear();
+	m_octree->Reset();
+	RegisterInOctree(m_rootGameObject.get());
 }

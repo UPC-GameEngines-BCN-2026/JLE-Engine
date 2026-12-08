@@ -42,8 +42,8 @@ public:
     void ResizeWindows(ImVec2 windowSize);
 
     //For Loading
-    void Set3DFileToLoad(std::string name) { fileToLoad3D = name; }
-    void SetTextureToLoad(std::string name) { fileTextureToChange = name; }
+    void Set3DFileToLoad(std::string name) { m_fileToLoad3D = name; }
+    void SetTextureToLoad(std::string name) { m_fileTextureToChange = name; }
 private:
     //Has imgui style in it
     void SetStyle();
@@ -74,36 +74,36 @@ private:
     void ChangeSavedTexture();
 public:
     // Window Resolution
-    const int SCREEN_WIDTH = 1920;
-    const int SCREEN_HEIGHT = 1080;
+    const int m_SCREEN_WIDTH = 1920;
+    const int m_SCREEN_HEIGHT = 1080;
 
     //ImGui flags
-    ImGuiWindowFlags flags;
+    ImGuiWindowFlags m_flags;
 
-    ImGuizmo::OPERATION currentOperation = ImGuizmo::TRANSLATE;
+    ImGuizmo::OPERATION m_currentOperation = ImGuizmo::TRANSLATE;
 
 private:
-    std::string fileToLoad3D;
+    std::string m_fileToLoad3D;
 
     //Changing texture by button variables
-    Texture* textureToChange = nullptr;
-    std::string fileTextureToChange;
+    Texture* m_textureToChange = nullptr;
+    std::string m_fileTextureToChange;
 
-    std::vector<std::string> windows;
-    ImVec2 currentWindowSize;
-    ImVec2 prevWindowsSize{ 1920, 1080 };
+    std::vector<std::string> m_windows;
+    ImVec2 m_currentWindowSize;
+    ImVec2 m_prevWindowsSize{ 1920, 1080 };
 
     //maybe return them as pointers
-    std::shared_ptr<IDXGIFactory4> pFactory;
-    std::shared_ptr<IDXGIAdapter3> adapter;
+    std::shared_ptr<IDXGIFactory4> m_pFactory;
+    std::shared_ptr<IDXGIAdapter3> m_adapter;
 
-    const ImVec2 windowSizesValues[4] = {
+    const ImVec2 m_windowSizesValues[4] = {
                 ImVec2(1080, 720),
                 ImVec2(1920, 1080),
                 ImVec2(2560, 1440),
                 ImVec2(3840, 2160)
     };
-    const char* windowSizes[4] = {
+    const char* m_windowSizes[4] = {
         "1080x720",
         "1920x1080",
         "2560x1440",
@@ -111,20 +111,20 @@ private:
     };
 
     //Windows settings
-    WindowSettings windowSettings;
+    WindowSettings m_windowSettings;
 
-    float brightness = 1.0f;
+    float m_brightness = 1.0f;
 
-    float transformIncrements = 0.1f;
+    float m_transformIncrements = 0.1f;
 
     //EditorSettings
-    EditorSettings editorSettings;
+    EditorSettings m_editorSettings;
 
     //Hierarchy
-    GameObject* pendingReparentChild = nullptr;
-    GameObject* pendingReparentParent = nullptr;
-    GameObject* pendingToDelete = nullptr;
-    std::unique_ptr<GameObject> pendingToAdd = nullptr;
-    std::unique_ptr<GameObject> pendingToAddChild;
-    GameObject* pendingToAddChildTo;
+    GameObject* m_pendingReparentChild = nullptr;
+    GameObject* m_pendingReparentParent = nullptr;
+    GameObject* m_pendingToDelete = nullptr;
+    std::unique_ptr<GameObject> m_pendingToAdd = nullptr;
+    std::unique_ptr<GameObject> m_pendingToAddChild;
+    GameObject* m_pendingToAddChildTo;
 };

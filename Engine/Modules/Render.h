@@ -70,150 +70,69 @@ public:
     //}
 
     SDL_GLContext GetGLContext() const {
-        return glContext;
+        return m_glContext;
     }
 
     void RenderGrid();
 
-    DebugDraw* GetDebugDraw() const{ return debugDraw; }
+    DebugDraw* GetDebugDraw() const{ return m_debugDraw; }
 
-    void ToggleEdges() { seeEdges = !seeEdges; }
+    void ToggleEdges() { m_seeEdges = !m_seeEdges; }
 
 public:
-    glm::vec3 position = glm::vec3(0.0f, 0.0f, 5.0f);
+    glm::vec3 m_position = glm::vec3(0.0f, 0.0f, 5.0f);
 
-    glm::vec3 x_axis = glm::vec3(1.0f, 0.0f, 0.0f);
-    glm::vec3 y_axis = glm::vec3(0.0f, 1.0f, 0.0f);
-    glm::vec3 z_axis = glm::vec3(0.0f, 0.0f, 1.0f);
+    glm::vec3 m_x_axis = glm::vec3(1.0f, 0.0f, 0.0f);
+    glm::vec3 m_y_axis = glm::vec3(0.0f, 1.0f, 0.0f);
+    glm::vec3 m_z_axis = glm::vec3(0.0f, 0.0f, 1.0f);
 
-    glm::vec3 direction = glm::vec3(0.0f, 0.0f, 1.0f);
+    glm::vec3 m_direction = glm::vec3(0.0f, 0.0f, 1.0f);
 
-    const float sensitivity = 0.5f;
-    float yaw = -90.0f;
-    float pitch = 0.0f;
+    const float m_sensitivity = 0.5f;
+    float m_yaw = -90.0f;
+    float m_pitch = 0.0f;
 
-    glm::mat4 viewMatrix = glm::lookAt(position, position + z_axis, y_axis);
-    glm::mat4 projectionMatrix;
-    glm::mat4 modelMatrix = 1.0f;   
+    glm::mat4 m_viewMatrix = glm::lookAt(m_position, m_position + m_z_axis, m_y_axis);
+    glm::mat4 m_projectionMatrix;
+    glm::mat4 m_modelMatrix = 1.0f;   
 
-    FrameBufferObject frameBufferObject;
-    ImVec2 sceneWindowSize; //This is from ImGui it may not belong here
-    ImVec2 sceneMousePos; //position of the fbo
+    FrameBufferObject m_frameBufferObject;
+    ImVec2 m_sceneWindowSize; //This is from ImGui it may not belong here
+    ImVec2 m_sceneMousePos; //position of the fbo
     //ImVec2 viewportSize;
-    bool shouldRefreshSceneWindow = false;
+    bool m_shouldRefreshSceneWindow = false;
 
 private:
-    SDL_GLContext glContext;
+    SDL_GLContext m_glContext;
 
-    ShaderManager shaderManager;
+    ShaderManager m_shaderManager;
     // Create & compile vertex and fragment shaders
-    GLuint vertexShader;
+    GLuint m_vertexShader;
 
-    GLuint fragmentShader;
+    GLuint m_fragmentShader;
 
-    GLuint shaderProgram;
-    // Local Space
-    //GLfloat cubeVertices[]
-    //{
-    ////  Position                Color
-    //    -0.5f, -0.5f, -0.5f,    1.0f, 0.0f, 0.0f,
-    //    0.5f, -0.5f, -0.5f,     0.0f, 1.0f, 0.0f,
-    //    0.5f, 0.5f, -0.5f,      0.0f, 0.0f, 1.0f,
-    //    -0.5f, 0.5f, -0.5f,     1.0f, 0.0f, 0.0f,
-    //    -0.5f, -0.5f, 0.5f,     1.0f, 1.0f, 1.0f,
-    //    0.5f, -0.5f, 0.5f,      1.0f, 1.0f, 0.0f,
-    //    0.5f, 0.5f, 0.5f,       1.0f, 0.0f, 1.0f,
-    //    -0.5f, 0.5f, 0.5f,      1.0f, 1.0f, 1.0f,
-    //};
-    GLfloat d20Vertices[72]
-    {
-        //  Position                        Color
-            0.0f, 1.0f, 0.0f,               1.0f, 0.0f, 0.0f,
-            -0.276f, 0.447f, 0.851f,        0.0f, 1.0f, 0.0f,
-            0.724f, 0.447f, 0.526f,         0.0f, 0.0f, 1.0f,
-            0.724f, 0.447f, -0.526f,       1.0f, 0.0f, 0.0f,
-            -0.276f, 0.447f, -0.851f,       0.0f, 1.0f, 1.0f,
-            -0.894f, 0.447f, 0.0f,          1.0f, 1.0f, 0.0f,
-            0.276f, -0.447f, 0.851f,        1.0f, 0.0f, 1.0f,
-            0.894f, -0.447f, 0.0f,          1.0f, 1.0f, 1.0f,
-            0.276f, -0.447f, -0.851f,        1.0f, 0.0f, 0.0f,
-            -0.724f, -0.447f, -0.526f,       0.0f, 1.0f, 0.0f,
-            -0.724f, -0.447f, 0.526f,        0.0f, 0.0f, 1.0f,
-            0.0f, -1.0f, 0.0f,              1.0f, 0.0f, 0.0f
-    };
-    //const unsigned int NUM_INDICES = 36;
-    //GLuint cubeIndices[]
-    //{
-    //    // Top face
-    //    3, 2, 6,
-    //    6, 7, 3,
-    //    // Bottom face
-    //    0, 1, 5,
-    //    5, 4, 0,
-    //    // Left face
-    //    0, 4, 7,
-    //    7, 3, 0,
-    //    // Right face
-    //    1, 5, 6,
-    //    6, 2, 1,
-    //    // Back face
-    //    0, 1, 2,
-    //    2, 3, 0,
-    //    // Front face
-    //    4, 5, 6,
-    //    6, 7, 4,
-    //};
-    const unsigned int NUM_INDICES_D20 = 60;
-    GLuint d20Indices[60]{
-        //top 5 faces
-        0,1,2,
-        0,2,3,
-        0,3,4,
-        0,4,5,
-        0,5,1,
-        //middle 10 faces
-        1,6,2,
-        2,6,7,
-        3,2,7,
-        3,7,8,
-        4,3,8,
-        4,8,9,
-        5,4,9,
-        5,9,10,
-        1,5,10,
-        1,10,6,
-        //bottom 5 faces
-        11,6,7,
-        11,7,8,
-        11,8,9,
-        11,9,10,
-        11,10,6
-    };
+    GLuint m_shaderProgram;
 
     // Projection Matrix
-    const float FOV = 45.0f;
-    const float NEAR_PLANE = 0.1f;
-    const float FAR_PLANE = 100.0f;
+    const float m_FOV = 45.0f;
+    const float m_NEAR_PLANE = 0.1f;
+    const float m_FAR_PLANE = 100.0f;
 
     // Create ModelViewProjection matrix
-    GLuint modelViewProjLocation;
-    GLint isOutlineLocation;
+    GLuint m_modelViewProjLocation;
+    GLint m_isOutlineLocation;
 
     // Create VAO & VBO & EBO
-    GLuint VAO;
-    GLuint VBO;
-    GLuint EBO;
+    GLuint m_VAO;
+    GLuint m_VBO;
+    GLuint m_EBO;
 
-    // Rotate the cube over time
-    float rotation = 0.0f;
-    const float SPEED = 10.0f;
+    bool m_isRunning = true;
 
-    bool isRunning = true;
+    RenderSettings m_renderSettings;
 
-    RenderSettings renderSettings;
+    bool m_seeEdges = false;
 
-    bool seeEdges = false;
-
-    std::unique_ptr<Grid> grid = nullptr;
-    DebugDraw* debugDraw;
+    std::unique_ptr<Grid> m_grid = nullptr;
+    DebugDraw* m_debugDraw;
 };

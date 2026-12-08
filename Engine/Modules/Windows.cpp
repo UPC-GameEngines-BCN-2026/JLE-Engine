@@ -45,23 +45,23 @@ bool Windows::Awake() {
     SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 
     // Create OpenGL window using SDL
-    window = SDL_CreateWindow("JLE-Engine",
-        SCREEN_WIDTH, SCREEN_HEIGHT,
+    m_window = SDL_CreateWindow("JLE-Engine",
+        m_SCREEN_WIDTH, m_SCREEN_HEIGHT,
         SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE
     );
-    if (window == nullptr)
+    if (m_window == nullptr)
     {
         std::cout << "failed to create window" << std::endl;
         SDL_Quit();
         return false;
     }
 
-    SDL_SetWindowFullscreen(window, FileReader::GetWindowSettings().fullScreen);
+    SDL_SetWindowFullscreen(m_window, FileReader::GetWindowSettings().fullScreen);
 
     return true;
 }
 
 bool Windows::CleanUp() {
-    SDL_DestroyWindow(window);
+    SDL_DestroyWindow(m_window);
     return true;
 }

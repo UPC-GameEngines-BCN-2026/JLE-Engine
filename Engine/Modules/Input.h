@@ -33,13 +33,13 @@ public:
 	bool PostUpdate();
 
 	// Get the events fromt this loop
-	const std::vector<SDL_Event>& GetEvents() const { return currentEvents; }
+	const std::vector<SDL_Event>& GetEvents() const { return m_currentEvents; }
 private:
 public:
-	bool isHoveringScene = false;
+	bool m_isHoveringScene = false;
 private:
-	std::vector<SDL_Event> currentEvents;
-	SDL_Event event;
+	std::vector<SDL_Event> m_currentEvents;
+	SDL_Event m_event;
 	// SDL KEYS
-	int numKeys;
+	int m_numKeys;
 };

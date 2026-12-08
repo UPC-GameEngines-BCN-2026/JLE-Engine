@@ -103,7 +103,7 @@ bool TextureLoader::ChangeTexture(std::vector<Texture*>& m_Tex, unsigned int mat
 }
 
 bool TextureLoader::LoadCheckers(Texture* tex) {
-	return LoadTexture(tex, checkersPath);
+	return LoadTexture(tex, m_checkersPath);
 }
 
 bool TextureLoader::ReturnFromCheckers(Texture* tex) {

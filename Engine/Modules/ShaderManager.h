@@ -46,8 +46,8 @@ public:
 
 	bool Start();
 
-	const ShaderProgram GetCurrentProgram() { return currentProgram; }
-	const ShaderProgram GetDefaultShaderProgram() { return defaultShaderProgram; }
+	const ShaderProgram GetCurrentProgram() { return m_currentProgram; }
+	const ShaderProgram GetDefaultShaderProgram() { return m_defaultShaderProgram; }
 
 private:
 	void InitShaderPrograms();
@@ -62,10 +62,10 @@ private:
 	std::string GetShaderSource(const std::string& fileName);
 
 private:
-	std::vector<ShaderProgram*> shaderPrograms;
+	std::vector<ShaderProgram*> m_shaderPrograms;
 
-	ShaderProgram defaultShaderProgram;
-	ShaderProgram currentProgram;
+	ShaderProgram m_defaultShaderProgram;
+	ShaderProgram m_currentProgram;
 
-	std::string shadersPath = "Data/ShadersData/";
+	std::string m_shadersPath = "Data/ShadersData/";
 };

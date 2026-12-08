@@ -26,11 +26,11 @@ private:
 
 
 public:
-    SDL_Window* window = NULL;
+    SDL_Window* m_window = NULL;
 
     // Window Resolution
-    const int SCREEN_WIDTH = 1920;
-    const int SCREEN_HEIGHT = 1080;
+    const int m_SCREEN_WIDTH = 1920;
+    const int m_SCREEN_HEIGHT = 1080;
 
 private:
 

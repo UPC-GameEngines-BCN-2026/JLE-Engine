@@ -40,13 +40,13 @@ void CameraComponent::SelectPickedGameObject()
     if (transform == nullptr) return;
 
     ImVec2 mouse = ImGui::GetMousePos();
-    float x = mouse.x - App::GetInstance().render->sceneMousePos.x;
-    float y = mouse.y - App::GetInstance().render->sceneMousePos.y;
+    float x = mouse.x - App::GetInstance().render->m_sceneMousePos.x;
+    float y = mouse.y - App::GetInstance().render->m_sceneMousePos.y;
 
-    if (x < 0.0f || y < 0.0f || x >= App::GetInstance().render->sceneWindowSize.x || y >= App::GetInstance().render->sceneWindowSize.y) return;
+    if (x < 0.0f || y < 0.0f || x >= App::GetInstance().render->m_sceneWindowSize.x || y >= App::GetInstance().render->m_sceneWindowSize.y) return;
 
-    float sceneSpaceX = (2.f * x) / App::GetInstance().render->sceneWindowSize.x - 1.f;
-    float sceneSpaceY = 1.f - (2.f * y) / App::GetInstance().render->sceneWindowSize.y;
+    float sceneSpaceX = (2.f * x) / App::GetInstance().render->m_sceneWindowSize.x - 1.f;
+    float sceneSpaceY = 1.f - (2.f * y) / App::GetInstance().render->m_sceneWindowSize.y;
 
     glm::mat4 invProjection = glm::inverse(projectionMatrix);
     glm::mat4 invView = glm::inverse(viewMatrix);

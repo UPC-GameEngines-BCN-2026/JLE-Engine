@@ -43,25 +43,25 @@ private:
 
 public:
 
-	glm::vec3 y_axis = glm::vec3(0.0f, 1.0f, 0.0f);
+	glm::vec3 m_Y_axis = glm::vec3(0.0f, 1.0f, 0.0f);
 
-	glm::mat4 modelMatrix = 1.0f;
+	glm::mat4 m_modelMatrix = 1.0f;
 
-	glm::vec3 direction = glm::vec3(0.0f, 0.0f, 1.0f);
+	glm::vec3 m_direction = glm::vec3(0.0f, 0.0f, 1.0f);
 
-	float radYaw;
-	float radPitch;
-	float rotation = 0.0f;
+	float m_radYaw;
+	float m_radPitch;
+	float m_rotation = 0.0f;
 
-	float sensitivity = 0.5f;
-	float panningSensitivity = 0.1f;
-	float movementSpeed = 5.0f;
+	float m_sensitivity = 0.5f;
+	float m_panningSensitivity = 0.1f;
+	float m_movementSpeed = 5.0f;
 
 	//Vars for the camera orbit controls
-	glm::vec3 orbitCentre{ 0.0f };
-	float obitDistasnce = -10.0f;
-	bool isOrbiting = false;
+	glm::vec3 m_orbitCentre{ 0.0f };
+	float m_obitDistasnce = -10.0f;
+	bool m_isOrbiting = false;
 
 private:
-	CameraComponent* activeCamera = nullptr;
+	CameraComponent* m_activeCamera = nullptr;
 };

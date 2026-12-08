@@ -28,8 +28,8 @@ public:
 
 	bool LoadTexture(Texture* tex, const std::string& fileName);
 
-	std::string GetCheckersPath() { return checkersPath; }
+	std::string GetCheckersPath() { return m_checkersPath; }
 private:
 
-	std::string checkersPath = "Data/PrimitiveTextures/checkerboard.dds";
+	std::string m_checkersPath = "Data/PrimitiveTextures/checkerboard.dds";
 };

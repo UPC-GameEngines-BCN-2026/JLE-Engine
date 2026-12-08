@@ -64,7 +64,7 @@ Editor::~Editor() {
 }
 
 bool Editor::Awake() {
-    SDL_Window* window = App::GetInstance().windows->window;
+    SDL_Window* window = App::GetInstance().windows->m_window;
     SDL_GLContext glContext = App::GetInstance().render->GetGLContext();
 
     // IMGUI
@@ -78,11 +78,11 @@ bool Editor::Awake() {
     ImGui_ImplSDL3_InitForOpenGL(window, glContext);
     ImGui_ImplOpenGL3_Init();
 
-    flags = ImGuiWindowFlags_NoCollapse;// | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse;
+    m_flags = ImGuiWindowFlags_NoCollapse;// | ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse;
 
     ImGui::GetIO().ConfigFlags |= ImGuiConfigFlags_DockingEnable;
 
-    editorSettings = FileReader::GetEditorSettings(); //get editor settings before updating
+    m_editorSettings = FileReader::GetEditorSettings(); //get editor settings before updating
 	SetStyle();
 
     if (SDL_EventEnabled(SDL_EVENT_DROP_FILE))
@@ -94,12 +94,12 @@ bool Editor::Awake() {
 
 bool Editor::PreUpdate() {
     //Load drag and dropped model
-    if (!fileToLoad3D.empty()) {
-        ProcessDropFile(fileToLoad3D);
-        fileToLoad3D.clear();
+    if (!m_fileToLoad3D.empty()) {
+        ProcessDropFile(m_fileToLoad3D);
+        m_fileToLoad3D.clear();
     }
     //Load from change Texture button
-    if (!fileTextureToChange.empty() && textureToChange != nullptr) {
+    if (!m_fileTextureToChange.empty() && m_textureToChange != nullptr) {
         ChangeSavedTexture();
     }
 
@@ -113,7 +113,7 @@ bool Editor::PreUpdate() {
         switch (event.type) {
         case SDL_EVENT_WINDOW_RESIZED:
             int w, h;
-            SDL_GetWindowSize(App::GetInstance().windows->window, &w, &h);
+            SDL_GetWindowSize(App::GetInstance().windows->m_window, &w, &h);
             ResizeWindows(ImVec2(w, h));
             break;
         case SDL_EVENT_DROP_FILE:
@@ -138,23 +138,23 @@ bool Editor::PostUpdate() {
 
     ImGui::DockSpaceOverViewport();
 
-    SDL_Window* window = App::GetInstance().windows->window;
+    SDL_Window* window = App::GetInstance().windows->m_window;
     const bool gizmoActive = ImGuizmo::IsOver() || ImGuizmo::IsUsing();
     if (gizmoActive)
     {
-        flags |= ImGuiWindowFlags_NoMove;
+        m_flags |= ImGuiWindowFlags_NoMove;
     }
-    if (editorSettings.showScene) {
+    if (m_editorSettings.showScene) {
 
-        ImGui::Begin("Scene", nullptr, flags);
+        ImGui::Begin("Scene", nullptr, m_flags);
         AddWindow("Scene");
         ImVec2 cursorScreenPos = ImGui::GetCursorScreenPos();
-        App::GetInstance().render->sceneMousePos = {cursorScreenPos.x, cursorScreenPos.y};
+        App::GetInstance().render->m_sceneMousePos = {cursorScreenPos.x, cursorScreenPos.y};
         ImVec2 newSceneWindowSize = ImGui::GetContentRegionAvail();
-        App::GetInstance().render->shouldRefreshSceneWindow = (newSceneWindowSize.x != App::GetInstance().render->sceneWindowSize.x || newSceneWindowSize.y != App::GetInstance().render->sceneWindowSize.y);
-        App::GetInstance().render->sceneWindowSize = newSceneWindowSize;
-        ImGui::Image(App::GetInstance().render->frameBufferObject.RENDER_TO_TEXTURE_ID, newSceneWindowSize, ImVec2(0, 1), ImVec2(1, 0));
-        App::GetInstance().input->isHoveringScene = ImGui::IsWindowHovered(0);
+        App::GetInstance().render->m_shouldRefreshSceneWindow = (newSceneWindowSize.x != App::GetInstance().render->m_sceneWindowSize.x || newSceneWindowSize.y != App::GetInstance().render->m_sceneWindowSize.y);
+        App::GetInstance().render->m_sceneWindowSize = newSceneWindowSize;
+        ImGui::Image(App::GetInstance().render->m_frameBufferObject.RENDER_TO_TEXTURE_ID, newSceneWindowSize, ImVec2(0, 1), ImVec2(1, 0));
+        App::GetInstance().input->m_isHoveringScene = ImGui::IsWindowHovered(0);
         glDisable(GL_DEPTH_TEST);
         ImGuizmo::SetRect(cursorScreenPos.x, cursorScreenPos.y, newSceneWindowSize.x, newSceneWindowSize.y);
         ImGuizmo::SetDrawlist();
@@ -177,7 +177,7 @@ bool Editor::PostUpdate() {
 
                 model = glm::scale(model, transform->scale);
 
-                bool transformChanged = ImGuizmo::Manipulate(glm::value_ptr(App::GetInstance().render->viewMatrix), glm::value_ptr(App::GetInstance().render->projectionMatrix), currentOperation, ImGuizmo::WORLD, glm::value_ptr(model));
+                bool transformChanged = ImGuizmo::Manipulate(glm::value_ptr(App::GetInstance().render->m_viewMatrix), glm::value_ptr(App::GetInstance().render->m_projectionMatrix), m_currentOperation, ImGuizmo::WORLD, glm::value_ptr(model));
 
                 /*ImGui::Text("IsOver: %s", ImGuizmo::IsOver() ? "true" : "false");
                 ImGui::Text("IsUsing: %s", ImGuizmo::IsUsing() ? "true" : "false");
@@ -211,7 +211,7 @@ bool Editor::PostUpdate() {
         ImGui::End();
     }
 
-    if (editorSettings.showConsole) {
+    if (m_editorSettings.showConsole) {
         App::GetInstance().log.DrawConsole();
     }
 
@@ -228,24 +228,24 @@ bool Editor::PostUpdate() {
         }
         if (ImGui::BeginMenu("View")) {
             if (ImGui::MenuItem("Configuraton Window")) {
-                editorSettings.showConfig = !editorSettings.showConfig;
-                FileReader::SetEditorSettings(editorSettings);
+                m_editorSettings.showConfig = !m_editorSettings.showConfig;
+                FileReader::SetEditorSettings(m_editorSettings);
             }
             if (ImGui::MenuItem("Scene")) {
-                editorSettings.showScene = !editorSettings.showScene;
-                FileReader::SetEditorSettings(editorSettings);
+                m_editorSettings.showScene = !m_editorSettings.showScene;
+                FileReader::SetEditorSettings(m_editorSettings);
             }
             if (ImGui::MenuItem("Inspector")) {
-                editorSettings.showInspector = !editorSettings.showInspector;
-                FileReader::SetEditorSettings(editorSettings);
+                m_editorSettings.showInspector = !m_editorSettings.showInspector;
+                FileReader::SetEditorSettings(m_editorSettings);
             }
             if (ImGui::MenuItem("Console")) {
-                editorSettings.showConsole = !editorSettings.showConsole;
-                FileReader::SetEditorSettings(editorSettings);
+                m_editorSettings.showConsole = !m_editorSettings.showConsole;
+                FileReader::SetEditorSettings(m_editorSettings);
             }
             if (ImGui::MenuItem("Hierarchy")) {
-                editorSettings.showHierarchy = !editorSettings.showHierarchy;
-                FileReader::SetEditorSettings(editorSettings);
+                m_editorSettings.showHierarchy = !m_editorSettings.showHierarchy;
+                FileReader::SetEditorSettings(m_editorSettings);
             }
             ImGui::EndMenu();
         }
@@ -260,8 +260,8 @@ bool Editor::PostUpdate() {
                 SDL_OpenURL("https://github.com/UPC-GameEngines-BCN-2026/JLE-Engine/releases");
             }
             if (ImGui::MenuItem("About")) {
-                editorSettings.showAbout = true;
-                FileReader::SetEditorSettings(editorSettings);
+                m_editorSettings.showAbout = true;
+                FileReader::SetEditorSettings(m_editorSettings);
             }
             ImGui::EndMenu();
         }
@@ -269,10 +269,10 @@ bool Editor::PostUpdate() {
     }
 
     //about us window with license and credits
-    if (editorSettings.showAbout)
+    if (m_editorSettings.showAbout)
     {
-        ImGui::Begin("About", &editorSettings.showAbout);
-        FileReader::SetEditorSettings(editorSettings);
+        ImGui::Begin("About", &m_editorSettings.showAbout);
+        FileReader::SetEditorSettings(m_editorSettings);
         AddWindow("About");
 
         ImGui::Text("JLE Engine v0.1");
@@ -312,8 +312,8 @@ bool Editor::PostUpdate() {
     }
 
     //Configuration window
-    if (editorSettings.showConfig) {
-        ImGui::Begin("Configuration window", nullptr, flags);
+    if (m_editorSettings.showConfig) {
+        ImGui::Begin("Configuration window", nullptr, m_flags);
         AddWindow("Configuration window");
         if (ImGui::CollapsingHeader("Application")) {
             ImGui::Text("JLE-Engine");
@@ -332,47 +332,47 @@ bool Editor::PostUpdate() {
         if (ImGui::CollapsingHeader("Window")) {
             RenderSettings renderSettings = FileReader::GetRenderSettings();
 
-            ImGui::SliderFloat("Brightness", &brightness, 0.1, 1.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+            ImGui::SliderFloat("Brightness", &m_brightness, 0.1, 1.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
 
             static int currentSize = 1;
-            if (ImGui::Combo("Window sizes", &currentSize, windowSizes, GLM_COUNTOF(windowSizes))) {
-                SDL_SetWindowSize(window, windowSizesValues[currentSize].x, windowSizesValues[currentSize].y);
-                glViewport(0, 0, windowSizesValues[currentSize].x, windowSizesValues[currentSize].y);
-                renderSettings.windowsSizeX = windowSizesValues[currentSize].x;
-                renderSettings.windowsSizeY = windowSizesValues[currentSize].y;
+            if (ImGui::Combo("Window sizes", &currentSize, m_windowSizes, GLM_COUNTOF(m_windowSizes))) {
+                SDL_SetWindowSize(window, m_windowSizesValues[currentSize].x, m_windowSizesValues[currentSize].y);
+                glViewport(0, 0, m_windowSizesValues[currentSize].x, m_windowSizesValues[currentSize].y);
+                renderSettings.windowsSizeX = m_windowSizesValues[currentSize].x;
+                renderSettings.windowsSizeY = m_windowSizesValues[currentSize].y;
                 FileReader::SetRenderSettings(renderSettings);
             }
 
             ImGui::Text("Refresh rate: %i", (int)App::GetInstance().fps);
 
-            if (ImGui::Checkbox("Fullscreen", &windowSettings.fullScreen)) {
-                SDL_SetWindowFullscreen(window, windowSettings.fullScreen);
-                FileReader::SetWindowSettings(windowSettings);
+            if (ImGui::Checkbox("Fullscreen", &m_windowSettings.fullScreen)) {
+                SDL_SetWindowFullscreen(window, m_windowSettings.fullScreen);
+                FileReader::SetWindowSettings(m_windowSettings);
             }
 
-            if (ImGui::Checkbox("Resizable", &windowSettings.resizable)) {
-                SDL_SetWindowResizable(window, windowSettings.resizable);
-                FileReader::SetWindowSettings(windowSettings);
+            if (ImGui::Checkbox("Resizable", &m_windowSettings.resizable)) {
+                SDL_SetWindowResizable(window, m_windowSettings.resizable);
+                FileReader::SetWindowSettings(m_windowSettings);
             }
 
-            if (ImGui::Checkbox("Borderless", &windowSettings.borderless)) {
-                SDL_SetWindowBordered(window, !windowSettings.borderless);
-                FileReader::SetWindowSettings(windowSettings);
+            if (ImGui::Checkbox("Borderless", &m_windowSettings.borderless)) {
+                SDL_SetWindowBordered(window, !m_windowSettings.borderless);
+                FileReader::SetWindowSettings(m_windowSettings);
             }
         }
         if (ImGui::CollapsingHeader("Hardware")) {
             //get info from the cpu
             const cpu_features::X86Features features = cpu_features::GetX86Info().features;
             std::string capsCPU = GetCapsFromCpu(features);
-            pFactory.reset();
-            adapter.reset();
+            m_pFactory.reset();
+            m_adapter.reset();
 
-            HRESULT hr = CreateDXGIFactory1(__uuidof(IDXGIFactory4), (void**)&pFactory);
-            pFactory->EnumAdapters(0, reinterpret_cast<IDXGIAdapter**>(&adapter));
-            pFactory->Release();
+            HRESULT hr = CreateDXGIFactory1(__uuidof(IDXGIFactory4), (void**)&m_pFactory);
+            m_pFactory->EnumAdapters(0, reinterpret_cast<IDXGIAdapter**>(&m_adapter));
+            m_pFactory->Release();
             DXGI_QUERY_VIDEO_MEMORY_INFO videoMemoryInfo;
-            adapter->QueryVideoMemoryInfo(0, DXGI_MEMORY_SEGMENT_GROUP_LOCAL, &videoMemoryInfo);
-            adapter->Release();
+            m_adapter->QueryVideoMemoryInfo(0, DXGI_MEMORY_SEGMENT_GROUP_LOCAL, &videoMemoryInfo);
+            m_adapter->Release();
             size_t usedVRAM = videoMemoryInfo.CurrentUsage / 1024 / 1024;
             //end of stack overflow copy-paste
             size_t availableVRAM = videoMemoryInfo.AvailableForReservation / 1024 / 1024;
@@ -400,14 +400,14 @@ bool Editor::PostUpdate() {
             }
             if (ImGui::CollapsingHeader("Camera Movement Settings")) {
                 Camera& camera = *App::GetInstance().camera;
-                ImGui::SliderFloat("Movement Speed", &camera.movementSpeed, 0.1, 15.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
-                ImGui::SliderFloat("Mouse Sensitivity", &camera.sensitivity, 0.1, 2.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
-                ImGui::SliderFloat("Panning Sensitivity", &camera.panningSensitivity, 0.01, 1.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                ImGui::SliderFloat("Movement Speed", &camera.m_movementSpeed, 0.1, 15.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                ImGui::SliderFloat("Mouse Sensitivity", &camera.m_sensitivity, 0.1, 2.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                ImGui::SliderFloat("Panning Sensitivity", &camera.m_panningSensitivity, 0.01, 1.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
 
                 if (ImGui::Button("Reset To Default Values")) {
-                    camera.movementSpeed = 5.0f;
-                    camera.sensitivity = 0.5f;
-                    camera.panningSensitivity = 0.1f;
+                    camera.m_movementSpeed = 5.0f;
+                    camera.m_sensitivity = 0.5f;
+                    camera.m_panningSensitivity = 0.1f;
                 }
             }
         }
@@ -451,13 +451,13 @@ bool Editor::PostUpdate() {
         ImGui::End();
     }
     //Hierarchy
-    if (editorSettings.showHierarchy) {
+    if (m_editorSettings.showHierarchy) {
         if (ImGui::Begin("Hierarchy")) {
             if (ImGui::BeginPopupContextItem()) {
                 if (ImGui::Button("Add empty")) {
-                    pendingToAdd = std::make_unique<GameObject>("Empty");
-                    pendingToAdd->CreateComponents({ ComponentType::TRANSFORM });
-                    App::GetInstance().scene->AddGameObject(pendingToAdd);
+                    m_pendingToAdd = std::make_unique<GameObject>("Empty");
+                    m_pendingToAdd->CreateComponents({ ComponentType::TRANSFORM });
+                    App::GetInstance().scene->AddGameObject(m_pendingToAdd);
                 }
 
                 ImGui::EndPopup();
@@ -468,31 +468,31 @@ bool Editor::PostUpdate() {
             ImGui::End();
         }
 
-        if (pendingReparentChild && pendingReparentParent) {
-            ReparentGameObject(pendingReparentChild, pendingReparentParent);
-            pendingReparentChild = nullptr;
-            pendingReparentParent = nullptr;
+        if (m_pendingReparentChild && m_pendingReparentParent) {
+            ReparentGameObject(m_pendingReparentChild, m_pendingReparentParent);
+            m_pendingReparentChild = nullptr;
+            m_pendingReparentParent = nullptr;
         }
-        if (pendingToDelete) {
-            if (pendingToDelete == App::GetInstance().scene->GetSelectedGameObject()) {
+        if (m_pendingToDelete) {
+            if (m_pendingToDelete == App::GetInstance().scene->GetSelectedGameObject()) {
                 App::GetInstance().scene->SetSelectedGameObject(nullptr);
             }
-            DeleteGameObject(pendingToDelete);
-            pendingToDelete = nullptr;
+            DeleteGameObject(m_pendingToDelete);
+            m_pendingToDelete = nullptr;
         }
-        if (pendingToAdd) {
-            App::GetInstance().scene->AddGameObject(std::move(pendingToAdd));
-            pendingToAdd = nullptr;
+        if (m_pendingToAdd) {
+            App::GetInstance().scene->AddGameObject(std::move(m_pendingToAdd));
+            m_pendingToAdd = nullptr;
         }
-        if (pendingToAddChild) {
-            pendingToAddChildTo->AddChild(std::move(pendingToAddChild));
-            pendingToAddChild = nullptr;
-            pendingToAddChildTo = nullptr;
+        if (m_pendingToAddChild) {
+            m_pendingToAddChildTo->AddChild(std::move(m_pendingToAddChild));
+            m_pendingToAddChild = nullptr;
+            m_pendingToAddChildTo = nullptr;
         }
     }
 
     //Inspector window
-    if (editorSettings.showInspector) {
+    if (m_editorSettings.showInspector) {
         if (ImGui::Begin("Inspector")) {
             //need the scene to get the currently selected gameobject
             GameObject* selectedObject = App::GetInstance().scene->GetSelectedGameObject();
@@ -505,11 +505,11 @@ bool Editor::PostUpdate() {
                     bool transformChanged = false;
 
                     ImGui::Text("TRANSFORM");
-                    ImGui::SliderFloat("Transform Increments", &transformIncrements, 0.1f, 5.0f);
+                    ImGui::SliderFloat("Transform Increments", &m_transformIncrements, 0.1f, 5.0f);
                     ImGui::Separator();
 
                     ImGui::Text("Position");
-                    if (ImGui::DragFloat3("P", &transform->position.x, transformIncrements)) {
+                    if (ImGui::DragFloat3("P", &transform->position.x, m_transformIncrements)) {
                         ImGui::Text("X: %f", transform->position.x);
                         ImGui::Text("Y: %f", transform->position.y);
                         ImGui::Text("Z: %f", transform->position.z);
@@ -517,7 +517,7 @@ bool Editor::PostUpdate() {
                     }
 
                     ImGui::Text("Rotation");
-                    if (ImGui::DragFloat3("R", &transform->rotation.x, transformIncrements)) {
+                    if (ImGui::DragFloat3("R", &transform->rotation.x, m_transformIncrements)) {
                         ImGui::Text("X: %f", transform->rotation.x);
                         ImGui::Text("Y: %f", transform->rotation.y);
                         ImGui::Text("Z: %f", transform->rotation.z);
@@ -525,7 +525,7 @@ bool Editor::PostUpdate() {
                     }
 
                     ImGui::Text("Scale");
-                    if (ImGui::DragFloat3("S", &transform->scale.x, transformIncrements, 0.01f, 9999.0f)) {
+                    if (ImGui::DragFloat3("S", &transform->scale.x, m_transformIncrements, 0.01f, 9999.0f)) {
                         ImGui::Text("X: %f", transform->scale.x);
                         ImGui::Text("Y: %f", transform->scale.y);
                         ImGui::Text("Z: %f", transform->scale.z);
@@ -589,7 +589,7 @@ bool Editor::PostUpdate() {
 
                         if (ImGui::Button("Change Texture")) {
                             FileExplorerTextures();
-                            textureToChange = materialComponent->m_Texture;
+                            m_textureToChange = materialComponent->m_Texture;
                         }
                         if (materialComponent->m_Texture == NULL) {
                             ImGui::Text("No Texture path in this channel");
@@ -630,7 +630,7 @@ bool Editor::PostUpdate() {
         ImGui::End();
     }
     // Dark block for brightness
-    float opacity = 1.0f - brightness;
+    float opacity = 1.0f - m_brightness;
     ImGuiViewport* viewport = ImGui::GetMainViewport();
     ImGui::GetForegroundDrawList(viewport)->AddRectFilled(viewport->Pos, ImVec2(viewport->Pos.x + viewport->Size.x, viewport->Pos.y + viewport->Size.y), IM_COL32(0, 0, 0, (int)(opacity * 255.0f)));
 
@@ -653,18 +653,18 @@ bool Editor::CleanUp() {
 }
 
 void Editor::AddWindow(std::string newWindow) {
-    for (const auto& window : windows) {
+    for (const auto& window : m_windows) {
         if (window == newWindow) return;
     }
-    windows.emplace_back(newWindow);
+    m_windows.emplace_back(newWindow);
 }
 
 void Editor::ResizeWindows(ImVec2 windowSize) {
-    currentWindowSize = windowSize;
-    for (auto& window : windows) {
+    m_currentWindowSize = windowSize;
+    for (auto& window : m_windows) {
         RescaleWindow(window);
     }
-    prevWindowsSize = currentWindowSize;
+    m_prevWindowsSize = m_currentWindowSize;
 }
 
 //privates
@@ -721,8 +721,8 @@ void Editor::RescaleWindow(std::string window) {
     ImGuiWindow* win = ImGui::FindWindowByName(window.c_str());
     if (!win) return;
 
-    float scaleX = (float)currentWindowSize.x / (float)prevWindowsSize.x;
-    float scaleY = (float)currentWindowSize.y / (float)prevWindowsSize.y;
+    float scaleX = (float)m_currentWindowSize.x / (float)m_prevWindowsSize.x;
+    float scaleY = (float)m_currentWindowSize.y / (float)m_prevWindowsSize.y;
 
     ImVec2 newPos(win->Pos.x * scaleX, win->Pos.y * scaleY);
     ImVec2 newSize(win->Size.x * scaleX, win->Size.y * scaleY);
@@ -778,8 +778,8 @@ void Editor::HandleDragDrop(GameObject* gameObject) {
 
             if (droppedObject != gameObject) {
                 if (!gameObject->IsDescendantOf(droppedObject)) {
-                    pendingReparentChild = droppedObject;
-                    pendingReparentParent = gameObject;
+                    m_pendingReparentChild = droppedObject;
+                    m_pendingReparentParent = gameObject;
                 }
             }
         }
@@ -791,7 +791,7 @@ void Editor::HandleDragDrop(GameObject* gameObject) {
 void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
     ImGui::PushID(gameObject);
 
-    App::GetInstance().camera->orbitCentre = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM))->position;
+    App::GetInstance().camera->m_orbitCentre = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM))->position;
 
     ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_SpanAvailWidth;
 
@@ -810,13 +810,13 @@ void Editor::ShowGameObjectHierarchy(GameObject* gameObject) {
 
     if(ImGui::BeginPopupContextItem()) {
         if (ImGui::Button("Delete")) {
-            pendingToDelete = gameObject;
+            m_pendingToDelete = gameObject;
             ImGui::CloseCurrentPopup();
         }
         if (ImGui::Button("Create children")) { 
-            pendingToAddChild = std::make_unique<GameObject>("Empty children");
-            pendingToAddChild->CreateComponents({ ComponentType::TRANSFORM });
-            pendingToAddChildTo = gameObject;
+            m_pendingToAddChild = std::make_unique<GameObject>("Empty children");
+            m_pendingToAddChild->CreateComponents({ ComponentType::TRANSFORM });
+            m_pendingToAddChildTo = gameObject;
             ImGui::CloseCurrentPopup();
         }
 
@@ -944,13 +944,13 @@ void Editor::FileExplorerTextures() {
 
 void Editor::ChangeSavedTexture() {
     bool hasTexture = false;
-    App::GetInstance().textureLoader->LoadFromFile(textureToChange, fileTextureToChange, hasTexture);
+    App::GetInstance().textureLoader->LoadFromFile(m_textureToChange, m_fileTextureToChange, hasTexture);
     if (!hasTexture) {
         LOG("ERROR WHEN RECEIVING THE TEXTURE");
     }
     else {
-        LOG("Texture changed to: " + fileTextureToChange);
+        LOG("Texture changed to: " + m_fileTextureToChange);
     }
-    textureToChange = nullptr;
-    fileTextureToChange.clear();
+    m_textureToChange = nullptr;
+    m_fileTextureToChange.clear();
 }
