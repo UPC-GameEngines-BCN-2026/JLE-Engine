@@ -6,6 +6,7 @@
 
 #include "../settings.h"
 #include "Mesh.h"
+#include "Texture.h"
 
 using json = nlohmann::json;
 
@@ -25,6 +26,7 @@ public:
 
 	//Custom files>> We need to be able to call load/save methods on the Engine side
 	static Mesh GetMeshFromCustomFile(const char* path);
+	static Texture* GetTextureFromCustomFile(const char* path);
 private:
 	static json GetFile(const char* path);
 

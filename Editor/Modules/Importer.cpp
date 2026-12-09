@@ -3,7 +3,9 @@
 #include <iostream>
 #include <fstream>
 #include <Windows.h>
-
+#include <il.h>
+#include <cstdint>
+#include <vector>
 #include "../../Engine/Mesh.h"
 
 #define TAB '\t'
@@ -36,7 +38,7 @@ void Editor::Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::strin
     unsigned int triangleNormalsCount = mesh.m_triangleNormals.size();
     unsigned int vertexNormalsCount = mesh.m_vertexNormals.size();
     unsigned int vertexLayout = (unsigned int)(mesh.m_vertexLayout.type);
-    
+    //header
     meshFile.write((const char*)(&vertexCount), sizeof(vertexCount));
     meshFile.write((const char*)(&texCount), sizeof(texCount));
     meshFile.write((const char*)(&indexCount), sizeof(indexCount));
@@ -78,4 +80,36 @@ void Editor::Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::strin
     }
 	meshFile.close();
 	LOG("Imported to custom mesh file: " + name);
+}
+void Editor::Importer::ImportTextureToCustomFile(const std::string& fileName, std::string name) {
+    //Load the image here, Texture class DOESNT store the pixel data
+    ILuint imageID;
+    ilGenImages(1, &imageID);
+    ilBindImage(imageID);
+    if (!ilLoadImage(fileName.c_str())) {
+        LOG("Failed to load Texture:" + fileName);
+        ilDeleteImages(1, &imageID);
+        return;
+    }
+    size_t byteSize = ilGetInteger(IL_IMAGE_SIZE_OF_DATA);
+    ilConvertImage(IL_RGBA, IL_UNSIGNED_BYTE);
+    const unsigned int width = ilGetInteger(IL_IMAGE_WIDTH);
+    const unsigned int height = ilGetInteger(IL_IMAGE_HEIGHT);
+    const ILubyte* pixels = ilGetData();
+    const unsigned int channels = 4;
+    const unsigned long long dataSize = width * height * channels; //all pixels
+
+    //import to custom file
+    std::string path = "Library/" + name + ".jleTexture";
+    std::ofstream textureFile(path, std::ios::binary);
+
+    textureFile.write((const char*)(&byteSize), sizeof(byteSize));
+    textureFile.write((const char*)(&width), sizeof(width));
+    textureFile.write((const char*)(&height), sizeof(height));
+
+    textureFile.write((const char*)(pixels), dataSize);
+
+    textureFile.close();
+    ilDeleteImages(1, &imageID);
+    LOG("Imported to custom texture file: " + name);
 }

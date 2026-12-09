@@ -151,3 +151,42 @@ Mesh FileReader::GetMeshFromCustomFile(const char* path) {
 	mesh.PopulateBuffers();
 	return mesh;
 }
+
+Texture* FileReader::GetTextureFromCustomFile(const char* path) {
+	Texture* texture = new Texture(path);
+	unsigned int width, height;
+	std::ifstream textureFile(path, std::ios::binary);
+	if (!textureFile.is_open())
+	{
+		LOG("Could not open texture file: " + std::string(path));
+		return texture;
+	}
+	textureFile.read((char*)(&texture->m_byteSize),sizeof(texture->m_byteSize));
+	textureFile.read((char*)(&width), sizeof(width));
+	textureFile.read((char*)(&height),sizeof(height));
+	const unsigned int channels = 4;
+	const unsigned long long dataSize = width * height * channels; //all pixels
+	std::vector<unsigned char> pixels(dataSize);
+	textureFile.read((char*)(pixels.data()), dataSize);
+	textureFile.close();
+	glGenTextures(1, &texture->m_textureObj);
+	glBindTexture(GL_TEXTURE_2D, texture->m_textureObj);
+
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
+
+	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
+
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+	//UVs
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
+	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
+
+	glGenerateMipmap(GL_TEXTURE_2D);
+
+	glBindTexture(GL_TEXTURE_2D, 0);
+	LOG("Read from custom texture file: " + std::string(path));
+	return texture;
+}

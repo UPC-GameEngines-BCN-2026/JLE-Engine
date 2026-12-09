@@ -125,14 +125,13 @@ bool Editor::TextureLoader::LoadTexture(Texture* tex, const std::string& fileNam
 
 	ilConvertImage(IL_RGBA, IL_UNSIGNED_BYTE);
 
-	//texID -> m_textureObj m stands for mesh
 	glGenTextures(1, &tex->m_textureObj);
 	glBindTexture(GL_TEXTURE_2D, tex->m_textureObj);
 
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
 
 	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, ilGetInteger(IL_IMAGE_WIDTH), ilGetInteger(IL_IMAGE_HEIGHT), 0, GL_RGBA, GL_UNSIGNED_BYTE, ilGetData());
-
+	
 	glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
 
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
