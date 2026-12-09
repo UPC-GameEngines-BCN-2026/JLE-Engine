@@ -96,6 +96,11 @@ std::unique_ptr<GameObject> Scene::CreateCamera(glm::vec3 position, std::string 
 	return newGameObject;
 }
 
+CameraComponent* Scene::GetCurrentCamera() const
+{
+	return currentCamera;
+}
+
 bool Scene::Awake() {
 	octree = new Engine::Octree(AABB({20, 20, 20}, { 0, 0, 0 }), 8, 3);
 	return true;
