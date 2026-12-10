@@ -7,7 +7,7 @@
 #include <vector>
 class Mesh;
 namespace Editor{
-	class ModelLoader : public Module {
+	class ModelLoader : public Engine::Module {
 	public:
 		ModelLoader();
 

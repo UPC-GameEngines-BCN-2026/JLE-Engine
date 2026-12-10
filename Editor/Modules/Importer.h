@@ -3,13 +3,11 @@
 #include <string>
 class Mesh;
 namespace Editor {
-	class Importer : public Module {
+	class Importer : public Engine::Module {
 	public:
 		Importer();
 
 		~Importer();
-
-		bool Awake();
 
 		void ImportMeshToCustomFile(const Mesh& mesh, std::string name = "mesh");
 

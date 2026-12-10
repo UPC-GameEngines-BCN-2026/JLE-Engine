@@ -8,7 +8,7 @@
 class Texture;
 
 namespace Editor {
-	class TextureLoader : public Module {
+	class TextureLoader : public Engine::Module {
 	public:
 		TextureLoader();
 

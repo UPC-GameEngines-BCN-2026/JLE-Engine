@@ -17,6 +17,7 @@
 #include "../Engine/Modules/Scene.h"
 #include "../Engine/Modules/Camera.h"
 #include "../Engine/Modules/ShaderManager.h"
+#include "../Engine/Modules/ResourceManager.h"
 
 App::App() {
 	std::cout << "adding modules-----------" << std::endl;
@@ -34,23 +35,26 @@ App::App() {
 	scene = std::make_shared<Engine::Scene>();
 	camera = std::make_shared<Engine::Camera>();
 	shaderManager = std::make_shared<Engine::ShaderManager>();
+	resourceManager = std::make_shared<Engine::ResourceManager>();
 
 	//add the modules in the list
 	//App Modules
-	AddModule(std::static_pointer_cast<Module>(windows));
-	AddModule(std::static_pointer_cast<Module>(input));
-	AddModule(std::static_pointer_cast<Module>(camera));
+	AddModule(std::static_pointer_cast<Engine::Module>(windows));
+	AddModule(std::static_pointer_cast<Engine::Module>(input));
+	AddModule(std::static_pointer_cast<Engine::Module>(camera));
 
 	//Scene
 	
-	AddModule(std::static_pointer_cast<Module>(shaderManager));
-	AddModule(std::static_pointer_cast<Module>(scene));
+	AddModule(std::static_pointer_cast<Engine::Module>(shaderManager));
+	AddModule(std::static_pointer_cast<Engine::Module>(scene));
 		//Render always last
-	AddModule(std::static_pointer_cast<Module>(render));
-	AddModule(std::static_pointer_cast<Module>(editor));
-	AddModule(std::static_pointer_cast<Module>(modelLoader));
-	AddModule(std::static_pointer_cast<Module>(textureLoader));
-	AddModule(std::static_pointer_cast<Module>(importer));
+	AddModule(std::static_pointer_cast<Engine::Module>(render));
+	AddModule(std::static_pointer_cast<Engine::Module>(resourceManager));
+
+	AddModule(std::static_pointer_cast<Engine::Module>(editor));
+	AddModule(std::static_pointer_cast<Engine::Module>(modelLoader));
+	AddModule(std::static_pointer_cast<Engine::Module>(textureLoader));
+	AddModule(std::static_pointer_cast<Engine::Module>(importer));
 	
 
 }
@@ -60,7 +64,7 @@ App& App::GetInstance() {
 	return instance;
 }
 
-void App::AddModule(std::shared_ptr<Module> module) {
+void App::AddModule(std::shared_ptr<Engine::Module> module) {
 	module->Init();
 	moduleList.push_back(module);
 }

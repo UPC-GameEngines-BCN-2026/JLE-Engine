@@ -18,7 +18,7 @@
 class GameObject;
 
 namespace Editor {
-    class EditorModule : public Module {
+    class EditorModule : public Engine::Module {
     public:
         EditorModule();
 

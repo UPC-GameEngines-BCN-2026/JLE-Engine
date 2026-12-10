@@ -22,6 +22,7 @@ namespace Engine {
 	class Scene;
 	class Camera;
 	class ShaderManager;
+	class ResourceManager;
 }
 
 class App
@@ -31,7 +32,7 @@ public:
 	static App& GetInstance();
 
 	//	Called to add the modules of the engine
-	void AddModule(std::shared_ptr<Module> module);
+	void AddModule(std::shared_ptr<Engine::Module> module);
 
 	// Called before render is available
 	bool Awake();
@@ -45,6 +46,7 @@ public:
 	// Called before quitting
 	bool CleanUp();
 
+	float GetDT() { return dt; }
 private:
 
 	// Private constructor to prevent instantiation
@@ -70,7 +72,7 @@ private:
 	// Call modules after each loop iteration
 	bool PostUpdate();
 
-	std::list<std::shared_ptr<Module>> moduleList;
+	std::list<std::shared_ptr<Engine::Module>> moduleList;
 
 public:
 	//Manage states of the engine
@@ -100,6 +102,7 @@ public:
 	std::shared_ptr<Engine::Scene> scene;
 	std::shared_ptr<Engine::Camera> camera;
 	std::shared_ptr<Engine::ShaderManager> shaderManager;
+	std::shared_ptr<Engine::ResourceManager> resourceManager;
 
 	//Time
 	SDL_Time prevTime;

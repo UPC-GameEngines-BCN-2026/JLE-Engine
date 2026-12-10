@@ -15,19 +15,7 @@ Editor::Importer::Importer() {
 Editor::Importer::~Importer() {
 
 }
-bool Editor::Importer::Awake() {
-	wchar_t path[] = L"Library";
-	if (CreateDirectoryW(path, NULL) || ERROR_ALREADY_EXISTS == GetLastError())
-	{
-		LOG("Created Library");
-	}
-	else
-	{
-		LOG("Failed to create a Library");
-		return false;
-	}
-	return true;
-}
+
 void Editor::Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::string name) {
 	std::string path = "Library/" + name + ".jleMesh";
 	std::ofstream meshFile(path, std::ios::binary);
