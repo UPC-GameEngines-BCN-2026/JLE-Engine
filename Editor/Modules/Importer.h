@@ -1,5 +1,6 @@
 #pragma once
 #include "../../Engine/Module.h"
+#include "../../Engine/GameObject.h"
 #include <string>
 class Mesh;
 namespace Editor {
