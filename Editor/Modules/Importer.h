@@ -12,6 +12,10 @@ namespace Editor {
 		void ImportMeshToCustomFile(const Mesh& mesh, std::string name = "mesh");
 
 		void ImportTextureToCustomFile(const std::string& fileName, std::string name = "texture");
+
+		void ImportModelToCustomFile(const GameObject& gameObject, std::string name = "gameObject");
+
+		void ImportSceneToCustomFile(std::string name = "scene");
 	private:
 
 	};

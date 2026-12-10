@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <vector>
 #include "../../Engine/Mesh.h"
+#include "../../Engine/GameObject.h"
 
 #define TAB '\t'
 Editor::Importer::Importer() {
@@ -100,4 +101,18 @@ void Editor::Importer::ImportTextureToCustomFile(const std::string& fileName, st
     textureFile.close();
     ilDeleteImages(1, &imageID);
     LOG("Imported to custom texture file: " + name);
+}
+
+void Editor::Importer::ImportModelToCustomFile(const GameObject& gameObject, std::string name) {
+    std::string path = "Library/" + name + ".jleModel";
+    std::ofstream modelFile(path);
+
+    modelFile.close();
+    LOG("Imported to custom model file: " + name);
+}
+
+void Editor::Importer::ImportSceneToCustomFile(std::string name) {
+    std::string path = "Library/" + name + ".jleModel";
+
+    LOG("Imported to custom scene file: " + name);
 }
