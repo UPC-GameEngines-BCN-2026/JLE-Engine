@@ -7,7 +7,12 @@
 
 bool FrustrumCulling::ContainsAABB(const AABB& aabb)
 {
-	App::GetInstance().camera->GetActiveCamera();
+	CameraComponent* activeCamera = App::GetInstance().camera->GetActiveCamera();
+	float n = activeCamera->nearPlane;
+	float f = activeCamera->farPlane;
+	glm::vec3 position = activeCamera->GetTransform()->position;
+
+
 
 	return true;
 }
