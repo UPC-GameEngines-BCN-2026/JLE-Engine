@@ -266,3 +266,32 @@ std::unique_ptr<GameObject> FileReader::DeserializeGameObject(const json& data, 
 
 	return gameObject;
 }
+
+std::unique_ptr<Engine::Scene> FileReader::GetSceneFromJsonFile(const std::filesystem::path& path) {
+	std::ifstream file(path);
+
+	if (!file.is_open()) {
+		LOG("Failed to open scene file: " + path.string());
+		return nullptr;
+	}
+
+	json data;
+	file >> data;
+	file.close();
+
+	return DeserializeScene(data, path.parent_path());
+}
+
+std::unique_ptr<Engine::Scene> FileReader::DeserializeScene(const json& data, const std::filesystem::path& jsonDirectory) {
+	auto scene = std::make_unique<Engine::Scene>();
+
+	std::filesystem::path rootPath = jsonDirectory / data["root"].get<std::string>();
+
+	auto root = GetGameObjectFromJsonFile(rootPath);
+
+	if (root) {
+		scene->AddGameObject(root);
+	}
+
+	return scene;
+}

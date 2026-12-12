@@ -221,3 +221,59 @@ json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::fi
 
     return data;
 }
+
+void Editor::Importer::ImportSceneToJsonFile(Engine::Scene& scene, std::string name) {
+    //create model file from root gameobject
+    std::filesystem::path sceneDirectory = "Library/" + name;
+
+    std::filesystem::path rootDirectory = sceneDirectory / "Objects" / "root";
+
+    std::filesystem::path rootJsonPath = rootDirectory / "root.jleModel";
+    std::filesystem::path assetDirectory = rootDirectory / "Assets";
+    std::filesystem::path childrenDirectory = rootDirectory / "Children";
+
+    std::filesystem::create_directories(assetDirectory / "Meshes");
+    std::filesystem::create_directories(assetDirectory / "Textures");
+    std::filesystem::create_directories(childrenDirectory);
+
+    GameObject* root = scene.GetRootGameObject();
+
+    if (!root) {
+        LOG("Cannot import scene: scene has no root GameObject.");
+        return;
+    }
+
+    json rootData = SerializeGameObject(*root, rootJsonPath, assetDirectory, childrenDirectory);
+
+    std::ofstream rootFile(rootJsonPath);
+
+    if (!rootFile.is_open()) {
+        LOG("Failed to create root GameObject file: " + rootJsonPath.string());
+        return;
+    }
+
+    rootFile << rootData.dump(4);
+    rootFile.close();
+
+    //create scene file
+    json sceneData;
+
+    sceneData["version"] = 1;
+    sceneData["name"] = name;
+
+    sceneData["root"] = std::filesystem::relative(rootJsonPath, sceneDirectory).generic_string();
+
+    std::filesystem::path scenePath = sceneDirectory / (name + ".jleScene");
+
+    std::ofstream sceneFile(scenePath);
+
+    if (!sceneFile.is_open()) {
+        LOG("Failed to create scene file: " + scenePath.string());
+        return;
+    }
+
+    sceneFile << sceneData.dump(4);
+    sceneFile.close();
+
+    LOG("Imported scene: " + name);
+}
