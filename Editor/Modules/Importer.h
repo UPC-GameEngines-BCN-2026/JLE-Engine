@@ -5,6 +5,7 @@
 #include <filesystem>
 #include "../../Engine/Module.h"
 #include "../../Engine/GameObject.h"
+#include "../../Engine/Modules/Scene.h"
 #include <string>
 
 using json = nlohmann::json;
@@ -24,6 +25,8 @@ namespace Editor {
 		void ImportModelToJsonFile(GameObject& gameObject, std::string name = "gameObject");
 
 		json SerializeGameObject(GameObject& gameObject, const std::filesystem::path& jsonPath, const std::filesystem::path& assetDirectory, const std::filesystem::path& objectDirectory);
+
+		void ImportSceneToJsonFile(Engine::Scene& scene, std::string name);
 	private:
 
 	};

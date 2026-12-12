@@ -32,10 +32,11 @@ public:
 
 	static std::unique_ptr<GameObject> GetGameObjectFromJsonFile(const std::filesystem::path& path);
 
-	static std::unique_ptr<Engine::Scene> FileReader::GetSceneFromJsonFile(const std::filesystem::path& path);
+	static std::unique_ptr<Engine::Scene> GetSceneFromJsonFile(const std::filesystem::path& path);
 private:
 	static json GetFile(const char* path);
+
 	static std::unique_ptr<GameObject> DeserializeGameObject(const json& data, const std::filesystem::path& jsonDirectory);
 
-	static std::unique_ptr<Engine::Scene> FileReader::DeserializeScene(const json& data, const std::filesystem::path& jsonDirectory);
+	static std::unique_ptr<Engine::Scene> DeserializeScene(const json& data, const std::filesystem::path& jsonDirectory);
 };
