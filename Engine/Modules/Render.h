@@ -30,6 +30,8 @@
 //DebugDraw
 #include "../DebugDraw/DebugDraw.h"
 
+#include "../Frustrum Culling/FrustrumCulling.h"
+
 class MeshComponent;
 class Grid;
 class DebugDraw;
@@ -216,4 +218,5 @@ private:
 
     std::unique_ptr<Grid> grid = nullptr;
     DebugDraw* debugDraw;
+    FrustrumCulling* frustrum;
 };

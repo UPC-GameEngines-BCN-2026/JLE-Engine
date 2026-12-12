@@ -3,6 +3,7 @@
 #include "../Modules/ShaderManager.h"
 #include "../Modules/Render.h"
 #include "../Editor/Log.h"
+#include "../Frustrum Culling/FrustrumCulling.h"
 
 Engine::Octree::Octree(const AABB& sceneAABB, uint8_t maxDepth, uint32_t maxObjectsPerNode) {
 	m_lastRootAABB = sceneAABB;
@@ -130,6 +131,25 @@ GameObject* Engine::Octree::GetClickedGameObject(const glm::vec3& rayOrigin, con
 	ClosestHit closestHit;
 	CollectGameObjectsIntersectionWithRayInternal(m_root, rayOrigin, rayDirection, nullptr, &closestHit);
 	return closestHit.closestGameObject;
+}
+
+void Engine::Octree::GetGameObjectsInFrustrum(std::vector<GameObject*>& gameObjects, FrustrumCulling* frustrum)
+{
+	GetGameObjectsInFrustrumInternal(m_root, gameObjects, frustrum);
+}
+
+void Engine::Octree::GetGameObjectsInFrustrumInternal(Node* node, std::vector<GameObject*>& gameObjects, FrustrumCulling* frustrum)
+{
+	if (node == nullptr) return;
+
+	if (frustrum->ContainsAABB(node->aabb) == BoxSideOfFrustrum::OUTSIDE) return;
+
+	std::vector<GameObject*> toAdd = node->gameObjects;
+	gameObjects.insert(gameObjects.begin(), toAdd.begin(), toAdd.end());
+
+	for (auto& child : node->children) {
+		GetGameObjectsInFrustrumInternal(child, gameObjects, frustrum);
+	}
 }
 
 void Engine::Octree::CollectGameObjectsIntersectionWithRayInternal(Node* node, const glm::vec3& rayOrigin, const glm::vec3& rayDirection, std::vector<GameObject*>* objects, ClosestHit* closestHit)

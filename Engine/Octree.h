@@ -2,11 +2,15 @@
 //ordered by alphabet
 #include <array>
 #include <vector>
+#include <functional>
 
 #include "../Engine/GameObject.h"
 
+class FrustrumCulling;
+
 namespace Engine
 {
+
 	class Octree
 	{
 		struct RayCollision {
@@ -55,6 +59,7 @@ namespace Engine
 		bool RayCollidesAABB(const glm::vec3& rayOrigin, const glm::vec3& rayDirection, const glm::vec3& min, const glm::vec3& max, RayCollision& rayCollision = RayCollision());
 		bool AABBsIntersect(const AABB& aabb1, const AABB& aabb2);
 		bool IsAABBInside(const AABB& aabb1, const AABB& aabb2); //Is aabb1 inside aabb2?
+		void GetGameObjectsInFrustrumInternal(Node* node, std::vector<GameObject*>& gameObjects, FrustrumCulling* frustrum);
 
 	public:
 		Octree(const AABB& sceneAABB, uint8_t maxDepth, uint32_t maxObjectsPerNode);
@@ -66,6 +71,7 @@ namespace Engine
 		void Remove(GameObject* gameObject);
 		void CollectGameObjectsIntersectionWithRay(glm::vec3& rayOrigin, glm::vec3& rayDirection, std::vector<GameObject*>& objects);
 		GameObject* GetClickedGameObject(const glm::vec3& rayOrigin, const glm::vec3& rayDirection);
+		void GetGameObjectsInFrustrum(std::vector<GameObject*>& gameObjects, FrustrumCulling* frustrum);
 		//Call only after clearing!
 		void Reset();
 	};

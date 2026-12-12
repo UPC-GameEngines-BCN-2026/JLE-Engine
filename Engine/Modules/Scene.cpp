@@ -206,9 +206,9 @@ void Scene::RegisterInOctree(GameObject* gameObject)
 		RegisterInOctree(child.get());
 	}
 
-	glm::vec3 min, max;
+	/*glm::vec3 min, max;
 	gameObject->GetAABB().GetMinMax(min, max);
-	LOG("GameObject registered.AABB(min, max) : {" + std::to_string(min.x) + ", " + std::to_string(min.y) + ", " + std::to_string(min.z) + "}, {" + std::to_string(max.x) + ", " + std::to_string(max.y) + ", " + std::to_string(max.z) + "}");
+	LOG("GameObject registered.AABB(min, max) : {" + std::to_string(min.x) + ", " + std::to_string(min.y) + ", " + std::to_string(min.z) + "}, {" + std::to_string(max.x) + ", " + std::to_string(max.y) + ", " + std::to_string(max.z) + "}");*/
 }
 
 void Scene::ResetOctree()
