@@ -1,6 +1,5 @@
 #pragma once
 #include "CameraComponent.h"
-#include "CameraComponent.h"
 #include "../GameObject.h"
 #include "TransformComponent.h"
 
@@ -11,14 +10,29 @@
 #include "../Modules/Input.h"
 #include "../Modules/Render.h"
 
+#include "../Frustrum Culling/FrustrumCulling.h"
+
+CameraComponent::CameraComponent() {
+    m_type = ComponentType::CAMERA;
+    m_frustrum = new Engine::FrustrumCulling();
+    m_frustrum->SetCamera(this);
+}
+
+CameraComponent::CameraComponent(GameObject* owner) {
+    this->m_owner = owner;
+    m_type = ComponentType::CAMERA;
+    m_frustrum = new Engine::FrustrumCulling();
+    m_frustrum->SetCamera(this);
+}
+
 void CameraComponent::Update() {
+    m_transform = static_cast<TransformComponent*>(m_owner->GetComponent(ComponentType::TRANSFORM));
+    /*if renderDebug*/m_frustrum->RenderDebug();
     if (!m_active) return;
 
     if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
         SelectPickedGameObject();
     }
-
-    m_transform = static_cast<TransformComponent*>(m_owner->GetComponent(ComponentType::TRANSFORM));
 
     if (m_transform == nullptr) return;
 

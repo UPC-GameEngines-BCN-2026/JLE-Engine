@@ -437,6 +437,13 @@ bool Editor::EditorModule::PostUpdate() {
                 LOG("Tetrahedron created.\n");
             }
         }
+        if (ImGui::CollapsingHeader("Debug")) {
+            if (ImGui::Button("Debug draw")) {
+                bool state = !App::GetInstance().render->GetDebugDrawState();
+                App::GetInstance().render->SetDebugDraw(state);
+                LOG("Icosahdron created.\n");
+            }
+        }
         if (ImGui::CollapsingHeader("Libraries Used")) {
             ImGui::TextUnformatted(R"(3rd Party Libraries Used:
 - glm 3.5.1
@@ -611,15 +618,25 @@ bool Editor::EditorModule::PostUpdate() {
                 }
                 // Camera information
                 auto* cameraComponent = static_cast<CameraComponent*>(selectedObject->GetComponent(ComponentType::CAMERA));
-                if (cameraComponent && ImGui::CollapsingHeader("CAMERA", ImGuiTreeNodeFlags_DefaultOpen)) {
-                    ImGui::Text("Camera be Selected");
-                    ImGui::SliderFloat("FOV", &cameraComponent->m_fov, 0.1, 360.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
-                    ImGui::SliderFloat("Near Plane", &cameraComponent->m_nearPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
-                    ImGui::SliderFloat("Far Plane", &cameraComponent->m_farPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                if (cameraComponent) {
+                    if (ImGui::CollapsingHeader("CAMERA", ImGuiTreeNodeFlags_DefaultOpen)) {
+                        ImGui::Text("Camera be Selected");
+                        ImGui::SliderFloat("FOV", &cameraComponent->m_fov, 0.1, 360.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                        ImGui::SliderFloat("Near Plane", &cameraComponent->m_nearPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                        ImGui::SliderFloat("Far Plane", &cameraComponent->m_farPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
 
-                    if (ImGui::Button("Set Active Camera")) {
-                        Engine::Camera& camera = *App::GetInstance().camera;
-                        camera.SetActiveCamera(cameraComponent);
+                        if (ImGui::Button("Set Active Camera")) {
+                            Engine::Camera& camera = *App::GetInstance().camera;
+                            camera.SetActiveCamera(cameraComponent);
+                        }
+                        if (ImGui::Button("Set Culling Camera")) {
+                            App::GetInstance().render->SetCullingCamera(cameraComponent);
+                        }
+                    }
+                }
+                else {
+                    if (ImGui::Button("Create camera component")) {
+                        selectedObject->CreateComponents({ ComponentType::CAMERA });
                     }
                 }
             }

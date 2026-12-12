@@ -5,7 +5,7 @@
 #include <glad/glad.h>
 
 class GameObject;
-
+class CameraComponent;
 class AABB;
 
 namespace Engine {
@@ -27,14 +27,20 @@ namespace Engine {
 		~FrustrumCulling() {}
 
 		BoxSideOfFrustrum ContainsAABB(const AABB& aabb);
-		VertexSideOfPlane SideOfPlane(const glm::vec3& plane, const glm::vec3& vertex);
+		VertexSideOfPlane SideOfPlane(const glm::vec4& plane, const glm::vec3& vertex);
 		std::vector<GameObject*> GetRenderableGameObjects();
 
 		void RenderDebug();
 
+		CameraComponent* GetCamera() const { return m_camera; }
+		void SetCamera(CameraComponent* cameraComponent) { m_camera = cameraComponent; }
+
 	private:
-		std::vector<glm::vec3> m_planes;
-		std::vector<glm::vec3> m_vertices;
 		void UpdateFrustrum();
+
+	private:
+		std::vector<glm::vec4> m_planes;
+		std::vector<glm::vec3> m_vertices;
+		CameraComponent* m_camera = nullptr;
 	};
 }

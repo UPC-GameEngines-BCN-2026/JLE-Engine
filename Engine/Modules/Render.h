@@ -30,8 +30,6 @@
 //DebugDraw
 #include "../DebugDraw/DebugDraw.h"
 
-#include "../Frustrum Culling/FrustrumCulling.h"
-
 class MeshComponent;
 class Grid;
 class DebugDraw;
@@ -81,6 +79,10 @@ namespace Engine {
         DebugDraw* GetDebugDraw() const { return m_debugDraw; }
 
         void ToggleEdges() { m_seeEdges = !m_seeEdges; }
+
+        void SetCullingCamera(CameraComponent* cameraComponent) { m_cullingCamera = cameraComponent; }
+        void SetDebugDraw(bool state) { m_debugDrawActive = state; }
+        bool GetDebugDrawState() { return m_debugDrawActive; }
 
     public:
         glm::vec3 m_position = glm::vec3(0.0f, 0.0f, 5.0f);
@@ -137,7 +139,9 @@ namespace Engine {
         bool m_seeEdges = false;
 
         std::unique_ptr<Grid> m_grid = nullptr;
-        DebugDraw* m_debugDraw;
-        FrustrumCulling* m_frustrum;
+        DebugDraw* m_debugDraw = nullptr;
+        CameraComponent* m_cullingCamera = nullptr;
+
+        bool m_debugDrawActive = false;
     };
 }
