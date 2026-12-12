@@ -10,14 +10,14 @@
 #include "../Component.h"
 #include <iostream>
 
-Input::Input() : Module() {
-	name = "input";
+Engine::Input::Input() : Module() {
+	m_name = "input";
 }
-Input::~Input() {
+Engine::Input::~Input() {
 
 }
 
-bool Input::PreUpdate() {
+bool Engine::Input::PreUpdate() {
 
     Camera& camera = *App::GetInstance().camera;
     CameraComponent* activeCamera = camera.GetActiveCamera();
@@ -27,59 +27,59 @@ bool Input::PreUpdate() {
 	float deltaTime = App::GetInstance().dt;
     const Uint32 mouse = SDL_GetMouseState(nullptr, nullptr);
 
-    glm::vec3 forward = glm::normalize(camera.direction);
-    glm::vec3 right = glm::normalize(glm::cross(forward, camera.y_axis));
+    glm::vec3 forward = glm::normalize(camera.m_direction);
+    glm::vec3 right = glm::normalize(glm::cross(forward, camera.m_Y_axis));
     glm::vec3 up = glm::normalize(glm::cross(right, forward));
 
-    while (SDL_PollEvent(&event))
+    while (SDL_PollEvent(&m_event))
     {
-        currentEvents.push_back(event);
-        ImGui_ImplSDL3_ProcessEvent(&event);
+        m_currentEvents.push_back(m_event);
+        ImGui_ImplSDL3_ProcessEvent(&m_event);
 
         //Camera look
-        if (event.type == SDL_EVENT_MOUSE_MOTION && isHoveringScene){
+        if (m_event.type == SDL_EVENT_MOUSE_MOTION && m_isHoveringScene){
             if (SDL_GetModState() & SDL_KMOD_ALT && mouse & SDL_BUTTON_LMASK) {
-                if (!camera.isOrbiting) {
-                    camera.isOrbiting = true;
-                    camera.obitDistasnce = -glm::distance(transform->position, camera.orbitCentre);
+                if (!camera.m_isOrbiting) {
+                    camera.m_isOrbiting = true;
+                    camera.m_obitDistasnce = -glm::distance(transform->m_position, camera.m_orbitCentre);
                 }
-                activeCamera->yaw += event.motion.xrel * camera.sensitivity;
-                activeCamera->pitch -= event.motion.yrel * camera.sensitivity;
+                activeCamera->m_yaw += m_event.motion.xrel * camera.m_sensitivity;
+                activeCamera->m_pitch -= m_event.motion.yrel * camera.m_sensitivity;
                 //clamps camera to prevent the user from looking so far up or down the pitch the camera turns upside down
-                activeCamera->pitch = glm::clamp(activeCamera->pitch, -89.0f, 89.0f);
+                activeCamera->m_pitch = glm::clamp(activeCamera->m_pitch, -89.0f, 89.0f);
                 //clamps orbit distance to prevent the user from going way past the object
-                camera.obitDistasnce = glm::clamp(camera.obitDistasnce, -150.0f, -1.0f);
+                camera.m_obitDistasnce = glm::clamp(camera.m_obitDistasnce, -150.0f, -1.0f);
             }
             else{
-                camera.isOrbiting = false;
+                camera.m_isOrbiting = false;
             }
             if (mouse & SDL_BUTTON_RMASK) {
-                activeCamera->yaw += event.motion.xrel * camera.sensitivity;
-                activeCamera->pitch -= event.motion.yrel * camera.sensitivity;
+                activeCamera->m_yaw += m_event.motion.xrel * camera.m_sensitivity;
+                activeCamera->m_pitch -= m_event.motion.yrel * camera.m_sensitivity;
                 //clamps camera to prevent the user from looking so far up or down the pitch the camera turns upside down
-                activeCamera->pitch = glm::clamp(activeCamera->pitch, -89.0f, 89.0f);
+                activeCamera->m_pitch = glm::clamp(activeCamera->m_pitch, -89.0f, 89.0f);
             }
             if (mouse & SDL_BUTTON_MMASK) {
-                transform->position += right*event.motion.xrel * camera.panningSensitivity;
-                transform->position -= up*event.motion.yrel * camera.panningSensitivity;
+                transform->m_position += right*m_event.motion.xrel * camera.m_panningSensitivity;
+                transform->m_position -= up*m_event.motion.yrel * camera.m_panningSensitivity;
             }
         }
 
         //Camera scroll zoom
-        if (event.type == SDL_EVENT_MOUSE_WHEEL && isHoveringScene){
-            if (camera.isOrbiting) {
-                camera.obitDistasnce += event.wheel.y * 2.0f;
+        if (m_event.type == SDL_EVENT_MOUSE_WHEEL && m_isHoveringScene){
+            if (camera.m_isOrbiting) {
+                camera.m_obitDistasnce += m_event.wheel.y * 2.0f;
             }
             else{
-                transform->position += camera.direction * event.wheel.y * 2.0f;
+                transform->m_position += camera.m_direction * m_event.wheel.y * 2.0f;
             }
         }
     }
     
     const bool* keyboard = SDL_GetKeyboardState(nullptr);
 
-    if (mouse & SDL_BUTTON_RMASK && isHoveringScene) {
-        float speed = camera.movementSpeed * deltaTime;
+    if (mouse & SDL_BUTTON_RMASK && m_isHoveringScene) {
+        float speed = camera.m_movementSpeed * deltaTime;
 
         //Movment speed boost when Lshift is held
         if (keyboard[SDL_SCANCODE_LSHIFT]) {
@@ -88,53 +88,53 @@ bool Input::PreUpdate() {
 
         //Camera movement
         if (keyboard[SDL_SCANCODE_W]) {
-            transform->position += forward * speed;
+            transform->m_position += forward * speed;
         }
 
         if (keyboard[SDL_SCANCODE_S]) {
-            transform->position -= forward * speed;
+            transform->m_position -= forward * speed;
         }
 
         if (keyboard[SDL_SCANCODE_A]) {
-            transform->position -= right * speed;
+            transform->m_position -= right * speed;
         }
 
         if (keyboard[SDL_SCANCODE_D]) {
-            transform->position += right * speed;
+            transform->m_position += right * speed;
         }
 
         if (keyboard[SDL_SCANCODE_Q]) {
-            transform->position -= camera.y_axis * speed;
+            transform->m_position -= camera.m_Y_axis * speed;
         }
 
         if (keyboard[SDL_SCANCODE_E]) {
-            transform->position += camera.y_axis * speed;
+            transform->m_position += camera.m_Y_axis * speed;
         }
 
     }
     //Guizmo toggles for different controllers
     else {
-        Editor& editor = *App::GetInstance().editor;
+        Editor::EditorModule& editor = *App::GetInstance().editor;
         if (keyboard[SDL_SCANCODE_W]) {
-            editor.currentOperation = ImGuizmo::TRANSLATE;
+            editor.m_currentOperation = ImGuizmo::TRANSLATE;
         }
         if (keyboard[SDL_SCANCODE_E]) {
-            editor.currentOperation = ImGuizmo::ROTATE;
+            editor.m_currentOperation = ImGuizmo::ROTATE;
         }
         if (keyboard[SDL_SCANCODE_R]) {
-            editor.currentOperation = ImGuizmo::SCALE;
+            editor.m_currentOperation = ImGuizmo::SCALE;
         }
     }
 
     //Focus on selected object when F is pressed
-    if (keyboard[SDL_SCANCODE_F]&& !(scene.GetSelectedGameObject() == nullptr) && isHoveringScene) {
-        transform->position = static_cast<TransformComponent*>(scene.GetSelectedGameObject()->GetComponent(ComponentType::TRANSFORM))->position;
+    if (keyboard[SDL_SCANCODE_F]&& !(scene.GetSelectedGameObject() == nullptr) && m_isHoveringScene) {
+        transform->m_position = static_cast<TransformComponent*>(scene.GetSelectedGameObject()->GetComponent(ComponentType::TRANSFORM))->m_position;
     }
 
     return true;
 }
 
-bool Input::PostUpdate() {
-    currentEvents.clear();
+bool Engine::Input::PostUpdate() {
+    m_currentEvents.clear();
     return true;
 }

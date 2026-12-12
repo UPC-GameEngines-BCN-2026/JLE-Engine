@@ -22,8 +22,8 @@ private:
 private:
     std::unique_ptr<MeshComponent> meshComponent = nullptr;
 
-    std::vector<float> vertex;
-    std::vector<int> indices;
-    const int unit = 1;
-    unsigned int N = 50; //default points per line/column
+    std::vector<float> m_vertex;
+    std::vector<int> m_indices;
+    const int m_unit = 1;
+    unsigned int m_N = 50; //default points per line/column
 };

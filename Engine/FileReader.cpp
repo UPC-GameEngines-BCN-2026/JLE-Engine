@@ -92,18 +92,28 @@ void FileReader::SetWindowSettings(const WindowSettings& windowSettings)
 }
 Mesh FileReader::GetMeshFromCustomFile(const char* path) {
 	Mesh mesh;
-	unsigned int vertexCount, texCount, indexCount, triangleNormalsCount, vertexNormalsCount;
+	unsigned int vertexCount, texCount, indexCount, triangleNormalsCount, vertexNormalsCount, vertexLayout;
 	std::ifstream meshFile(path, std::ios::binary);
+	if (!meshFile.is_open())
+	{
+		LOG("Could not open mesh file: " + std::string(path));
+		return mesh;
+	}
+
 	meshFile.read((char*)(&vertexCount), sizeof(vertexCount));
 	meshFile.read((char*)(&texCount), sizeof(texCount));
 	meshFile.read((char*)(&indexCount), sizeof(indexCount));
 	meshFile.read((char*)(&triangleNormalsCount), sizeof(triangleNormalsCount));
 	meshFile.read((char*)(&vertexNormalsCount), sizeof(vertexNormalsCount));
+	meshFile.read((char*)(&vertexLayout), sizeof(vertexLayout));
+
 	mesh.m_Positions.resize(vertexCount);
 	mesh.m_TextCoords.resize(texCount);
 	mesh.m_Indices.resize(indexCount);
 	mesh.m_triangleNormals.resize(triangleNormalsCount);
 	mesh.m_vertexNormals.resize(vertexNormalsCount);
+	mesh.m_vertexLayout.SetLayout((VertexLayoutType)vertexLayout);
+
 	meshFile.read((char*)(&mesh.m_BoundingBox.min.x), sizeof(float));
 	meshFile.read((char*)(&mesh.m_BoundingBox.min.y), sizeof(float));
 	meshFile.read((char*)(&mesh.m_BoundingBox.min.z), sizeof(float));
@@ -138,5 +148,6 @@ Mesh FileReader::GetMeshFromCustomFile(const char* path) {
 	}
 	meshFile.close();
 	LOG("Read from custom mesh file: " + std::string(path));
+	mesh.PopulateBuffers();
 	return mesh;
 }

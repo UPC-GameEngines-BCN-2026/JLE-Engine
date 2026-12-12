@@ -6,15 +6,15 @@
 
 MaterialComponent::MaterialComponent()
 {
-	type = ComponentType::MATERIAL;
-	shaderProgram = App::GetInstance().shaderManager->GetDefaultShaderProgram();
+	m_type = ComponentType::MATERIAL;
+	m_shaderProgram = App::GetInstance().shaderManager->GetDefaultShaderProgram();
 }
 
 MaterialComponent::MaterialComponent(GameObject* owner)
 {
-	this->owner = owner;
-	type = ComponentType::MATERIAL;
-	shaderProgram = App::GetInstance().shaderManager->GetDefaultShaderProgram();
+	this->m_owner = owner;
+	m_type = ComponentType::MATERIAL;
+	m_shaderProgram = App::GetInstance().shaderManager->GetDefaultShaderProgram();
 }
 
 void MaterialComponent::CleanUp() {
@@ -23,11 +23,11 @@ void MaterialComponent::CleanUp() {
 void MaterialComponent::CreateDefaultTexture() {
 	GLubyte white[4] = { 255, 255, 255, 255 };
 
-	width = 1;
-	height = 1;
+	m_width = 1;
+	m_height = 1;
 
-	glGenTextures(1, &id);
-	glBindTexture(GL_TEXTURE_2D, id);
+	glGenTextures(1, &m_id);
+	glBindTexture(GL_TEXTURE_2D, m_id);
 	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 1, 1, 0, GL_RGBA, GL_UNSIGNED_BYTE, white);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);

@@ -25,15 +25,15 @@
 #include "../../Engine/Modules/Scene.h"
 #include "../../Engine/Octree.h"
 
-ModelLoader::ModelLoader() : Module() {
-	name = "ModelLoader";
+Editor::ModelLoader::ModelLoader() : Module() {
+	m_name = "ModelLoader";
 }
 
-ModelLoader::~ModelLoader() {
+Editor::ModelLoader::~ModelLoader() {
 
 }
 
-std::unique_ptr<GameObject> ModelLoader::LoadMesh(const std::string& filename) {
+std::unique_ptr<GameObject> Editor::ModelLoader::LoadMesh(const std::string& filename) {
 	std::filesystem::path fileName = filename;
 
 	Assimp::Importer importer;
@@ -51,13 +51,13 @@ std::unique_ptr<GameObject> ModelLoader::LoadMesh(const std::string& filename) {
 		LOG("Failed to init the model");
 		return nullptr;
 	}
-	root->name = fileName.stem().string();
+	root->m_name = fileName.stem().string();
 	glBindVertexArray(0);
 
 	return root;
 }
 
-Mesh ModelLoader::LoadPrimitive(const std::vector<float>& vertices, const std::vector<int>& indices) {
+Mesh Editor::ModelLoader::LoadPrimitive(const std::vector<float>& vertices, const std::vector<int>& indices) {
 	Mesh newMesh;
 
 	glGenVertexArrays(1, &newMesh.m_VAO);
@@ -90,17 +90,17 @@ Mesh ModelLoader::LoadPrimitive(const std::vector<float>& vertices, const std::v
 
 	return newMesh;
 }
-bool ModelLoader::InitFromScene(Mesh& mesh, const aiScene* pScene, const std::string& filename, const unsigned int meshIndex) {
+bool Editor::ModelLoader::InitFromScene(Mesh& mesh, const aiScene* pScene, const std::string& filename, const unsigned int meshIndex) {
 	const aiMesh* paiMesh = pScene->mMeshes[meshIndex];
 	unsigned int numVertices = paiMesh->mNumVertices;
 	unsigned int numIndices = paiMesh->mNumFaces * 3;
 	ReserveSpace(mesh, numVertices, numIndices);
 	InitSingleMesh(mesh, paiMesh);
-	PopulateBuffers(mesh);
+	mesh.PopulateBuffers();
 	return true;
 }
 
-void ModelLoader::CountVerticesAndIndices(Mesh& mesh, const aiScene* pScene, unsigned int& numVertices, unsigned int& numIndices, const unsigned int meshIndex) {
+void Editor::ModelLoader::CountVerticesAndIndices(Mesh& mesh, const aiScene* pScene, unsigned int& numVertices, unsigned int& numIndices, const unsigned int meshIndex) {
 	mesh.materialIndex = pScene->mMeshes[meshIndex]->mMaterialIndex;
 	mesh.numIndices = pScene->mMeshes[meshIndex]->mNumFaces * 3;
 	mesh.baseVertex = numVertices;
@@ -110,14 +110,14 @@ void ModelLoader::CountVerticesAndIndices(Mesh& mesh, const aiScene* pScene, uns
 	numIndices += mesh.numIndices;
 }
 
-void ModelLoader::ReserveSpace(Mesh& mesh, unsigned int numVertices, unsigned int numIndices) {
+void Editor::ModelLoader::ReserveSpace(Mesh& mesh, unsigned int numVertices, unsigned int numIndices) {
 	mesh.m_Positions.reserve(numVertices);
 	mesh.m_vertexNormals.reserve(numVertices);
 	mesh.m_TextCoords.reserve(numVertices);
 	mesh.m_Indices.reserve(numIndices);
 }
 
-void ModelLoader::InitSingleMesh(Mesh& mesh, const aiMesh* paiMesh) {
+void Editor::ModelLoader::InitSingleMesh(Mesh& mesh, const aiMesh* paiMesh) {
 	const aiVector3D Zero3D(0.0f, 0.0f, 0.0f);
 	mesh.m_BoundingBox.max = { paiMesh->mAABB.mMax.x, paiMesh->mAABB.mMax.y, paiMesh->mAABB.mMax.z };
 	mesh.m_BoundingBox.min = { paiMesh->mAABB.mMin.x, paiMesh->mAABB.mMin.y, paiMesh->mAABB.mMin.z };
@@ -143,25 +143,7 @@ void ModelLoader::InitSingleMesh(Mesh& mesh, const aiMesh* paiMesh) {
 	}
 }
 
-void ModelLoader::PopulateBuffers(Mesh& mesh) {
-	std::vector<float> allVerticesData = PutAllStridesIntoOneVector(mesh);
-	glBindVertexArray(mesh.m_VAO);
-	glBindBuffer(GL_ARRAY_BUFFER, mesh.m_VBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(allVerticesData[0]) * allVerticesData.size(), allVerticesData.data(), GL_STATIC_DRAW);
-
-	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, mesh.m_EBO);
-	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(mesh.m_Indices[0]) * mesh.m_Indices.size(), mesh.m_Indices.data(), GL_STATIC_DRAW);
-	
-	for (auto& attribute : mesh.m_vertexLayout.attributes) {
-		glEnableVertexAttribArray(attribute.index);
-		glVertexAttribPointer(attribute.index, attribute.numComponents, GL_FLOAT, GL_FALSE, mesh.m_vertexLayout.stride, (void*)attribute.offset);
-	}
-	glBindVertexArray(0);
-	glBindBuffer(GL_ARRAY_BUFFER, 0);
-}
-
-
-FaceNormal ModelLoader::GetNormal(const glm::vec3& A, const glm::vec3 B, const glm::vec3 C) { //TODO: move the FaceNormal code to mesh and load the FaceNormal vector after creating the mesh
+FaceNormal Editor::ModelLoader::GetNormal(const glm::vec3& A, const glm::vec3 B, const glm::vec3 C) { //TODO: move the FaceNormal code to mesh and load the FaceNormal vector after creating the mesh
 	//calculate normal
 	glm::vec3 vector1 = B - A;
 	glm::vec3 vector2 = C - A;
@@ -181,7 +163,7 @@ FaceNormal ModelLoader::GetNormal(const glm::vec3& A, const glm::vec3 B, const g
 	return FaceNormal(normal, position, 1);
 }
 
-void ModelLoader::LoadFaceNormals(Mesh& mesh) {
+void Editor::ModelLoader::LoadFaceNormals(Mesh& mesh) {
 	mesh.m_triangleNormals.clear();
 
 	const auto& vertices = mesh.m_Positions;
@@ -196,66 +178,45 @@ void ModelLoader::LoadFaceNormals(Mesh& mesh) {
 	}
 }
 
-std::vector<float> ModelLoader::PutAllStridesIntoOneVector(const Mesh& mesh) {
-	std::vector<float> ret;
-	ret.reserve(mesh.m_Positions.size() * (mesh.m_vertexLayout.stride / sizeof(float)));
-	for (unsigned int a = 0; a < mesh.m_Positions.size(); a++) {
-		ret.push_back(mesh.m_Positions[a].x);
-		ret.push_back(mesh.m_Positions[a].y);
-		ret.push_back(mesh.m_Positions[a].z);
-		if (mesh.m_vertexLayout.type == VertexLayoutType::PosN ||
-			mesh.m_vertexLayout.type == VertexLayoutType::PosNUV) {
-			ret.push_back(mesh.m_vertexNormals[a].x);
-			ret.push_back(mesh.m_vertexNormals[a].y);
-			ret.push_back(mesh.m_vertexNormals[a].z);
-		}
-		if (mesh.m_vertexLayout.type == VertexLayoutType::PosNUV) {
-			ret.push_back(mesh.m_TextCoords[a].x);
-			ret.push_back(mesh.m_TextCoords[a].y);
-		}
-	}
-	return ret;
-}
-
-std::unique_ptr<GameObject> ModelLoader::ProcessNode(const aiNode* node, const aiScene* pScene, const std::string& filename) {
+std::unique_ptr<GameObject> Editor::ModelLoader::ProcessNode(const aiNode* node, const aiScene* pScene, const std::string& filename) {
 	auto gameObject = std::make_unique<GameObject>();
-	gameObject->name = node->mName.C_Str();
+	gameObject->m_name = node->mName.C_Str();
 	gameObject->CreateComponents({ ComponentType::TRANSFORM});
 	ApplyNodeTransform(gameObject.get(), node->mTransformation);
 	if (node->mNumMeshes != 0) {
 		for (int a = 0; a < node->mNumMeshes; a++) {
 			auto meshChild = std::make_unique<GameObject>();
-			meshChild->name = pScene->mMeshes[node->mMeshes[a]]->mName.C_Str();
+			meshChild->m_name = pScene->mMeshes[node->mMeshes[a]]->mName.C_Str();
 			meshChild->CreateComponents({ ComponentType::TRANSFORM, ComponentType::MESH, ComponentType::MATERIAL });
 
 			auto* meshChildmeshComponent = static_cast<MeshComponent*>(meshChild->GetComponent(ComponentType::MESH));
-			glGenVertexArrays(1, &meshChildmeshComponent->mesh.m_VAO);
-			glGenBuffers(1, &meshChildmeshComponent->mesh.m_VBO);
-			glGenBuffers(1, &meshChildmeshComponent->mesh.m_EBO);
-			glBindVertexArray(meshChildmeshComponent->mesh.m_VAO);
+			glGenVertexArrays(1, &meshChildmeshComponent->m_mesh.m_VAO);
+			glGenBuffers(1, &meshChildmeshComponent->m_mesh.m_VBO);
+			glGenBuffers(1, &meshChildmeshComponent->m_mesh.m_EBO);
+			glBindVertexArray(meshChildmeshComponent->m_mesh.m_VAO);
 			if (pScene->mMeshes[node->mMeshes[a]]->HasNormals() && pScene->mMeshes[node->mMeshes[a]]->HasTextureCoords(0)) {
-				meshChildmeshComponent->mesh.m_vertexLayout.SetLayout(VertexLayoutType::PosNUV);
+				meshChildmeshComponent->m_mesh.m_vertexLayout.SetLayout(VertexLayoutType::PosNUV);
 			}
 			else if (pScene->mMeshes[node->mMeshes[a]]->HasNormals()) {
-				meshChildmeshComponent->mesh.m_vertexLayout.SetLayout(VertexLayoutType::PosN);
+				meshChildmeshComponent->m_mesh.m_vertexLayout.SetLayout(VertexLayoutType::PosN);
 			}
 			else {
-				meshChildmeshComponent->mesh.m_vertexLayout.SetLayout(VertexLayoutType::Pos);
+				meshChildmeshComponent->m_mesh.m_vertexLayout.SetLayout(VertexLayoutType::Pos);
 			}
-			InitFromScene(meshChildmeshComponent->mesh, pScene, filename, node->mMeshes[a]);
+			InitFromScene(meshChildmeshComponent->m_mesh, pScene, filename, node->mMeshes[a]);
 			//triangle/face normals
-			LoadFaceNormals(meshChildmeshComponent->mesh);
-			meshChildmeshComponent->mesh.PopulateFaceNormalsBuffers();
-			meshChildmeshComponent->mesh.PopulateVertexNormalBuffers();
+			LoadFaceNormals(meshChildmeshComponent->m_mesh);
+			meshChildmeshComponent->m_mesh.PopulateFaceNormalsBuffers();
+			meshChildmeshComponent->m_mesh.PopulateVertexNormalBuffers();
 
 			auto* materialComponent = static_cast<MaterialComponent*>(meshChild->GetComponent(ComponentType::MATERIAL));
 			unsigned int materialIndex = pScene->mMeshes[node->mMeshes[a]]->mMaterialIndex;
 
-			materialComponent->m_Texture = App::GetInstance().textureLoader->InitMaterial(pScene, filename, materialIndex, materialComponent->hasTexture);
+			materialComponent->m_Texture = App::GetInstance().textureLoader->InitMaterial(pScene, filename, materialIndex, materialComponent->m_hasTexture);
 
-			if(!materialComponent->hasTexture){
+			if(!materialComponent->m_hasTexture){
 				materialComponent->m_Texture = new Texture(App::GetInstance().textureLoader->GetCheckersPath());
-				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
+				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
 			}
 			meshChild->SetParent(gameObject.get());
 
@@ -273,7 +234,7 @@ std::unique_ptr<GameObject> ModelLoader::ProcessNode(const aiNode* node, const a
 	return gameObject;
 }
 
-void ModelLoader::ApplyNodeTransform(GameObject* gameObject, const aiMatrix4x4& transformation) {
+void Editor::ModelLoader::ApplyNodeTransform(GameObject* gameObject, const aiMatrix4x4& transformation) {
 	glm::mat4 matrix(1.0f);
 	matrix[0][0] = transformation.a1;
 	matrix[1][0] = transformation.a2;
@@ -304,7 +265,7 @@ void ModelLoader::ApplyNodeTransform(GameObject* gameObject, const aiMatrix4x4& 
 
 	auto* transform = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
 
-	transform->position = translation;
-	transform->scale = scale;
-	transform->rotation = glm::degrees(glm::eulerAngles(rotation));
+	transform->m_position = translation;
+	transform->m_scale = scale;
+	transform->m_rotation = glm::degrees(glm::eulerAngles(rotation));
 }

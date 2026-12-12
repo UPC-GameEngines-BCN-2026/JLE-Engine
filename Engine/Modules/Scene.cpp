@@ -19,94 +19,89 @@
 
 #include "../Octree.h"
 
-Scene::Scene() {
-	name = "Scene";
+Engine::Scene::Scene() {
+	m_name = "Scene";
 }
 
-Scene::~Scene() {}
+Engine::Scene::~Scene() {}
 
-std::vector<GameObject*> Scene::GetGameObjects()
+std::vector<GameObject*> Engine::Scene::GetGameObjects()
 {
-	if (!rootGameObject) {
+	if (!m_rootGameObject) {
 
 		return std::vector<GameObject*>();
 	}
 	std::vector<GameObject*> ret;
-	rootGameObject->GetAllGameObjects(ret);
+	m_rootGameObject->GetAllGameObjects(ret);
 	return ret;
 }
 
-void Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
+void Engine::Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 {
 	auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH)); //set up AABB
 	if (meshComponent) {
-		gameObject->SetAABB(meshComponent->mesh.m_BoundingBox.min, meshComponent->mesh.m_BoundingBox.max);
+		gameObject->SetAABB(meshComponent->m_mesh.m_BoundingBox.min, meshComponent->m_mesh.m_BoundingBox.max);
 	}
-	if (!rootGameObject) {
-		rootGameObject = std::move(gameObject);
-		rootGameObject->SetAABB({ -20,-20,-20 }, { 20,20,20 });
+	if (!m_rootGameObject) {
+		m_rootGameObject = std::move(gameObject);
+		m_rootGameObject->SetAABB({ -20,-20,-20 }, { 20,20,20 });
 		return;
 	}
 
 	GameObject* raw = gameObject.get();
-	rootGameObject->AddChild(std::move(gameObject));
+	m_rootGameObject->AddChild(std::move(gameObject));
 	/*RegisterInOctree(raw);*/
 }
 
-std::unique_ptr<GameObject> Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
+std::unique_ptr<GameObject> Engine::Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
 	auto newGameObject = std::make_unique<GameObject>();
-	newGameObject->name = name;
+	newGameObject->m_name = name;
 	newGameObject->CreateComponents({ ComponentType::TRANSFORM, ComponentType::MESH, ComponentType::MATERIAL });
 
 	auto* transformComponent = static_cast<TransformComponent*>(newGameObject->GetComponent(ComponentType::TRANSFORM));
 	auto* meshComponent = static_cast<MeshComponent*>(newGameObject->GetComponent(ComponentType::MESH));
 	auto* materialComponent = static_cast<MaterialComponent*>(newGameObject->GetComponent(ComponentType::MATERIAL));
 
-	transformComponent->position = position;
+	transformComponent->m_position = position;
 
-	meshComponent->mesh = App::GetInstance().modelLoader->LoadPrimitive(primitive.vertex, primitive.index);
+	meshComponent->m_mesh = App::GetInstance().modelLoader->LoadPrimitive(primitive.vertex, primitive.index);
 
 	//add indices
-	meshComponent->mesh.m_Indices.clear();
+	meshComponent->m_mesh.m_Indices.clear();
 	for (const auto& index : primitive.index) {
-		meshComponent->mesh.m_Indices.emplace_back((unsigned int)index);
+		meshComponent->m_mesh.m_Indices.emplace_back((unsigned int)index);
 	}
 
-	App::GetInstance().modelLoader->LoadFaceNormals(meshComponent->mesh);
+	App::GetInstance().modelLoader->LoadFaceNormals(meshComponent->m_mesh);
 
-	meshComponent->mesh.PopulateFaceNormalsBuffers();
+	meshComponent->m_mesh.PopulateFaceNormalsBuffers();
 
 	//texture
 	materialComponent->m_Texture = new Texture(App::GetInstance().textureLoader->GetCheckersPath());
-	App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
+	App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
 
 	return newGameObject;
 }
 
-std::unique_ptr<GameObject> Scene::CreateCamera(glm::vec3 position, std::string name) {
+std::unique_ptr<GameObject> Engine::Scene::CreateCamera(glm::vec3 position, std::string name) {
 	auto newGameObject = std::make_unique<GameObject>();
-	newGameObject->name = name;
+	newGameObject->m_name = name;
 	newGameObject->CreateComponents({ ComponentType::TRANSFORM, ComponentType::CAMERA});
 
 	auto* transformComponent = static_cast<TransformComponent*>(newGameObject->GetComponent(ComponentType::TRANSFORM));
 	auto* cameraComponent = static_cast<CameraComponent*>(newGameObject->GetComponent(ComponentType::CAMERA));
 
-	transformComponent->position = position;
+	transformComponent->m_position = position;
 
 	return newGameObject;
 }
 
-CameraComponent* Scene::GetCurrentCamera() const
-{
-	return currentCamera;
-}
-
-bool Scene::Awake() {
-	octree = new Engine::Octree(AABB({20, 20, 20}, { 0, 0, 0 }), 8, 3);
+bool Engine::Scene::Awake() {
+	m_octree = new Engine::Octree(AABB({20, 20, 20}, { 0, 0, 0 }), 8, 3);
 	return true;
 }
 
-bool Scene::Start() {
+bool Engine::Scene::Start() {
 	auto root = std::make_unique<GameObject>();
 	root->CreateComponents({ ComponentType::TRANSFORM });
 	root->SetPosition({ 0,0,0 });
@@ -115,14 +110,14 @@ bool Scene::Start() {
 
 	auto bakerHouse = App::GetInstance().modelLoader->LoadMesh("Data/BakerHouse.fbx");
 	if (bakerHouse) {
-		bakerHouse->name = "Baker House";
+		bakerHouse->m_name = "Baker House";
 
 		auto* materialComponent = static_cast<MaterialComponent*>(bakerHouse->GetComponent(ComponentType::MATERIAL));
 
 		bakerHouse->SetPosition({ -10, 10, -10 });
 		if (materialComponent) {
-			if (!materialComponent->hasTexture) {
-				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
+			if (!materialComponent->m_hasTexture) {
+				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
 			}
 		}
 
@@ -131,14 +126,14 @@ bool Scene::Start() {
 
 	auto lash = App::GetInstance().modelLoader->LoadMesh("Data/lash.fbx");
 	if (lash) {
-		lash->name = "LAsh";
+		lash->m_name = "LAsh";
 
 		auto* materialComponent = static_cast<MaterialComponent*>(lash->GetComponent(ComponentType::MATERIAL));
 
 		lash->SetPosition({ -9, -10, -10 });
 		if (materialComponent) {
-			if (!materialComponent->hasTexture) {
-				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
+			if (!materialComponent->m_hasTexture) {
+				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
 			}
 		}
 
@@ -147,14 +142,14 @@ bool Scene::Start() {
 
 	auto srChina = App::GetInstance().modelLoader->LoadMesh("Data/Sr.China.fbx");
 	if (srChina) {
-		srChina->name = "Sr. China";
+		srChina->m_name = "Sr. China";
 
 		auto* materialComponent = static_cast<MaterialComponent*>(srChina->GetComponent(ComponentType::MATERIAL));
 
 		srChina->SetPosition({ 10, 10, 10 });
 		if (materialComponent) {
-			if (!materialComponent->hasTexture) {
-				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->hasTexture);
+			if (!materialComponent->m_hasTexture) {
+				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
 			}
 		}
 
@@ -165,18 +160,18 @@ bool Scene::Start() {
 	App::GetInstance().camera->SetActiveCamera(static_cast<CameraComponent*>(cameraMain->GetComponent(ComponentType::CAMERA)));
 	AddGameObject(std::move(cameraMain));
 
-	RegisterInOctree(rootGameObject.get());
+	RegisterInOctree(m_rootGameObject.get());
 
 	return true;
 }
 
-bool Scene::Update() {
-	if (rootGameObject) rootGameObject->Update();
-	octree->RenderDebug();
+bool Engine::Scene::Update() {
+	if (m_rootGameObject) m_rootGameObject->Update();
+	m_octree->RenderDebug();
 	return true;
 }
 
-void TransformAABB(const AABB& local, const glm::mat4& model, glm::vec3& outMin, glm::vec3& outMax)
+void Engine::TransformAABB(const AABB& local, const glm::mat4& model, glm::vec3& outMin, glm::vec3& outMax)
 {
 	outMin = glm::vec3(1e10);
 	outMax = glm::vec3(-1e10);
@@ -188,19 +183,19 @@ void TransformAABB(const AABB& local, const glm::mat4& model, glm::vec3& outMin,
 	}
 }
 
-void Scene::RegisterInOctree(GameObject* gameObject)
+void Engine::Scene::RegisterInOctree(GameObject* gameObject)
 {
 	auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH));
 	auto* transformComponent = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
 	if (meshComponent && transformComponent) {
 		AABB local;
-		local.Set(meshComponent->mesh.m_BoundingBox.min, meshComponent->mesh.m_BoundingBox.max);
+		local.Set(meshComponent->m_mesh.m_BoundingBox.min, meshComponent->m_mesh.m_BoundingBox.max);
 
 		glm::vec3 min, max;
-		TransformAABB(local, transformComponent->modelMat, min, max);
+		Engine::TransformAABB(local, transformComponent->m_modelMat, min, max);
 
 		gameObject->SetAABB(min, max);
-		octree->Insert(gameObject);
+		m_octree->Insert(gameObject);
 	}
 	for (auto& child : gameObject->GetChildren()) {
 		RegisterInOctree(child.get());
@@ -211,9 +206,9 @@ void Scene::RegisterInOctree(GameObject* gameObject)
 	LOG("GameObject registered.AABB(min, max) : {" + std::to_string(min.x) + ", " + std::to_string(min.y) + ", " + std::to_string(min.z) + "}, {" + std::to_string(max.x) + ", " + std::to_string(max.y) + ", " + std::to_string(max.z) + "}");*/
 }
 
-void Scene::ResetOctree()
+void Engine::Scene::ResetOctree()
 {
-	octree->Clear();
-	octree->Reset();
-	RegisterInOctree(rootGameObject.get());
+	m_octree->Clear();
+	m_octree->Reset();
+	RegisterInOctree(m_rootGameObject.get());
 }

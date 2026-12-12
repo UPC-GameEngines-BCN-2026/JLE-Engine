@@ -7,13 +7,13 @@
 #include "../../Engine/Mesh.h"
 
 #define TAB '\t'
-Importer::Importer() {
+Editor::Importer::Importer() {
 
 }
-Importer::~Importer() {
+Editor::Importer::~Importer() {
 
 }
-bool Importer::Awake() {
+bool Editor::Importer::Awake() {
 	wchar_t path[] = L"Library";
 	if (CreateDirectoryW(path, NULL) || ERROR_ALREADY_EXISTS == GetLastError())
 	{
@@ -26,7 +26,7 @@ bool Importer::Awake() {
 	}
 	return true;
 }
-void Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::string name) {
+void Editor::Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::string name) {
 	std::string path = "Library/" + name + ".jleMesh";
 	std::ofstream meshFile(path, std::ios::binary);
 
@@ -35,12 +35,14 @@ void Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::string name) 
     unsigned int indexCount = mesh.m_Indices.size();
     unsigned int triangleNormalsCount = mesh.m_triangleNormals.size();
     unsigned int vertexNormalsCount = mesh.m_vertexNormals.size();
-
+    unsigned int vertexLayout = (unsigned int)(mesh.m_vertexLayout.type);
+    
     meshFile.write((const char*)(&vertexCount), sizeof(vertexCount));
     meshFile.write((const char*)(&texCount), sizeof(texCount));
     meshFile.write((const char*)(&indexCount), sizeof(indexCount));
     meshFile.write((const char*)(&triangleNormalsCount), sizeof(triangleNormalsCount));
     meshFile.write((const char*)(&vertexNormalsCount), sizeof(vertexNormalsCount));
+    meshFile.write((const char*)(&vertexLayout), sizeof(vertexLayout));
 
     meshFile.write((const char*)(&mesh.m_BoundingBox.min.x), sizeof(mesh.m_BoundingBox.min.x));
     meshFile.write((const char*)(&mesh.m_BoundingBox.min.y), sizeof(mesh.m_BoundingBox.min.y));

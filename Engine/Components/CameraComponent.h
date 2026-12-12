@@ -12,14 +12,14 @@ class TransformComponent;
 
 class CameraComponent : public Component {
 public:
-	CameraComponent() { type = ComponentType::CAMERA; }
-	CameraComponent(GameObject* owner) { this->owner = owner; type = ComponentType::CAMERA; }
+	CameraComponent() { m_type = ComponentType::CAMERA; }
+	CameraComponent(GameObject* owner) { this->m_owner = owner; m_type = ComponentType::CAMERA; }
 
 	~CameraComponent() {}
 
-	void Enable() { active = true; }
+	void Enable() { m_active = true; }
 	void Update();
-	void Disable() { active = false; }
+	void Disable() { m_active = false; }
 
 	void CleanUp() override {}
 
@@ -27,16 +27,16 @@ public:
 
 	void SelectPickedGameObject();
 
-	glm::mat4 viewMatrix{ 1.0f };
-	glm::mat4 projectionMatrix{ 1.0f };
+	glm::mat4 m_viewMatrix{ 1.0f };
+	glm::mat4 m_projectionMatrix{ 1.0f };
 
-	float yaw = -90.0f;
-	float pitch = 0.0f;
+	float m_yaw = -90.0f;
+	float m_pitch = 0.0f;
 
-	float fov = 80.0f;
-	float nearPlane = 0.1f;
-	float farPlane = 1000.0f;
+	float m_fov = 80.0f;
+	float m_nearPlane = 0.1f;
+	float m_farPlane = 1000.0f;
 
 private:
-	TransformComponent* transform = nullptr;
+	TransformComponent* m_transform = nullptr;
 };

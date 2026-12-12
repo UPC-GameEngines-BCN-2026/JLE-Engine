@@ -10,10 +10,7 @@ public:
 
     void Bind(GLenum textureUnit) const;
 
-    //Texture(const Texture&) = delete;
-    //Texture& operator=(const Texture&) = delete;
-
     std::string m_fileName;
     GLuint m_textureObj = 0;
-    size_t byteSize;
+    size_t m_byteSize;
 };

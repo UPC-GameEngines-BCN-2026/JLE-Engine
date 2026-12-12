@@ -18,8 +18,8 @@ public:
 	void DrawConsole();
 
 	//Get the messages from the log
-	const std::vector<std::string>& GetMessages() const {return msgLog;	}
+	const std::vector<std::string>& GetMessages() const {return m_msgLog;	}
 private:
 	//all the messages from the log
-	inline static std::vector<std::string> msgLog;
+	inline static std::vector<std::string> m_msgLog;
 };

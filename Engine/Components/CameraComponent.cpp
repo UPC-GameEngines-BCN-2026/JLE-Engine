@@ -12,44 +12,44 @@
 #include "../Modules/Render.h"
 
 void CameraComponent::Update() {
-    if (!active) return;
+    if (!m_active) return;
 
     if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
         SelectPickedGameObject();
     }
 
-    transform = static_cast<TransformComponent*>(owner->GetComponent(ComponentType::TRANSFORM));
+    m_transform = static_cast<TransformComponent*>(m_owner->GetComponent(ComponentType::TRANSFORM));
 
-    if (transform == nullptr) return;
+    if (m_transform == nullptr) return;
 
-    glm::vec3 position = transform->position;
-    glm::vec3 rotation = transform->rotation;
-    glm::vec3 scale = transform->scale;
+    glm::vec3 position = m_transform->m_position;
+    glm::vec3 rotation = m_transform->m_rotation;
+    glm::vec3 scale = m_transform->m_scale;
 }
 
 TransformComponent* CameraComponent::GetTransform() const {
-    return transform;
+    return m_transform;
 }
 
 void CameraComponent::SelectPickedGameObject()
 {
     if (!App::GetInstance().scene->GetOctree()) return;
 
-    transform = static_cast<TransformComponent*>(owner->GetComponent(ComponentType::TRANSFORM));
+    m_transform = static_cast<TransformComponent*>(m_owner->GetComponent(ComponentType::TRANSFORM));
 
-    if (transform == nullptr) return;
+    if (m_transform == nullptr) return;
 
     ImVec2 mouse = ImGui::GetMousePos();
-    float x = mouse.x - App::GetInstance().render->sceneMousePos.x;
-    float y = mouse.y - App::GetInstance().render->sceneMousePos.y;
+    float x = mouse.x - App::GetInstance().render->m_sceneMousePos.x;
+    float y = mouse.y - App::GetInstance().render->m_sceneMousePos.y;
 
-    if (x < 0.0f || y < 0.0f || x >= App::GetInstance().render->sceneWindowSize.x || y >= App::GetInstance().render->sceneWindowSize.y) return;
+    if (x < 0.0f || y < 0.0f || x >= App::GetInstance().render->m_sceneWindowSize.x || y >= App::GetInstance().render->m_sceneWindowSize.y) return;
 
-    float sceneSpaceX = (2.f * x) / App::GetInstance().render->sceneWindowSize.x - 1.f;
-    float sceneSpaceY = 1.f - (2.f * y) / App::GetInstance().render->sceneWindowSize.y;
+    float sceneSpaceX = (2.f * x) / App::GetInstance().render->m_sceneWindowSize.x - 1.f;
+    float sceneSpaceY = 1.f - (2.f * y) / App::GetInstance().render->m_sceneWindowSize.y;
 
-    glm::mat4 invProjection = glm::inverse(projectionMatrix);
-    glm::mat4 invView = glm::inverse(viewMatrix);
+    glm::mat4 invProjection = glm::inverse(m_projectionMatrix);
+    glm::mat4 invView = glm::inverse(m_viewMatrix);
 
     glm::vec4 clipPosition(sceneSpaceX, sceneSpaceY, -1.0f, 1.0f);
 
@@ -62,7 +62,7 @@ void CameraComponent::SelectPickedGameObject()
 
     glm::vec3 worldDirection = glm::normalize(glm::vec3(invView * glm::vec4(viewDirection, 0.0f)));
 
-    GameObject* pickedGO = App::GetInstance().scene->GetOctree()->GetClickedGameObject(transform->position, worldDirection);
+    GameObject* pickedGO = App::GetInstance().scene->GetOctree()->GetClickedGameObject(m_transform->m_position, worldDirection);
     if (pickedGO) {
         App::GetInstance().scene->SetSelectedGameObject(pickedGO);
     }

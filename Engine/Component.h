@@ -14,7 +14,7 @@ enum class ComponentType{
 class Component {
 public:
 	Component() {  }
-	Component(GameObject* owner) { this->owner = owner; }
+	Component(GameObject* owner) { this->m_owner = owner; }
 	~Component() {}
 
 	virtual void Enable() = 0;
@@ -23,7 +23,7 @@ public:
 
 	virtual void CleanUp() = 0;
 
-	ComponentType type = ComponentType::NONE;
-	bool active = true;
-	GameObject* owner = nullptr;
+	ComponentType m_type = ComponentType::NONE;
+	bool m_active = true;
+	GameObject* m_owner = nullptr;
 };

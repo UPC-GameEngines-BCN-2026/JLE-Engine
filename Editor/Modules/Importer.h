@@ -1,15 +1,17 @@
 #pragma once
 #include "../../Engine/Module.h"
 class Mesh;
-class Importer : public Module {
-public:
-	Importer();
+namespace Editor {
+	class Importer : public Module {
+	public:
+		Importer();
 
-	~Importer();
+		~Importer();
 
-	bool Awake();
+		bool Awake();
 
-	void ImportMeshToCustomFile(const Mesh& mesh, std::string name = "mesh");
-private:
+		void ImportMeshToCustomFile(const Mesh& mesh, std::string name = "mesh");
+	private:
 
-};
+	};
+}

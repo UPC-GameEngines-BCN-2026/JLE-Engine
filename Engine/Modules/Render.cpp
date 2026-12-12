@@ -30,21 +30,21 @@
 //Grid
 #include "../Grid/Grid.h"
 
-Render::Render() : Module() {
-	name = "render";
+Engine::Render::Render() : Module() {
+	m_name = "render";
 }
 
-Render::~Render() {
+Engine::Render::~Render() {
 
 }
 
-bool Render::Awake() {
-	SDL_Window* window = App::GetInstance().windows->window;
+bool Engine::Render::Awake() {
+	SDL_Window* window = App::GetInstance().windows->m_window;
 	// OpenGL is context based and thread local
 		// Link OpenGL context to SDL, after this you can load OpenGL functions and start rendering
 		// Multi-threading -> Define multiple context and make them current
-	glContext = SDL_GL_CreateContext(window);
-	if (!glContext)
+	m_glContext = SDL_GL_CreateContext(window);
+	if (!m_glContext)
 	{
         LOG("render glcontext failed");
 		SDL_DestroyWindow(window);
@@ -57,44 +57,44 @@ bool Render::Awake() {
     return true;
 }
 
-bool Render::Start() {
-    renderSettings = FileReader::GetRenderSettings();
-    glViewport(0, 0, renderSettings.windowsSizeX, renderSettings.windowsSizeY);
+bool Engine::Render::Start() {
+    m_renderSettings = FileReader::GetRenderSettings();
+    glViewport(0, 0, m_renderSettings.windowsSizeX, m_renderSettings.windowsSizeY);
 
     //set current program
-    shaderProgram = App::GetInstance().shaderManager->GetCurrentProgram().program;
+    m_shaderProgram = App::GetInstance().shaderManager->GetCurrentProgram().program;
 
     // Create ModelViewProjection matrix
-    modelViewProjLocation = glGetUniformLocation(shaderProgram, "modelViewProj");
-    isOutlineLocation = glGetUniformLocation(shaderProgram, "isOutline");
+    m_modelViewProjLocation = glGetUniformLocation(m_shaderProgram, "modelViewProj");
+    m_isOutlineLocation = glGetUniformLocation(m_shaderProgram, "isOutline");
 
     // Rotate the cube over time
     SDL_GetCurrentTime(&App::GetInstance().prevTime);
 
-    CreateFBO(App::GetInstance().windows->SCREEN_WIDTH, App::GetInstance().windows->SCREEN_HEIGHT, frameBufferObject);
-    sceneWindowSize.x = App::GetInstance().windows->SCREEN_WIDTH;
-    sceneWindowSize.y = App::GetInstance().windows->SCREEN_HEIGHT;
+    CreateFBO(App::GetInstance().windows->m_SCREEN_WIDTH, App::GetInstance().windows->m_SCREEN_HEIGHT, m_frameBufferObject);
+    m_sceneWindowSize.x = App::GetInstance().windows->m_SCREEN_WIDTH;
+    m_sceneWindowSize.y = App::GetInstance().windows->m_SCREEN_HEIGHT;
 
-    projectionMatrix = glm::perspective(glm::radians(FOV), static_cast<float>(App::GetInstance().windows->SCREEN_WIDTH) / static_cast<float>(App::GetInstance().windows->SCREEN_HEIGHT), NEAR_PLANE, FAR_PLANE);
+    m_projectionMatrix = glm::perspective(glm::radians(m_FOV), static_cast<float>(App::GetInstance().windows->m_SCREEN_WIDTH) / static_cast<float>(App::GetInstance().windows->m_SCREEN_HEIGHT), m_NEAR_PLANE, m_FAR_PLANE);
 
-    grid = std::make_unique<Grid>();
-    debugDraw = new DebugDraw();
-    frustrum = new FrustrumCulling();
+    m_grid = std::make_unique<Grid>();
+    m_debugDraw = new DebugDraw();
+    m_frustrum = new FrustrumCulling();
 
     return true;
 }
 
-bool Render::Update() {
+bool Engine::Render::Update() {
     // UPDATE
     Camera& camera = *App::GetInstance().camera;
     CameraComponent* activeCamera = camera.GetActiveCamera();
 
-    direction = camera.direction;
-    viewMatrix = activeCamera->viewMatrix;
-	projectionMatrix = activeCamera->projectionMatrix;
+    m_direction = camera.m_direction;
+    m_viewMatrix = activeCamera->m_viewMatrix;
+	m_projectionMatrix = activeCamera->m_projectionMatrix;
     // Model Matrix
-    modelMatrix = camera.modelMatrix;
-    glm::mat4 modelViewProj = projectionMatrix * viewMatrix * modelMatrix;
+    m_modelMatrix = camera.m_modelMatrix;
+    glm::mat4 modelViewProj = m_projectionMatrix * m_viewMatrix * m_modelMatrix;
     
     // Clear screen color
     glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
@@ -103,17 +103,17 @@ bool Render::Update() {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
     // RENDER TO TEXTURE
-    if (shouldRefreshSceneWindow)
+    if (m_shouldRefreshSceneWindow)
     {
-        CreateFBO(sceneWindowSize.x, sceneWindowSize.y, frameBufferObject);
-        shouldRefreshSceneWindow = false;
+        CreateFBO(m_sceneWindowSize.x, m_sceneWindowSize.y, m_frameBufferObject);
+        m_shouldRefreshSceneWindow = false;
     }
 
-    glBindFramebuffer(GL_FRAMEBUFFER, frameBufferObject.FBO_ID);
+    glBindFramebuffer(GL_FRAMEBUFFER, m_frameBufferObject.FBO_ID);
     GLenum drawBuffers[] = { GL_COLOR_ATTACHMENT0 };
     glDrawBuffers(1, drawBuffers);
 
-    glViewport(0, 0, sceneWindowSize.x, sceneWindowSize.y);
+    glViewport(0, 0, m_sceneWindowSize.x, m_sceneWindowSize.y);
 
     // Enable depth test
     glEnable(GL_DEPTH_TEST);
@@ -128,26 +128,26 @@ bool Render::Update() {
     glStencilMask(0xFF);
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);
 
-    glUseProgram(shaderProgram);
+    glUseProgram(m_shaderProgram);
 
-    if (seeEdges) {
+    if (m_seeEdges) {
         glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
     }
 
     glStencilFunc(GL_ALWAYS, 1, 0xFF);
     glStencilOp(GL_KEEP, GL_REPLACE, GL_REPLACE);
     glStencilMask(0x00);
-    glUniform1f(isOutlineLocation, 0.0f);
+    glUniform1f(m_isOutlineLocation, 0.0f);
     
     //grids matrix
     glm::mat4 gridModel = glm::mat4(1.0f);
-    glm::mat4 gridMVP = projectionMatrix * viewMatrix * gridModel;
+    glm::mat4 gridMVP = m_projectionMatrix * m_viewMatrix * gridModel;
 
-    glUniformMatrix4fv(modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(gridMVP));
+    glUniformMatrix4fv(m_modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(gridMVP));
 
     //draw grid
     glStencilMask(0x00);
-    grid->Render();
+    m_grid->Render();
 
     for (auto gameObject : frustrum->GetRenderableGameObjects()) {
         auto* transformComponent = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
@@ -159,19 +159,19 @@ bool Render::Update() {
         glUseProgram(program);
         glUniform1f(glGetUniformLocation(program, "isOutline"), 0.0f);
 
-        glm::mat4 mvp = projectionMatrix * viewMatrix * transformComponent->modelMat;
-        glUniformMatrix4fv(modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(mvp));
+        glm::mat4 mvp = m_projectionMatrix * m_viewMatrix * transformComponent->m_modelMat;
+        glUniformMatrix4fv(m_modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(mvp));
 
         glActiveTexture(GL_TEXTURE0);
         if (materialComponent) {
-            glBindTexture(GL_TEXTURE_2D, materialComponent->id);
+            glBindTexture(GL_TEXTURE_2D, materialComponent->m_id);
         }
         else {
             glBindTexture(GL_TEXTURE_2D, 0);
         }
 
         //Render GameObject---
-        glBindVertexArray(meshComponent->mesh.m_VAO);
+        glBindVertexArray(meshComponent->m_mesh.m_VAO);
 
         if (materialComponent && materialComponent->m_Texture) {
             materialComponent->m_Texture->Bind(GL_TEXTURE0);
@@ -180,14 +180,14 @@ bool Render::Update() {
         bool isSelected = gameObject == App::GetInstance().scene->GetSelectedGameObject();
 
         glStencilMask(isSelected ? 0xFF : 0x00);
-        glDrawElements(GL_TRIANGLES, meshComponent->mesh.m_Indices.size(), GL_UNSIGNED_INT, nullptr);
+        glDrawElements(GL_TRIANGLES, meshComponent->m_mesh.m_Indices.size(), GL_UNSIGNED_INT, nullptr);
         glStencilMask(0x00);
 
         glBindVertexArray(0);
-        if (meshComponent->showFaceNormals) {
+        if (meshComponent->m_showFaceNormals) {
             gameObject->RenderNormalsPerTriangle();
         }
-        if (meshComponent->showVertexNormals) {
+        if (meshComponent->m_showVertexNormals) {
             gameObject->RenderVertexNormals();
         }
 
@@ -201,22 +201,22 @@ bool Render::Update() {
         auto* meshComponent = static_cast<MeshComponent*>(selected->GetComponent(ComponentType::MESH));
 
         if (transformComponent && materialComponent && meshComponent) {
-            glm::mat4 model = transformComponent->modelMat;
+            glm::mat4 model = transformComponent->m_modelMat;
             model = glm::translate(model, meshComponent->GetCenter());
             model = glm::scale(model, glm::vec3(1.1f));
             model = glm::translate(model, -meshComponent->GetCenter());
-            glm::mat4 outlineMVP = projectionMatrix * viewMatrix * model;
+            glm::mat4 outlineMVP = m_projectionMatrix * m_viewMatrix * model;
 
             GLuint program = materialComponent->GetShaderProgram().program;
             glUseProgram(program);
-            glUniformMatrix4fv(modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(outlineMVP));
+            glUniformMatrix4fv(m_modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(outlineMVP));
             glUniform1f(glGetUniformLocation(program, "isOutline"), 1.0f);
 
             glStencilFunc(GL_NOTEQUAL, 1, 0xFF);
             glDisable(GL_DEPTH_TEST);
 
-            glBindVertexArray(meshComponent->mesh.m_VAO);
-            glDrawElements(GL_TRIANGLES, meshComponent->mesh.m_Indices.size(), GL_UNSIGNED_INT, nullptr);
+            glBindVertexArray(meshComponent->m_mesh.m_VAO);
+            glDrawElements(GL_TRIANGLES, meshComponent->m_mesh.m_Indices.size(), GL_UNSIGNED_INT, nullptr);
             glBindVertexArray(0);
 
             glUniform1f(glGetUniformLocation(program, "isOutline"), 0.0f);
@@ -225,7 +225,7 @@ bool Render::Update() {
         }
     }
 
-    debugDraw->RenderDebug(App::GetInstance().shaderManager->GetCurrentProgram().program, projectionMatrix * viewMatrix); //render Octree's node's aabbs, G.Os aabbs and camera frustrum
+    m_debugDraw->RenderDebug(App::GetInstance().shaderManager->GetCurrentProgram().program, projectionMatrix * viewMatrix); //render Octree's node's aabbs, G.Os aabbs and camera frustrum
 
     // Unbind frame buffer, back to default
     glStencilMask(0x00);
@@ -234,24 +234,24 @@ bool Render::Update() {
     return true;
 }
 
-bool Render::CleanUp() {
+bool Engine::Render::CleanUp() {
 
     // Delete VAO, VBO and shader program
-    glDeleteVertexArrays(1, &VAO);
-    glDeleteBuffers(1, &VBO);
-    glDeleteBuffers(1, &EBO);
-    glDeleteProgram(shaderProgram);
+    glDeleteVertexArrays(1, &m_VAO);
+    glDeleteBuffers(1, &m_VBO);
+    glDeleteBuffers(1, &m_EBO);
+    glDeleteProgram(m_shaderProgram);
 
-    SDL_GL_DestroyContext(glContext);
+    SDL_GL_DestroyContext(m_glContext);
     SDL_Quit();
 
-    grid.release();
-    delete debugDraw;
+    m_grid.release();
+    delete m_debugDraw;
     
     return true;
 }
 
-void Render::CreateFBO(int width, int height, FrameBufferObject& frameBufferObject)
+void Engine::Render::CreateFBO(int width, int height, FrameBufferObject& frameBufferObject)
 {
     /// Generate Frame buffer textures if not done earlier
     if (frameBufferObject.FBO_ID == 0)
@@ -285,29 +285,29 @@ void Render::CreateFBO(int width, int height, FrameBufferObject& frameBufferObje
     glBindRenderbuffer(GL_RENDERBUFFER, 0);
 }
 
-MeshComponent Render::CreateMesh(float* vertices, Uint32 vertexBytes, int* indices, GLsizei indexCount)
+MeshComponent Engine::Render::CreateMesh(float* vertices, Uint32 vertexBytes, int* indices, GLsizei indexCount)
 {
     MeshComponent meshComponent;
-    meshComponent.n_index = indexCount;
+    meshComponent.m_index = indexCount;
 
-    glGenVertexArrays(1, &meshComponent.mesh.m_VAO);
+    glGenVertexArrays(1, &meshComponent.m_mesh.m_VAO);
 
-    glGenBuffers(1, &meshComponent.mesh.m_VBO);
+    glGenBuffers(1, &meshComponent.m_mesh.m_VBO);
 
-    glGenBuffers(1, &meshComponent.mesh.m_EBO);
+    glGenBuffers(1, &meshComponent.m_mesh.m_EBO);
 
     // Bind VAO and VBO
-    glBindVertexArray(meshComponent.mesh.m_VAO);
+    glBindVertexArray(meshComponent.m_mesh.m_VAO);
 
     // Link GL_ARRAY_BUFFER to vertices data
-    glBindBuffer(GL_ARRAY_BUFFER, meshComponent.mesh.m_VBO);
+    glBindBuffer(GL_ARRAY_BUFFER, meshComponent.m_mesh.m_VBO);
     //glBufferData(GL_ARRAY_BUFFER, sizeof(cubeVertices), cubeVertices, GL_STATIC_DRAW);
         
     glBufferData(GL_ARRAY_BUFFER, vertexBytes, vertices, GL_STATIC_DRAW);
 
 
     // Link GL_ELEMENT_ARRAY_BUFFER to indices data
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, meshComponent.mesh.m_EBO);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, meshComponent.m_mesh.m_EBO);
     //glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(cubeIndices), cubeIndices, GL_STATIC_DRAW);
 
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, indexCount * sizeof(int), indices, GL_STATIC_DRAW);

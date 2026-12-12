@@ -6,32 +6,32 @@
 #include <fstream>
 #include <sstream>
 
-bool ShaderManager::Awake()
+bool Engine::ShaderManager::Awake()
 {
 	return true;
 }
 
-bool ShaderManager::Start() {
+bool Engine::ShaderManager::Start() {
 	std::string name = "default"; //Important: this will be used for files (creating and getting)
 	GLuint program;
-	defaultShaderProgram = ShaderProgram(name, program, { CreateShaderObject(GL_VERTEX_SHADER, "vertexShaderSource.vert"), CreateShaderObject(GL_FRAGMENT_SHADER, "fragShaderSource.frag") });
-	shaderPrograms.emplace_back(&defaultShaderProgram);
+	m_defaultShaderProgram = ShaderProgram(name, program, { CreateShaderObject(GL_VERTEX_SHADER, "vertexShaderSource.vert"), CreateShaderObject(GL_FRAGMENT_SHADER, "fragShaderSource.frag") });
+	m_shaderPrograms.emplace_back(&m_defaultShaderProgram);
 
 	InitShaderPrograms();
-	currentProgram = defaultShaderProgram;
+	m_currentProgram = m_defaultShaderProgram;
 	return true;
 }
 
-void ShaderManager::InitShaderPrograms()
+void Engine::ShaderManager::InitShaderPrograms()
 {
-	for (ShaderProgram* shaderProgram : shaderPrograms) {
+	for (ShaderProgram* shaderProgram : m_shaderPrograms) {
 		CreateShaderProgram(*shaderProgram);
 	}
 }
 
-ShaderObject ShaderManager::CreateShaderObject(GLenum shaderType, const std::string& shaderFileName)
+ShaderObject Engine::ShaderManager::CreateShaderObject(GLenum shaderType, const std::string& shaderFileName)
 {
-	std::string codePath = shadersPath + "ShadersCode/" + shaderFileName;
+	std::string codePath = m_shadersPath + "ShadersCode/" + shaderFileName;
 	std::filesystem::path shaderPath = codePath.c_str();
 
 	std::string shaderSourceStr = GetShaderSource(shaderFileName);
@@ -55,7 +55,7 @@ ShaderObject ShaderManager::CreateShaderObject(GLenum shaderType, const std::str
 	return shaderObject;
 }
 
-void ShaderManager::CreateShaderProgram(ShaderProgram& shaderProgram)
+void Engine::ShaderManager::CreateShaderProgram(ShaderProgram& shaderProgram)
 {
 	shaderProgram.program = glCreateProgram();
 
@@ -84,9 +84,9 @@ void ShaderManager::CreateShaderProgram(ShaderProgram& shaderProgram)
 	SaveBinaryProgram(shaderProgram.program, shaderProgram.name);
 }
 
-bool ShaderManager::AttachBinaryProgram(GLuint& program, const std::string& binaryFilePath)
+bool Engine::ShaderManager::AttachBinaryProgram(GLuint& program, const std::string& binaryFilePath)
 {
-	std::string binaryPath = shadersPath + "ProgramBinaries/" + binaryFilePath;
+	std::string binaryPath = m_shadersPath + "ProgramBinaries/" + binaryFilePath;
 	std::filesystem::path path = binaryPath.c_str();
 
 	std::ifstream binaryFile(path, std::ios::binary);
@@ -115,7 +115,7 @@ bool ShaderManager::AttachBinaryProgram(GLuint& program, const std::string& bina
 	return false;
 }
 
-void ShaderManager::SaveBinaryProgram(GLuint& program, const std::string& fileName)
+void Engine::ShaderManager::SaveBinaryProgram(GLuint& program, const std::string& fileName)
 {
 	GLsizei binarySize;
 	glGetProgramiv(program, GL_PROGRAM_BINARY_LENGTH, &binarySize);
@@ -129,7 +129,7 @@ void ShaderManager::SaveBinaryProgram(GLuint& program, const std::string& fileNa
 	std::vector<char> binaryShader(binarySize);
 	glGetProgramBinary(program, binarySize, &binaryLength, &binaryFormat, binaryShader.data());
 	
-	std::string binaryPath = shadersPath + "ProgramBinaries/" + fileName;
+	std::string binaryPath = m_shadersPath + "ProgramBinaries/" + fileName;
 	std::ofstream binaryFile(binaryPath, std::ios::binary);
 	if (!binaryFile.is_open()) {
 		LOG("Binary file could not be saved with path: %s", binaryPath.c_str());
@@ -140,9 +140,9 @@ void ShaderManager::SaveBinaryProgram(GLuint& program, const std::string& fileNa
 	binaryFile.close();
 }
 
-std::string ShaderManager::GetShaderSource(const std::string& fileName)
+std::string Engine::ShaderManager::GetShaderSource(const std::string& fileName)
 {
-	std::string sourcePath = shadersPath + "ShadersCode/" + fileName;
+	std::string sourcePath = m_shadersPath + "ShadersCode/" + fileName;
 	std::filesystem::path path = sourcePath.c_str();
 
 	std::ifstream shaderCode(path);
