@@ -33,6 +33,18 @@ void DebugDraw::AddAABB(const AABB& aabb, const OwnerAABB& ownerType) {
 	}
 }
 
+void DebugDraw::AddFrustrum(const std::vector<glm::vec3>& vertex)
+{
+	unsigned int edges[12][2] = {
+			{0,1},{0,2},{0,3},{1,4},{1,6},{2,4},
+			{2,5},{3,5},{3,6},{4,7},{5,7},{6,7}
+	};
+	for (const auto& edge : edges) {
+		m_FrustrumVertices.emplace_back(vertex[edge[0]]);
+		m_FrustrumVertices.emplace_back(vertex[edge[1]]);
+	}
+}
+
 void DebugDraw::Init() {
 	glGenVertexArrays(1, &m_VAO);
 	glGenBuffers(1, &m_VBO);
@@ -63,8 +75,14 @@ void DebugDraw::RenderDebug(const GLuint& program, const glm::mat4& modelViewPro
 	glLineWidth(2);
 	glDrawArrays(GL_LINES, 0, (GLsizei)m_NodesAABBVertices.size());
 
+	glBufferData(GL_ARRAY_BUFFER, m_FrustrumVertices.size() * sizeof(glm::vec3), m_FrustrumVertices.data(), GL_STATIC_DRAW);
+	glUniform3f(glGetUniformLocation(program, "uDebugColor"), 1.f, 0.f, 0.f); //Frustrum -> red
+
+	glDrawArrays(GL_LINES, 0, (GLsizei)m_FrustrumVertices.size());
+
 	glUniform1i(glGetUniformLocation(program, "uDebugDraw"), 0);
 	glBindVertexArray(0);
 	m_GameObjectsAABBVertices.clear();
 	m_NodesAABBVertices.clear();
+	m_FrustrumVertices.clear();
 }

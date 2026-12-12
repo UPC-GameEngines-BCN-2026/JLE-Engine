@@ -5,7 +5,8 @@
 
 #include <vector>
 
-struct AABB {
+class AABB {
+public:
 	glm::vec3 m_vec; // components > 0
 	glm::vec3 m_p;
 

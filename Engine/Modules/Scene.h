@@ -8,6 +8,7 @@
 class GameObject;
 class Primitive;
 class TransformComponent;
+class CameraComponent;
 
 namespace Engine {
 	class Octree;
@@ -39,7 +40,7 @@ namespace Engine {
 		void ResetOctree();
 	private:
 		friend void TransformAABB(const AABB& local, const glm::mat4& model, glm::vec3& outMin, glm::vec3& outMax);
-		
+
 	private:
 		std::unique_ptr<GameObject> m_rootGameObject;
 		std::vector<std::unique_ptr<GameObject>> m_gameObjects;

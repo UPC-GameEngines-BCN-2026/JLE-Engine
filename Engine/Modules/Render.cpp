@@ -79,6 +79,7 @@ bool Engine::Render::Start() {
 
     m_grid = std::make_unique<Grid>();
     m_debugDraw = new DebugDraw();
+    m_frustrum = new FrustrumCulling();
 
     return true;
 }
@@ -148,7 +149,7 @@ bool Engine::Render::Update() {
     glStencilMask(0x00);
     m_grid->Render();
 
-    for (auto gameObject : App::GetInstance().scene->GetGameObjects()) {
+    for (auto gameObject : m_frustrum->GetRenderableGameObjects()) {
         auto* transformComponent = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
         auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH));
         auto* materialComponent = static_cast<MaterialComponent*>(gameObject->GetComponent(ComponentType::MATERIAL));
@@ -224,7 +225,7 @@ bool Engine::Render::Update() {
         }
     }
 
-    m_debugDraw->RenderDebug(App::GetInstance().shaderManager->GetCurrentProgram().program, m_projectionMatrix * m_viewMatrix);
+    m_debugDraw->RenderDebug(App::GetInstance().shaderManager->GetCurrentProgram().program, m_projectionMatrix * m_viewMatrix); //render Octree's node's aabbs, G.Os aabbs and camera frustrum
 
     // Unbind frame buffer, back to default
     glStencilMask(0x00);

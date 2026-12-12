@@ -30,6 +30,8 @@
 //DebugDraw
 #include "../DebugDraw/DebugDraw.h"
 
+#include "../Frustrum Culling/FrustrumCulling.h"
+
 class MeshComponent;
 class Grid;
 class DebugDraw;
@@ -136,5 +138,6 @@ namespace Engine {
 
         std::unique_ptr<Grid> m_grid = nullptr;
         DebugDraw* m_debugDraw;
+        FrustrumCulling* m_frustrum;
     };
 }
