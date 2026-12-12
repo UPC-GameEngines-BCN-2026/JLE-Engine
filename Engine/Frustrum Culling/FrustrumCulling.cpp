@@ -8,7 +8,7 @@
 #include "../Components/CameraComponent.h"
 #include "../GameObject.h"
 
-std::vector<GameObject*> FrustrumCulling::GetRenderableGameObjects()
+std::vector<GameObject*> Engine::FrustrumCulling::GetRenderableGameObjects()
 {
 	UpdateFrustrum();
 	std::vector<GameObject*> gameObjects;
@@ -17,23 +17,23 @@ std::vector<GameObject*> FrustrumCulling::GetRenderableGameObjects()
 	return gameObjects;
 }
 
-void FrustrumCulling::UpdateFrustrum()
+void Engine::FrustrumCulling::UpdateFrustrum()
 {
 	CameraComponent* activeCamera = App::GetInstance().camera->GetActiveCamera();
-	float n = activeCamera->nearPlane;
-	float f = activeCamera->farPlane;
+	float n = activeCamera->m_nearPlane;
+	float f = activeCamera->m_farPlane;
 	float z_pos[2] = { n, f };
-	glm::vec3 position = activeCamera->GetTransform()->position;
+	glm::vec3 position = activeCamera->GetTransform()->m_position;
 
-	float radYaw = glm::radians(activeCamera->yaw);
-	float radPitch = glm::radians(activeCamera->pitch);
+	float radYaw = glm::radians(activeCamera->m_yaw);
+	float radPitch = glm::radians(activeCamera->m_pitch);
 	glm::vec3 direction(cos(radYaw) * cos(radPitch), sin(radPitch), sin(radYaw) * cos(radPitch));
 
 	glm::vec3 rightVec = glm::normalize(glm::cross(direction, { 0, 1, 0 }));
 	glm::vec3 upVec = glm::cross(rightVec, direction);
 
-	float ratio = App::GetInstance().render->sceneWindowSize.y / App::GetInstance().render->sceneWindowSize.x;
-	float halfHeight = f * glm::radians(activeCamera->fov) / 2;
+	float ratio = App::GetInstance().render->m_sceneWindowSize.y / App::GetInstance().render->m_sceneWindowSize.x;
+	float halfHeight = f * glm::radians(activeCamera->m_fov) / 2;
 	float halfWidth = halfHeight * ratio;
 
 	m_vertices.clear();
@@ -81,7 +81,7 @@ void FrustrumCulling::UpdateFrustrum()
 	m_planes.emplace_back(plane);
 }
 
-BoxSideOfFrustrum FrustrumCulling::ContainsAABB(const AABB& aabb)
+Engine::BoxSideOfFrustrum Engine::FrustrumCulling::ContainsAABB(const AABB& aabb)
 {
 	std::vector<glm::vec3> vCorner = aabb.GetVertex();
 	int iTotalIn = 0;
@@ -105,7 +105,7 @@ BoxSideOfFrustrum FrustrumCulling::ContainsAABB(const AABB& aabb)
 	return(BoxSideOfFrustrum::INTERSECT);
 }
 
-VertexSideOfPlane FrustrumCulling::SideOfPlane(const glm::vec3& plane, const glm::vec3& vertex)
+Engine::VertexSideOfPlane Engine::FrustrumCulling::SideOfPlane(const glm::vec3& plane, const glm::vec3& vertex)
 {
 	float d = -glm::dot(plane, vertex);
 
@@ -113,6 +113,6 @@ VertexSideOfPlane FrustrumCulling::SideOfPlane(const glm::vec3& plane, const glm
 	return VertexSideOfPlane::INSIDE;
 }
 
-void FrustrumCulling::RenderDebug() {
+void Engine::FrustrumCulling::RenderDebug() {
 	App::GetInstance().render->GetDebugDraw()->AddFrustrum(m_vertices);
 }

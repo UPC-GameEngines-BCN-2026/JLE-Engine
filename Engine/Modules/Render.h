@@ -140,3 +140,4 @@ namespace Engine {
         DebugDraw* m_debugDraw;
         FrustrumCulling* m_frustrum;
     };
+}

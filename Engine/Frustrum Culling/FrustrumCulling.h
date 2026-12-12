@@ -8,30 +8,33 @@ class GameObject;
 
 class AABB;
 
-enum class BoxSideOfFrustrum {
-	INSIDE = 0,
-	INTERSECT = 1,
-	OUTSIDE = 2
-};
+namespace Engine {
 
-enum class VertexSideOfPlane {
-	INSIDE = 0,
-	OUTSIDE = 1,
-};
+	enum class BoxSideOfFrustrum {
+		INSIDE = 0,
+		INTERSECT = 1,
+		OUTSIDE = 2
+	};
 
-class FrustrumCulling {
-public:
-	FrustrumCulling() {}
-	~FrustrumCulling() {}
+	enum class VertexSideOfPlane {
+		INSIDE = 0,
+		OUTSIDE = 1,
+	};
 
-	BoxSideOfFrustrum ContainsAABB(const AABB& aabb);
-	VertexSideOfPlane SideOfPlane(const glm::vec3& plane, const glm::vec3& vertex);
-	std::vector<GameObject*> GetRenderableGameObjects();
+	class FrustrumCulling {
+	public:
+		FrustrumCulling() {}
+		~FrustrumCulling() {}
 
-	void RenderDebug();
+		BoxSideOfFrustrum ContainsAABB(const AABB& aabb);
+		VertexSideOfPlane SideOfPlane(const glm::vec3& plane, const glm::vec3& vertex);
+		std::vector<GameObject*> GetRenderableGameObjects();
 
-private:
-	std::vector<glm::vec3> m_planes;
-	std::vector<glm::vec3> m_vertices;
-	void UpdateFrustrum();
-};
+		void RenderDebug();
+
+	private:
+		std::vector<glm::vec3> m_planes;
+		std::vector<glm::vec3> m_vertices;
+		void UpdateFrustrum();
+	};
+}

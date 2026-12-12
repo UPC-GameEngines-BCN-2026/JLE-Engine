@@ -6,10 +6,9 @@
 
 #include "../Engine/GameObject.h"
 
-class FrustrumCulling;
-
 namespace Engine
 {
+	class FrustrumCulling;
 
 	class Octree
 	{
