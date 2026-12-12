@@ -3,6 +3,9 @@
 #include "Mesh.h"
 #include <iostream>
 #include <fstream>
+#include "Components/TransformComponent.h"
+#include "Components/MeshComponent.h"
+#include "Components/MaterialComponent.h"
 
 json FileReader::GetFile(const char* path) {
 	std::ifstream file(path);
@@ -153,14 +156,14 @@ Mesh FileReader::GetMeshFromCustomFile(const char* path) {
 }
 
 Texture* FileReader::GetTextureFromCustomFile(const char* path) {
-	Texture* texture = new Texture(path);
-	unsigned int width, height;
 	std::ifstream textureFile(path, std::ios::binary);
 	if (!textureFile.is_open())
 	{
 		LOG("Could not open texture file: " + std::string(path));
-		return texture;
+		return nullptr;
 	}
+	Texture* texture = new Texture(path);
+	unsigned int width, height;
 	textureFile.read((char*)(&texture->m_byteSize),sizeof(texture->m_byteSize));
 	textureFile.read((char*)(&width), sizeof(width));
 	textureFile.read((char*)(&height),sizeof(height));
@@ -176,17 +179,90 @@ Texture* FileReader::GetTextureFromCustomFile(const char* path) {
 
 	glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA8, width, height, 0, GL_RGBA, GL_UNSIGNED_BYTE, pixels.data());
 
-	glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
-
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR_MIPMAP_LINEAR);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
 	//UVs
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_REPEAT);
 	glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_REPEAT);
 
+	glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
+
 	glGenerateMipmap(GL_TEXTURE_2D);
 
 	glBindTexture(GL_TEXTURE_2D, 0);
 	LOG("Read from custom texture file: " + std::string(path));
 	return texture;
+}
+std::unique_ptr<GameObject> FileReader::GetGameObjectFromJsonFile(const std::filesystem::path& path) {
+	std::ifstream file(path);
+	if (!file.is_open()) {
+		LOG("Failed to open game object file: " + path.string());
+		return nullptr;
+	}
+	json data;
+	file >> data;
+	file.close();
+
+	return DeserializeGameObject(data, path.parent_path());
+}
+std::unique_ptr<GameObject> FileReader::DeserializeGameObject(const json& data, const std::filesystem::path& jsonDirectory) {
+	auto gameObject = std::make_unique<GameObject>(data.value("name", "GameObject"),data.value("id", ""));
+	gameObject->m_active = data.value("active", true);
+
+	if (data.contains("transform")) {
+		const auto& transformData = data["transform"];
+
+		auto* transform = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
+
+		if (!transform) {
+			gameObject->CreateComponents({ ComponentType::TRANSFORM });
+			transform = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
+		}
+		if (transform) {
+			const auto& position = transformData["position"];
+			const auto& rotation = transformData["rotation"];
+			const auto& scale = transformData["scale"];
+
+			transform->m_position = glm::vec3(position[0], position[1], position[2]);
+			transform->m_rotation = glm::vec3(rotation[0], rotation[1], rotation[2]);
+			transform->m_scale = glm::vec3(scale[0], scale[1], scale[2]);
+		}
+	}
+	if (data.contains("mesh")) {
+		std::filesystem::path meshPath = jsonDirectory / data["mesh"].get<std::string>();
+
+		gameObject->CreateComponents({ ComponentType::MESH });
+
+		auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH));
+
+		if (meshComponent) {
+			meshComponent->m_mesh = GetMeshFromCustomFile(meshPath.string().c_str());
+		}
+	}
+	if (data.contains("texture")) {
+		std::filesystem::path texturePath = jsonDirectory / data["texture"].get<std::string>();
+
+		gameObject->CreateComponents({ ComponentType::MATERIAL });
+
+		auto* materialComponent = static_cast<MaterialComponent*>(gameObject->GetComponent(ComponentType::MATERIAL));
+
+		if (materialComponent) {
+			materialComponent->m_Texture = GetTextureFromCustomFile(texturePath.string().c_str());
+			materialComponent->m_hasTexture = (materialComponent->m_Texture != nullptr);
+		}
+	}
+
+	if (data.contains("children") && data["children"].is_array()) {
+		for (const auto& childPathData : data["children"]) {
+			std::filesystem::path childPath = jsonDirectory / childPathData.get<std::string>();
+
+			auto child = GetGameObjectFromJsonFile(childPath);
+
+			if (child) {
+				gameObject->AddChild(std::move(child));
+			}
+		}
+	}
+
+	return gameObject;
 }

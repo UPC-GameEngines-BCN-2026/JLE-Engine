@@ -6,10 +6,19 @@
 #include <il.h>
 #include <cstdint>
 #include <vector>
+#include <nlohmann/json.hpp>
+#include <filesystem>
 #include "../../Engine/Mesh.h"
 #include "../../Engine/GameObject.h"
+#include "../../Engine/Components/MaterialComponent.h"
+#include "../../Engine/Components/MeshComponent.h"
+#include "../../Engine/Components/TransformComponent.h"
 
 #define TAB '\t'
+
+using json = nlohmann::json;
+//using fs = std::filesystem;
+
 Editor::Importer::Importer() {
 
 }
@@ -17,8 +26,7 @@ Editor::Importer::~Importer() {
 
 }
 
-void Editor::Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::string name) {
-	std::string path = "Library/" + name + ".jleMesh";
+void Editor::Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::string& path) {
 	std::ofstream meshFile(path, std::ios::binary);
 
     unsigned int vertexCount = mesh.m_Positions.size();
@@ -68,9 +76,9 @@ void Editor::Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::strin
         meshFile.write((const char*)(&mesh.m_vertexNormals[a].z), sizeof(mesh.m_vertexNormals[a].z));
     }
 	meshFile.close();
-	LOG("Imported to custom mesh file: " + name);
+	LOG("Imported to custom mesh file: " + path);
 }
-void Editor::Importer::ImportTextureToCustomFile(const std::string& fileName, std::string name) {
+void Editor::Importer::ImportTextureToCustomFile(const std::string& fileName, const std::string& path) {
     //Load the image here, Texture class DOESNT store the pixel data
     ILuint imageID;
     ilGenImages(1, &imageID);
@@ -80,8 +88,8 @@ void Editor::Importer::ImportTextureToCustomFile(const std::string& fileName, st
         ilDeleteImages(1, &imageID);
         return;
     }
-    size_t byteSize = ilGetInteger(IL_IMAGE_SIZE_OF_DATA);
     ilConvertImage(IL_RGBA, IL_UNSIGNED_BYTE);
+    size_t byteSize = ilGetInteger(IL_IMAGE_SIZE_OF_DATA);
     const unsigned int width = ilGetInteger(IL_IMAGE_WIDTH);
     const unsigned int height = ilGetInteger(IL_IMAGE_HEIGHT);
     const ILubyte* pixels = ilGetData();
@@ -89,7 +97,6 @@ void Editor::Importer::ImportTextureToCustomFile(const std::string& fileName, st
     const unsigned long long dataSize = width * height * channels; //all pixels
 
     //import to custom file
-    std::string path = "Library/" + name + ".jleTexture";
     std::ofstream textureFile(path, std::ios::binary);
 
     textureFile.write((const char*)(&byteSize), sizeof(byteSize));
@@ -100,19 +107,117 @@ void Editor::Importer::ImportTextureToCustomFile(const std::string& fileName, st
 
     textureFile.close();
     ilDeleteImages(1, &imageID);
-    LOG("Imported to custom texture file: " + name);
+    LOG("Imported to custom texture file: " + path);
 }
+void Editor::Importer::ImportModelToJsonFile(GameObject& gameObject, std::string name) {
+    std::filesystem::path modelDirectory = "Library/" + name;
+    std::string path = (modelDirectory / (name + ".jleModel")).string();
+    
+    std::filesystem::path assetDirectory = modelDirectory / "Assets";
+    std::filesystem::path objectDirectory = modelDirectory / "Children";
 
-void Editor::Importer::ImportModelToCustomFile(const GameObject& gameObject, std::string name) {
-    std::string path = "Library/" + name + ".jleModel";
+    std::filesystem::create_directories(assetDirectory / "Meshes");
+    std::filesystem::create_directories(assetDirectory / "Textures");
+    std::filesystem::create_directories(objectDirectory);
+
+    json file = SerializeGameObject(gameObject, modelDirectory / (name + ".jleModel"), assetDirectory, objectDirectory);
+
     std::ofstream modelFile(path);
 
+    if (!modelFile.is_open()) {
+        LOG("Failed to create model file: " + path);
+        return;
+    }
+
+    modelFile << file.dump(4);
     modelFile.close();
+
     LOG("Imported to custom model file: " + name);
 }
 
-void Editor::Importer::ImportSceneToCustomFile(std::string name) {
-    std::string path = "Library/" + name + ".jleModel";
+json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::filesystem::path& jsonPath, const std::filesystem::path& assetDirectory, const std::filesystem::path& objectDirectory) {
+    json data;
 
-    LOG("Imported to custom scene file: " + name);
+    data["version"] = 1;
+    data["name"] = gameObject.m_name;
+    data["id"] = gameObject.GetID();
+
+    auto* transform = static_cast<TransformComponent*>(gameObject.GetComponent(ComponentType::TRANSFORM));
+
+    if (transform) {
+        data["transform"] = {
+            { "position",{
+                transform->m_position.x,
+                transform->m_position.y,
+                transform->m_position.z
+            } },
+            { "rotation",{
+                transform->m_rotation.x,
+                transform->m_rotation.y,
+                transform->m_rotation.z
+            } },
+            { "scale",{
+                transform->m_scale.x,
+                transform->m_scale.y,
+                transform->m_scale.z
+            } }
+        };
+    }
+
+    auto* meshComponent = static_cast<MeshComponent*>(gameObject.GetComponent(ComponentType::MESH));
+
+    if (meshComponent) {
+        std::string meshFileName = gameObject.GetID() + ".jleMesh";
+
+        std::filesystem::path meshPath = assetDirectory / "Meshes" / meshFileName;
+
+        ImportMeshToCustomFile(meshComponent->m_mesh, meshPath.string());
+
+        data["mesh"] = std::filesystem::relative(meshPath, jsonPath.parent_path()).generic_string();
+    }
+
+    auto* materialComponent = static_cast<MaterialComponent*>(gameObject.GetComponent(ComponentType::MATERIAL));
+
+    if (materialComponent && materialComponent->m_hasTexture && materialComponent->m_Texture) {
+        std::string textureFileName = gameObject.GetID() + ".jleTexture";
+
+        std::filesystem::path texturePath = assetDirectory / "Textures" / textureFileName;
+
+        ImportTextureToCustomFile(materialComponent->m_Texture->m_fileName, texturePath.string());
+
+        data["texture"] = std::filesystem::relative(texturePath, jsonPath.parent_path()).generic_string();
+    }
+
+    data["active"] = gameObject.m_active;
+    data["children"] = json::array();
+
+    for (const auto& child : gameObject.GetChildren()) {
+        if (child) {
+            std::filesystem::path childDirectory = objectDirectory / child->GetID();
+
+            std::filesystem::path childAssetDirectory = childDirectory / "Assets";
+            std::filesystem::path childObjectDirectory = childDirectory / "Children";
+
+            std::filesystem::create_directories(childAssetDirectory / "Meshes");
+            std::filesystem::create_directories(childAssetDirectory / "Textures");
+            std::filesystem::create_directories(childObjectDirectory);
+
+            std::filesystem::path childPath = childDirectory / (child->GetID() + ".jleModel");
+
+            json childData = SerializeGameObject(*child, childPath, childAssetDirectory, childObjectDirectory);
+
+            std::ofstream childFile(childPath);
+
+            if (!childFile.is_open()) {
+                LOG("Failed to create model file: " + childPath.string());
+                continue;
+            }
+
+            childFile << childData.dump(4);
+            childFile.close();
+            data["children"].push_back(std::filesystem::relative(childPath, jsonPath.parent_path()).generic_string());
+        }
+    }
+
+    return data;
 }

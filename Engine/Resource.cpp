@@ -4,7 +4,9 @@ Resource::Resource(std::string uuid, ResourceType type) {
 	m_uuid = uuid;
 	m_type = type;
 }
+Resource::~Resource() {
 
+}
 ResourceType Resource::GetType() const {
 	return m_type;
 }

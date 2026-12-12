@@ -1,7 +1,14 @@
 #pragma once
+#include <iostream>
+#include <fstream>
+#include <nlohmann/json.hpp>
+#include <filesystem>
 #include "../../Engine/Module.h"
 #include "../../Engine/GameObject.h"
 #include <string>
+
+using json = nlohmann::json;
+
 class Mesh;
 namespace Editor {
 	class Importer : public Engine::Module {
@@ -10,13 +17,13 @@ namespace Editor {
 
 		~Importer();
 
-		void ImportMeshToCustomFile(const Mesh& mesh, std::string name = "mesh");
+		void ImportMeshToCustomFile(const Mesh& mesh, const std::string& path);
 
-		void ImportTextureToCustomFile(const std::string& fileName, std::string name = "texture");
+		void ImportTextureToCustomFile(const std::string& fileName, const std::string& path);
 
-		void ImportModelToCustomFile(const GameObject& gameObject, std::string name = "gameObject");
+		void ImportModelToJsonFile(GameObject& gameObject, std::string name = "gameObject");
 
-		void ImportSceneToCustomFile(std::string name = "scene");
+		json SerializeGameObject(GameObject& gameObject, const std::filesystem::path& jsonPath, const std::filesystem::path& assetDirectory, const std::filesystem::path& objectDirectory);
 	private:
 
 	};
