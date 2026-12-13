@@ -128,7 +128,7 @@ bool Engine::Input::PreUpdate() {
 
     //Focus on selected object when F is pressed
     if (keyboard[SDL_SCANCODE_F]&& !(scene.GetSelectedGameObject() == nullptr) && m_isHoveringScene) {
-        transform->m_position = static_cast<TransformComponent*>(scene.GetSelectedGameObject()->GetComponent(ComponentType::TRANSFORM))->m_position;
+        transform->m_position = static_cast<TransformComponent*>(scene.GetSelectedGameObject()->GetComponent(ComponentType::TRANSFORM))->m_position - camera.m_direction * 10.0f;
     }
 
     return true;
