@@ -825,6 +825,9 @@ void Editor::EditorModule::ShowGameObjectHierarchy(GameObject* gameObject) {
         auto& camera = *App::GetInstance().camera;
         auto* cameraComponent = static_cast<CameraComponent*>(gameObject->GetComponent(ComponentType::CAMERA));
         auto* transform = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
+        if (transform != nullptr && cameraComponent != camera.GetActiveCamera()) {
+            camera.m_orbitCentre = transform->m_position;
+        }
     }
 
     if(ImGui::BeginPopupContextItem()) {
