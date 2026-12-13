@@ -19,66 +19,49 @@ std::vector<GameObject*> Engine::FrustrumCulling::GetRenderableGameObjects()
 
 void Engine::FrustrumCulling::UpdateFrustrum()
 {
-	CameraComponent* activeCamera = App::GetInstance().camera->GetActiveCamera();
-	float n = activeCamera->m_nearPlane;
-	float f = activeCamera->m_farPlane;
-	float z_pos[2] = { n, f };
-	glm::vec3 position = activeCamera->GetTransform()->m_position;
+	float z_pos[2] = { m_camera->m_nearPlane, m_camera->m_farPlane };
+	glm::vec3 position = m_camera->GetTransform()->m_position;
 
-	float radYaw = glm::radians(activeCamera->m_yaw);
-	float radPitch = glm::radians(activeCamera->m_pitch);
+	float radYaw = glm::radians(m_camera->m_yaw);
+	float radPitch = glm::radians(m_camera->m_pitch);
 	glm::vec3 direction(cos(radYaw) * cos(radPitch), sin(radPitch), sin(radYaw) * cos(radPitch));
 
 	glm::vec3 rightVec = glm::normalize(glm::cross(direction, { 0, 1, 0 }));
 	glm::vec3 upVec = glm::cross(rightVec, direction);
 
-	float ratio = App::GetInstance().render->m_sceneWindowSize.y / App::GetInstance().render->m_sceneWindowSize.x;
-	float halfHeight = f * glm::radians(activeCamera->m_fov) / 2;
-	float halfWidth = halfHeight * ratio;
+	float aspect = App::GetInstance().render->m_sceneWindowSize.x / App::GetInstance().render->m_sceneWindowSize.y;
+	float tanHalfFov = tan(glm::radians(m_camera->m_fov) * 0.5f);
 
 	m_vertices.clear();
 	for (size_t i = 0; i < 2; ++i) {
-		m_vertices.emplace_back(position + direction * z_pos[i] + upVec + rightVec);
-		m_vertices.emplace_back(position + direction * z_pos[i] + upVec - rightVec);
-		m_vertices.emplace_back(position + direction * z_pos[i] - upVec + rightVec);
-		m_vertices.emplace_back(position + direction * z_pos[i] - upVec - rightVec);
+		float halfHeight = z_pos[i] * tanHalfFov;   // grows with distance
+		float halfWidth = halfHeight * aspect;
+		glm::vec3 center = position + direction * z_pos[i];
+		glm::vec3 up = upVec * halfHeight;
+		glm::vec3 right = rightVec * halfWidth;
+
+		m_vertices.emplace_back(center + up + right);
+		m_vertices.emplace_back(center + up - right);
+		m_vertices.emplace_back(center - up + right);
+		m_vertices.emplace_back(center - up - right);
 	}
 
+	const int faces[6][3] = {
+		{0,1,2}, {4,5,6},
+		{0,2,4}, {1,3,5},
+		{0,1,4}, {2,3,6}
+	};
+	glm::vec3 inside = position + direction * (z_pos[0] + z_pos[1]) * 0.5f;
+
 	m_planes.clear();
+	for (const auto& face : faces) {
+		glm::vec3 vertex = m_vertices[face[0]];
+		glm::vec3 normal = glm::normalize(glm::cross(m_vertices[face[1]] - vertex, m_vertices[face[2]] - vertex));
+		glm::vec4 plane(normal, -glm::dot(normal, vertex));
 
-	glm::vec3 plane;
-	glm::vec3 vec1;
-	glm::vec3 vec2;
-
-	vec1 = m_vertices[0] - m_vertices[1];
-	vec2 = m_vertices[0] - m_vertices[2];
-	plane = glm::cross(vec1, vec2);
-	m_planes.emplace_back(plane);
-
-	vec1 = m_vertices[0] - m_vertices[2];
-	vec2 = m_vertices[0] - m_vertices[4];
-	plane = glm::cross(vec1, vec2);
-	m_planes.emplace_back(plane);
-
-	vec1 = m_vertices[0] - m_vertices[1];
-	vec2 = m_vertices[0] - m_vertices[4];
-	plane = glm::cross(vec1, vec2);
-	m_planes.emplace_back(plane);
-
-	vec1 = m_vertices[7] - m_vertices[5];
-	vec2 = m_vertices[7] - m_vertices[6];
-	plane = glm::cross(vec1, vec2);
-	m_planes.emplace_back(plane);
-
-	vec1 = m_vertices[7] - m_vertices[3];
-	vec2 = m_vertices[7] - m_vertices[5];
-	plane = glm::cross(vec1, vec2);
-	m_planes.emplace_back(plane);
-
-	vec1 = m_vertices[7] - m_vertices[3];
-	vec2 = m_vertices[7] - m_vertices[6];
-	plane = glm::cross(vec1, vec2);
-	m_planes.emplace_back(plane);
+		if (glm::dot(plane, glm::vec4(inside, 1.f)) < 0.f) plane = -plane;
+		m_planes.emplace_back(plane);
+	}
 }
 
 Engine::BoxSideOfFrustrum Engine::FrustrumCulling::ContainsAABB(const AABB& aabb)
@@ -105,14 +88,15 @@ Engine::BoxSideOfFrustrum Engine::FrustrumCulling::ContainsAABB(const AABB& aabb
 	return(BoxSideOfFrustrum::INTERSECT);
 }
 
-Engine::VertexSideOfPlane Engine::FrustrumCulling::SideOfPlane(const glm::vec3& plane, const glm::vec3& vertex)
+Engine::VertexSideOfPlane Engine::FrustrumCulling::SideOfPlane(const glm::vec4& plane, const glm::vec3& vertex)
 {
-	float d = -glm::dot(plane, vertex);
+	float d = glm::dot(glm::vec3(plane), vertex) + plane.w;
 
 	if (d < 0) return VertexSideOfPlane::OUTSIDE;
 	return VertexSideOfPlane::INSIDE;
 }
 
 void Engine::FrustrumCulling::RenderDebug() {
+	UpdateFrustrum();
 	App::GetInstance().render->GetDebugDraw()->AddFrustrum(m_vertices);
 }

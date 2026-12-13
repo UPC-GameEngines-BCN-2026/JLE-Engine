@@ -10,10 +10,15 @@
 class GameObject;
 class TransformComponent;
 
+namespace Engine {
+	class FrustrumCulling;
+}
+
 class CameraComponent : public Component {
 public:
-	CameraComponent() { m_type = ComponentType::CAMERA; }
-	CameraComponent(GameObject* owner) { this->m_owner = owner; m_type = ComponentType::CAMERA; }
+	CameraComponent();
+
+	CameraComponent(GameObject* owner);
 
 	~CameraComponent() {}
 
@@ -24,6 +29,7 @@ public:
 	void CleanUp() override {}
 
 	TransformComponent* GetTransform() const;
+	Engine::FrustrumCulling* GetFrustrum() const { return m_frustrum; }
 
 	void SelectPickedGameObject();
 
@@ -39,4 +45,5 @@ public:
 
 private:
 	TransformComponent* m_transform = nullptr;
+	Engine::FrustrumCulling* m_frustrum;
 };
