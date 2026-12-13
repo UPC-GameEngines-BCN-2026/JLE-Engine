@@ -29,15 +29,16 @@ void Engine::Camera::UpdateCameraPosition() {
     if (m_isOrbiting) {
         UpdateOrbitPosition();
     }
+    else {
+        // View Matrix
+        m_direction.x = cos(m_radYaw) * cos(m_radPitch);
+        m_direction.y = sin(m_radPitch);
+        m_direction.z = sin(m_radYaw) * cos(m_radPitch);
 
-    // View Matrix
-    m_direction.x = cos(m_radYaw) * cos(m_radPitch);
-    m_direction.y = sin(m_radPitch);
-    m_direction.z = sin(m_radYaw) * cos(m_radPitch);
-
-    m_activeCamera->m_viewMatrix = glm::lookAt(position, position + m_direction, m_Y_axis);
+        m_activeCamera->m_viewMatrix = glm::lookAt(position, position + m_direction, m_Y_axis);
+    }
+    
     // Model Matrix
-    m_activeCamera->m_projectionMatrix = glm::rotate(m_modelMatrix, glm::radians(m_rotation), m_Y_axis);
     m_activeCamera->m_projectionMatrix = glm::perspective(glm::radians(m_activeCamera->m_fov), static_cast<float>(App::GetInstance().windows->m_SCREEN_WIDTH) / static_cast<float>(App::GetInstance().windows->m_SCREEN_HEIGHT), m_activeCamera->m_nearPlane, m_activeCamera->m_farPlane);
 
     return;

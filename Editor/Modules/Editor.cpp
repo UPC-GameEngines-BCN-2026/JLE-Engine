@@ -808,8 +808,6 @@ void Editor::EditorModule::HandleDragDrop(GameObject* gameObject) {
 void Editor::EditorModule::ShowGameObjectHierarchy(GameObject* gameObject) {
     ImGui::PushID(gameObject);
 
-    App::GetInstance().camera->m_orbitCentre = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM))->m_position;
-
     ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_SpanAvailWidth;
 
     if (!gameObject->HasChildren()) {
@@ -823,6 +821,10 @@ void Editor::EditorModule::ShowGameObjectHierarchy(GameObject* gameObject) {
 
     if (ImGui::IsItemClicked() && !ImGui::IsItemToggledOpen()) {
         App::GetInstance().scene->SetSelectedGameObject(gameObject);
+
+        auto& camera = *App::GetInstance().camera;
+        auto* cameraComponent = static_cast<CameraComponent*>(gameObject->GetComponent(ComponentType::CAMERA));
+        auto* transform = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
     }
 
     if(ImGui::BeginPopupContextItem()) {
