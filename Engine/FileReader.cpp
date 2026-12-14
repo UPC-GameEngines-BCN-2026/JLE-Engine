@@ -1,6 +1,6 @@
 #include "FileReader.h"
 #include "../Editor/Log.h"
-#include "Mesh.h"
+#include "Resources/Mesh.h"
 #include <iostream>
 #include <fstream>
 #include "Components/TransformComponent.h"

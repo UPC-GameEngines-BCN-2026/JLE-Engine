@@ -5,8 +5,8 @@
 #include <fstream>
 
 #include "../settings.h"
-#include "Mesh.h"
-#include "Texture.h"
+#include "../Engine/Resources/Mesh.h"
+#include "../Engine/Resources/Texture.h"
 #include "GameObject.h"
 #include "Modules/Scene.h"
 

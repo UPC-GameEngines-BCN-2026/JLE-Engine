@@ -3,7 +3,9 @@
 #include <string>
 #include <glad/glad.h>
 
-class Texture {
+#include "../Resource.h"
+
+class Texture : public Resource {
 public:
     Texture(const std::string& fileName);
     ~Texture();

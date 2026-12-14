@@ -8,7 +8,7 @@
 #include <vector>
 #include <nlohmann/json.hpp>
 #include <filesystem>
-#include "../../Engine/Mesh.h"
+#include "../../Engine/Resources/Mesh.h"
 #include "../../Engine/GameObject.h"
 #include "../../Engine/Components/MaterialComponent.h"
 #include "../../Engine/Components/MeshComponent.h"

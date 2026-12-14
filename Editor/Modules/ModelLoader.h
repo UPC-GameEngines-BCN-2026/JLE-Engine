@@ -1,6 +1,6 @@
 #pragma once
 #include "../../Engine/Module.h"
-#include "../../Engine/Mesh.h"
+#include "../../Engine/Resources/Mesh.h"
 #include "../../Engine/GameObject.h"
 #include "glm/glm.hpp"
 #include <memory>

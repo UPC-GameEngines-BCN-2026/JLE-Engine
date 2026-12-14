@@ -2,7 +2,7 @@
 #include "../Component.h"
 #include <glad/glad.h>
 #include "IL/il.h"
-#include "../Texture.h"
+#include "../Resources/Texture.h"
 #include <vector>
 #include "../Modules/ShaderManager.h"
 

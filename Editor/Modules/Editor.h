@@ -14,7 +14,7 @@
 
 #include "../../Engine/settings.h"
 
-#include "../../Engine/Texture.h"
+#include "../../Engine/Resources/Texture.h"
 class GameObject;
 
 namespace Editor {

@@ -9,6 +9,7 @@
 //GLM
 #include "glm/glm.hpp"
 
+#include "../Resource.h"
 class MaterialComponent;
 
 #define INVALID_MATERIAL 0xFFFFFFFF
@@ -70,7 +71,7 @@ struct BoundingBox {
 	glm::vec3 max{ 0.0f };
 };
 
-class Mesh {
+class Mesh : public Resource {
 public:
 	Mesh() {};
 	~Mesh();

@@ -1,6 +1,6 @@
 #include "../Component.h"
 #include <glad/glad.h>
-#include "../Mesh.h"
+#include "../Resources/Mesh.h"
 
 class MeshComponent : public Component { //TODO: Add the assimp for loading meshes
 public:

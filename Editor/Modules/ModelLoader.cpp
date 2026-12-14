@@ -1,5 +1,5 @@
 #include "ModelLoader.h"
-#include "../../Engine/Mesh.h"
+#include "../../Engine/Resources/Mesh.h"
 #include <assimp/Importer.hpp>
 #include <assimp/scene.h>
 #include <assimp/postprocess.h>

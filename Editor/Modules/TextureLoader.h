@@ -1,6 +1,6 @@
 #pragma once
 #include "../../Engine/Module.h"
-#include "../../Engine/Texture.h"
+#include "../../Engine/Resources/Texture.h"
 #include <assimp/Importer.hpp>
 #include <assimp/scene.h>
 #include <assimp/postprocess.h>
