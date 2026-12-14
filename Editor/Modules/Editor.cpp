@@ -517,25 +517,16 @@ bool Editor::EditorModule::PostUpdate() {
 
                     ImGui::Text("Position");
                     if (ImGui::DragFloat3("P", &transform->m_position.x, m_transformIncrements)) {
-                        ImGui::Text("X: %f", transform->m_position.x);
-                        ImGui::Text("Y: %f", transform->m_position.y);
-                        ImGui::Text("Z: %f", transform->m_position.z);
                         transformChanged = true;
                     }
 
                     ImGui::Text("Rotation");
                     if (ImGui::DragFloat3("R", &transform->m_rotation.x, m_transformIncrements)) {
-                        ImGui::Text("X: %f", transform->m_rotation.x);
-                        ImGui::Text("Y: %f", transform->m_rotation.y);
-                        ImGui::Text("Z: %f", transform->m_rotation.z);
                         transformChanged = true;
                     }
 
                     ImGui::Text("Scale");
                     if (ImGui::DragFloat3("S", &transform->m_scale.x, m_transformIncrements, 0.01f, 9999.0f)) {
-                        ImGui::Text("X: %f", transform->m_scale.x);
-                        ImGui::Text("Y: %f", transform->m_scale.y);
-                        ImGui::Text("Z: %f", transform->m_scale.z);
                         transformChanged = true;
                     }
 
