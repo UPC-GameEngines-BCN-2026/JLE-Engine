@@ -144,7 +144,14 @@ void Engine::Octree::GetGameObjectsInFrustrumInternal(Node* node, std::vector<Ga
 
 	if (frustrum->ContainsAABB(node->aabb) == BoxSideOfFrustrum::OUTSIDE) return;
 
-	std::vector<GameObject*> toAdd = node->gameObjects;
+	std::vector<GameObject*> toAdd;
+	for (const auto& gameObject : node->gameObjects) {
+		BoxSideOfFrustrum side = frustrum->ContainsAABB(gameObject->GetAABB());
+		if (side != BoxSideOfFrustrum::OUTSIDE) {
+			toAdd.push_back(gameObject);
+		}
+	}
+
 	gameObjects.insert(gameObjects.begin(), toAdd.begin(), toAdd.end());
 
 	for (auto& child : node->children) {
