@@ -13,6 +13,7 @@
 #include "../../Engine/Components/MaterialComponent.h"
 #include "../../Engine/Components/MeshComponent.h"
 #include "../../Engine/Components/TransformComponent.h"
+#include "../../Engine/Components/CameraComponent.h"
 
 #define TAB '\t'
 
@@ -187,6 +188,7 @@ json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::fi
 
         data["texture"] = std::filesystem::relative(texturePath, jsonPath.parent_path()).generic_string();
     }
+    //Camera component
 
     data["active"] = gameObject.m_active;
     data["children"] = json::array();
