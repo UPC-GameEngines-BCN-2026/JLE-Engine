@@ -613,8 +613,8 @@ bool Editor::EditorModule::PostUpdate() {
                     if (ImGui::CollapsingHeader("CAMERA", ImGuiTreeNodeFlags_DefaultOpen)) {
                         ImGui::Text("Camera be Selected");
                         ImGui::SliderFloat("FOV", &cameraComponent->m_fov, 0.1, 360.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
-                        ImGui::SliderFloat("Near Plane", &cameraComponent->m_nearPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
-                        ImGui::SliderFloat("Far Plane", &cameraComponent->m_farPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                        ImGui::SliderFloat("Near Plane", &cameraComponent->m_nearPlane, 0.1, 1000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                        ImGui::SliderFloat("Far Plane", &cameraComponent->m_farPlane, 0.1, 1000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
 
                         if (ImGui::Button("Set Active Camera")) {
                             Engine::Camera& camera = *App::GetInstance().camera;
