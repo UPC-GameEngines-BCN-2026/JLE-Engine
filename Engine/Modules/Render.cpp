@@ -150,6 +150,7 @@ bool Engine::Render::Update() {
     glStencilMask(0x00);
     m_grid->Render();
     CameraComponent* toCull = m_cullingCamera ? m_cullingCamera : activeCamera;
+    if (toCull->GetFrustrum() == nullptr) m_cullingCamera = activeCamera;
     for (auto gameObject : toCull->GetFrustrum()->GetRenderableGameObjects()) {
         auto* transformComponent = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
         auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH));

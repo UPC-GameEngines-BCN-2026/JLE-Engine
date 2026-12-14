@@ -81,6 +81,7 @@ namespace Engine {
         void ToggleEdges() { m_seeEdges = !m_seeEdges; }
 
         void SetCullingCamera(CameraComponent* cameraComponent) { m_cullingCamera = cameraComponent; }
+        CameraComponent* GetCullingCamera() const { return m_cullingCamera; }
         void SetDebugDraw(bool state) { m_debugDrawActive = state; }
         bool GetDebugDrawState() { return m_debugDrawActive; }
 

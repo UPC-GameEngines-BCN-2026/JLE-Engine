@@ -158,6 +158,7 @@ bool Engine::Scene::Start() {
 
 	auto cameraMain = CreateCamera({ 0,0,0 }, "Main Camera");
 	App::GetInstance().camera->SetActiveCamera(static_cast<CameraComponent*>(cameraMain->GetComponent(ComponentType::CAMERA)));
+	App::GetInstance().render->SetCullingCamera(static_cast<CameraComponent*>(cameraMain->GetComponent(ComponentType::CAMERA)));
 	AddGameObject(std::move(cameraMain));
 
 	RegisterInOctree(m_rootGameObject.get());

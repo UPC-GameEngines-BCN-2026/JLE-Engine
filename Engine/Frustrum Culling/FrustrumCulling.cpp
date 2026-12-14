@@ -98,5 +98,5 @@ Engine::VertexSideOfPlane Engine::FrustrumCulling::SideOfPlane(const glm::vec4& 
 
 void Engine::FrustrumCulling::RenderDebug() {
 	UpdateFrustrum();
-	App::GetInstance().render->GetDebugDraw()->AddFrustrum(m_vertices);
+	if(App::GetInstance().render->GetCullingCamera() == m_camera) App::GetInstance().render->GetDebugDraw()->AddFrustrum(m_vertices);
 }

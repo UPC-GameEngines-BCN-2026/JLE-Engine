@@ -517,25 +517,16 @@ bool Editor::EditorModule::PostUpdate() {
 
                     ImGui::Text("Position");
                     if (ImGui::DragFloat3("P", &transform->m_position.x, m_transformIncrements)) {
-                        ImGui::Text("X: %f", transform->m_position.x);
-                        ImGui::Text("Y: %f", transform->m_position.y);
-                        ImGui::Text("Z: %f", transform->m_position.z);
                         transformChanged = true;
                     }
 
                     ImGui::Text("Rotation");
                     if (ImGui::DragFloat3("R", &transform->m_rotation.x, m_transformIncrements)) {
-                        ImGui::Text("X: %f", transform->m_rotation.x);
-                        ImGui::Text("Y: %f", transform->m_rotation.y);
-                        ImGui::Text("Z: %f", transform->m_rotation.z);
                         transformChanged = true;
                     }
 
                     ImGui::Text("Scale");
                     if (ImGui::DragFloat3("S", &transform->m_scale.x, m_transformIncrements, 0.01f, 9999.0f)) {
-                        ImGui::Text("X: %f", transform->m_scale.x);
-                        ImGui::Text("Y: %f", transform->m_scale.y);
-                        ImGui::Text("Z: %f", transform->m_scale.z);
                         transformChanged = true;
                     }
 
@@ -622,8 +613,8 @@ bool Editor::EditorModule::PostUpdate() {
                     if (ImGui::CollapsingHeader("CAMERA", ImGuiTreeNodeFlags_DefaultOpen)) {
                         ImGui::Text("Camera be Selected");
                         ImGui::SliderFloat("FOV", &cameraComponent->m_fov, 0.1, 360.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
-                        ImGui::SliderFloat("Near Plane", &cameraComponent->m_nearPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
-                        ImGui::SliderFloat("Far Plane", &cameraComponent->m_farPlane, 0.1, 10000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                        ImGui::SliderFloat("Near Plane", &cameraComponent->m_nearPlane, 0.1, 1000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+                        ImGui::SliderFloat("Far Plane", &cameraComponent->m_farPlane, 0.1, 1000.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
 
                         if (ImGui::Button("Set Active Camera")) {
                             Engine::Camera& camera = *App::GetInstance().camera;
