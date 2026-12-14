@@ -29,9 +29,8 @@ void Resource::IncrementReferenceCount() {
 	m_referenceCount++;
 }
 void Resource::DecrementReferenceCount() {
-	m_referenceCount--;
-	if (m_referenceCount < 0) {
-		m_referenceCount = 0;
+	if (m_referenceCount > 0) {
+		m_referenceCount--;
 	}
 }
 bool Resource::IsLoadedToMemory() const {
