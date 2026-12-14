@@ -1,8 +1,13 @@
 #include "../Component.h"
 #include <glad/glad.h>
 #include "../Resources/Mesh.h"
+#include <string>
 
-class MeshComponent : public Component { //TODO: Add the assimp for loading meshes
+namespace Engine {
+	class ResourceManager;
+}
+
+class MeshComponent : public Component { 
 public:
 	MeshComponent() { m_type = ComponentType::MESH; }
 	MeshComponent(GameObject* owner);
@@ -13,9 +18,11 @@ public:
 	void Update();
 	void Disable() { m_active = false; }
 
-	void CleanUp() override { m_mesh.Clear(); }
+	void CleanUp() override;
 
 	void SetData(const MeshComponent& meshComponent);
+
+	void SetMeshResource(Engine::ResourceManager* resourceManager, const std::string& uuid);
 	glm::vec3 GetCenter();
 
 	GLsizei m_index = 0;
@@ -25,6 +32,9 @@ public:
 	bool m_showFaceNormals = false;
 	bool m_showCheckers = false;
 
-	//Loading Meshes and textures
-	Mesh m_mesh;
+	std::string m_meshUUID;
+	Mesh* m_mesh = nullptr;
+
+private:
+	Engine::ResourceManager* m_resourceManager = nullptr;
 };

@@ -560,7 +560,7 @@ bool Editor::EditorModule::PostUpdate() {
                 if (ImGui::CollapsingHeader("MESH", ImGuiTreeNodeFlags_DefaultOpen)) {
                     auto* meshComponent = static_cast<MeshComponent*>(selectedObject->GetComponent(ComponentType::MESH));
                     if (meshComponent) {
-                        Mesh& mesh = meshComponent->m_mesh;
+                        Mesh& mesh = *meshComponent->m_mesh;
 
                         ImGui::Text("Vertices: %i", mesh.m_Positions.size());
                         ImGui::Text("Normals: %i", mesh.m_vertexNormals.size());

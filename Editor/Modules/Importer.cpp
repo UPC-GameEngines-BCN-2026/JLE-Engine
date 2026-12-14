@@ -172,7 +172,7 @@ json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::fi
 
         std::filesystem::path meshPath = assetDirectory / "Meshes" / meshFileName;
 
-        ImportMeshToCustomFile(meshComponent->m_mesh, meshPath.string());
+        ImportMeshToCustomFile(*meshComponent->m_mesh, meshPath.string());
 
         data["mesh"] = std::filesystem::relative(meshPath, jsonPath.parent_path()).generic_string();
     }

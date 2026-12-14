@@ -203,7 +203,7 @@ void GameObject::RenderWireframe() { //TOO: Make it work when also rendering the
 	auto* materialComponent = static_cast<MaterialComponent*>(GetComponent(ComponentType::MATERIAL));
 	if (!materialComponent) return;
 
-	glBindVertexArray(meshComponent->m_mesh.m_VAO);
+	glBindVertexArray(meshComponent->m_mesh->m_VAO);
 
 	glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
 
@@ -234,7 +234,7 @@ void GameObject::RenderNormalsPerTriangle()
 	auto* meshComponent = static_cast<MeshComponent*>(GetComponent(ComponentType::MESH));
 	if (!meshComponent) return;
 
-	Mesh& mesh = meshComponent->m_mesh;
+	Mesh& mesh = *meshComponent->m_mesh;
 	if (mesh.m_FaceNormalsVAO == 0 || mesh.m_triangleNormals.size() == 0) return;
 
 	glBindVertexArray(mesh.m_FaceNormalsVAO);
@@ -247,7 +247,7 @@ void GameObject::RenderVertexNormals()
 	auto* meshComponent = static_cast<MeshComponent*>(GetComponent(ComponentType::MESH));
 	if (!meshComponent) return;
 
-	Mesh& mesh = meshComponent->m_mesh;
+	Mesh& mesh = *meshComponent->m_mesh;
 	if (mesh.m_vertexNormals.size() == 0) return;
 
 	glBindVertexArray(mesh.m_VertexNormalsVAO);

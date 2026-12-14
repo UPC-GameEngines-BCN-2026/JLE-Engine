@@ -3,9 +3,11 @@
 #include "../../Editor/Log.h"
 #include <iostream>
 #include <fstream>
+#include <filesystem>
 #include <Windows.h>
 #include <unordered_map>
 #include <string>
+#include "../FileReader.h"
 
 Engine::ResourceManager::ResourceManager() {
 	m_name = "ResourceManager";
@@ -16,17 +18,7 @@ Engine::ResourceManager::~ResourceManager() {
 }
 
 bool Engine::ResourceManager::Awake() {
-	wchar_t path[] = L"Library";
-	if (CreateDirectoryW(path, NULL) || ERROR_ALREADY_EXISTS == GetLastError())
-	{
-		LOG("Created Library");
-	}
-	else
-	{
-		LOG("Failed to create a Library");
-		return false;
-	}
-	//Mirror the Assets into that folder
+	std::filesystem::create_directories("Library");
 	return true;
 }
 
@@ -36,6 +28,12 @@ bool Engine::ResourceManager::PostUpdate() {
 }
 
 bool Engine::ResourceManager::CleanUp(){
+	for (auto& pair : m_loadedResources) {
+		delete pair.second;
+	}
+
+	m_loadedResources.clear();
+	m_resourceDB.clear();
 	return true;
 }
 
@@ -72,6 +70,18 @@ Resource* Engine::ResourceManager::RequestResource(std::string uuid)
 	return resource;
 }
 
+void Engine::ResourceManager::ReleaseResource(std::string uuid) {
+	std::unordered_map<std::string, Resource*>::iterator it = m_loadedResources.find(uuid);
+
+	if (it != m_loadedResources.end()) {
+		it->second->DecrementReferenceCount();
+		if (it->second->GetReferenceCount() <= 0) {
+			delete it->second;
+			m_loadedResources.erase(it);
+		}
+	}
+}
+
 Resource* Engine::ResourceManager::CreateResource(const char* libraryFile, std::string uuid, ResourceType resourceType)
 {
 
@@ -79,18 +89,26 @@ Resource* Engine::ResourceManager::CreateResource(const char* libraryFile, std::
 	switch (resourceType)
 	{
 
-	case ResourceType::MODEL:
+	case ResourceType::MESH:
 	{
-
-		// TODO: Decouple resource manager with serializers
-		//Model* model = ModelSerializer::DeSerialize(libraryFile);
-		//resource = static_cast<Resource*>(model);
+		Mesh* mesh = new Mesh();
+		if (FileReader::GetMeshFromCustomFile(libraryFile, *mesh)) {
+			resource = static_cast<Mesh*>(mesh);
+		}
+		else {
+			delete mesh;
+		}
 		break;
 
 	}
-	// TODO: Do the same for rest of resources
-	// case ResourceType::TEXTURE:
-	// case ResourceType::MESH:
+	case ResourceType::TEXTURE: {
+		resource = FileReader::GetTextureFromCustomFile(libraryFile);
+		break;
+	}
+	default: {
+		LOG("Unsupported resource, enum: " + resourceType);
+		break;
+	}
 
 	}
 	if (resource != nullptr)

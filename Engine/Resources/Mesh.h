@@ -73,7 +73,7 @@ struct BoundingBox {
 
 class Mesh : public Resource {
 public:
-	Mesh() {};
+	Mesh();
 	~Mesh();
 
 	void Clear();

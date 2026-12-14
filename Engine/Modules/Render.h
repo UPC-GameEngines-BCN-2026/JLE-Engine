@@ -64,7 +64,7 @@ namespace Engine {
         void CreateFBO(int width, int height, FrameBufferObject& frameBufferObject);
 
         //Create a mesh
-        MeshComponent CreateMesh(float* vertices, Uint32 vertexBytes, int* indices, GLsizei indexCount);
+        void CreateMesh(MeshComponent& meshComponent, float* vertices, Uint32 vertexBytes, int* indices, GLsizei indexCount);
 
         //PrimitiveManager* GetPrimitiveManager() {
         //    return primitiveManager.get();

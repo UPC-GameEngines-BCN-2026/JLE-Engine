@@ -1,6 +1,7 @@
 #include "MaterialComponent.h"
 #include "../../Editor/Log.h"
 #include <filesystem>
+#include "../Modules/ResourceManager.h"
 
 #define SAFE_DELETE(p) if (p) { delete p; p = NULL; }
 
@@ -18,8 +19,33 @@ MaterialComponent::MaterialComponent(GameObject* owner)
 }
 
 void MaterialComponent::CleanUp() {
+	if (m_resourceManager && !m_textureUUID.empty()) {
+		m_resourceManager->ReleaseResource(m_textureUUID);
+	}
+
+	m_textureUUID.clear();
+	m_resourceManager = nullptr;
+	m_hasTexture = false;
 	SAFE_DELETE(m_Texture);
 }
+
+void MaterialComponent::SetTextureResource(Engine::ResourceManager* resourceManager, const std::string& uuid) {
+	// Release the previous resource, if there is one.
+	if (m_resourceManager && !m_textureUUID.empty()) {
+		m_resourceManager->ReleaseResource(m_textureUUID);
+	}
+
+	m_resourceManager = resourceManager;
+	m_textureUUID = uuid;
+	m_Texture = nullptr;
+
+	if (m_resourceManager && !m_textureUUID.empty()) {
+		m_Texture = static_cast<Texture*>(m_resourceManager->RequestResource(m_textureUUID));
+	}
+
+	m_hasTexture = (m_Texture != nullptr);
+}
+
 void MaterialComponent::CreateDefaultTexture() {
 	GLubyte white[4] = { 255, 255, 255, 255 };
 

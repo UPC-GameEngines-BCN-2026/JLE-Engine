@@ -172,7 +172,7 @@ bool Engine::Render::Update() {
         }
 
         //Render GameObject---
-        glBindVertexArray(meshComponent->m_mesh.m_VAO);
+        glBindVertexArray(meshComponent->m_mesh->m_VAO);
 
         if (materialComponent && materialComponent->m_Texture) {
             materialComponent->m_Texture->Bind(GL_TEXTURE0);
@@ -181,7 +181,7 @@ bool Engine::Render::Update() {
         bool isSelected = gameObject == App::GetInstance().scene->GetSelectedGameObject();
 
         glStencilMask(isSelected ? 0xFF : 0x00);
-        glDrawElements(GL_TRIANGLES, meshComponent->m_mesh.m_Indices.size(), GL_UNSIGNED_INT, nullptr);
+        glDrawElements(GL_TRIANGLES, meshComponent->m_mesh->m_Indices.size(), GL_UNSIGNED_INT, nullptr);
         glStencilMask(0x00);
 
         glBindVertexArray(0);
@@ -216,8 +216,8 @@ bool Engine::Render::Update() {
             glStencilFunc(GL_NOTEQUAL, 1, 0xFF);
             glDisable(GL_DEPTH_TEST);
 
-            glBindVertexArray(meshComponent->m_mesh.m_VAO);
-            glDrawElements(GL_TRIANGLES, meshComponent->m_mesh.m_Indices.size(), GL_UNSIGNED_INT, nullptr);
+            glBindVertexArray(meshComponent->m_mesh->m_VAO);
+            glDrawElements(GL_TRIANGLES, meshComponent->m_mesh->m_Indices.size(), GL_UNSIGNED_INT, nullptr);
             glBindVertexArray(0);
 
             glUniform1f(glGetUniformLocation(program, "isOutline"), 0.0f);
@@ -288,29 +288,31 @@ void Engine::Render::CreateFBO(int width, int height, FrameBufferObject& frameBu
     glBindRenderbuffer(GL_RENDERBUFFER, 0);
 }
 
-MeshComponent Engine::Render::CreateMesh(float* vertices, Uint32 vertexBytes, int* indices, GLsizei indexCount)
+void Engine::Render::CreateMesh(MeshComponent& meshComponent, float* vertices, Uint32 vertexBytes, int* indices, GLsizei indexCount)
 {
-    MeshComponent meshComponent;
+    if (!meshComponent.m_mesh) {
+        meshComponent.m_mesh = new Mesh();
+    }
     meshComponent.m_index = indexCount;
+    
+    glGenVertexArrays(1, &meshComponent.m_mesh->m_VAO);
 
-    glGenVertexArrays(1, &meshComponent.m_mesh.m_VAO);
+    glGenBuffers(1, &meshComponent.m_mesh->m_VBO);
 
-    glGenBuffers(1, &meshComponent.m_mesh.m_VBO);
-
-    glGenBuffers(1, &meshComponent.m_mesh.m_EBO);
+    glGenBuffers(1, &meshComponent.m_mesh->m_EBO);
 
     // Bind VAO and VBO
-    glBindVertexArray(meshComponent.m_mesh.m_VAO);
+    glBindVertexArray(meshComponent.m_mesh->m_VAO);
 
     // Link GL_ARRAY_BUFFER to vertices data
-    glBindBuffer(GL_ARRAY_BUFFER, meshComponent.m_mesh.m_VBO);
+    glBindBuffer(GL_ARRAY_BUFFER, meshComponent.m_mesh->m_VBO);
     //glBufferData(GL_ARRAY_BUFFER, sizeof(cubeVertices), cubeVertices, GL_STATIC_DRAW);
         
     glBufferData(GL_ARRAY_BUFFER, vertexBytes, vertices, GL_STATIC_DRAW);
 
 
     // Link GL_ELEMENT_ARRAY_BUFFER to indices data
-    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, meshComponent.m_mesh.m_EBO);
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, meshComponent.m_mesh->m_EBO);
     //glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(cubeIndices), cubeIndices, GL_STATIC_DRAW);
 
     glBufferData(GL_ELEMENT_ARRAY_BUFFER, indexCount * sizeof(int), indices, GL_STATIC_DRAW);
@@ -329,6 +331,4 @@ MeshComponent Engine::Render::CreateMesh(float* vertices, Uint32 vertexBytes, in
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     glBindVertexArray(0);
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
-
-    return meshComponent;
 }

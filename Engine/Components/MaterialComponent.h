@@ -6,6 +6,10 @@
 #include <vector>
 #include "../Modules/ShaderManager.h"
 
+namespace Engine {
+	class ResourceManager;
+}
+
 class MaterialComponent : public Component {
 public:
 	MaterialComponent();
@@ -17,6 +21,7 @@ public:
 	void Disable() { m_active = false; }
 
 	void CleanUp() override;
+	void SetTextureResource(Engine::ResourceManager* resourceManager, const std::string& uuid);
 
 	const ShaderProgram& GetShaderProgram() { return m_shaderProgram; }
 	void UpdateShaderProgram(const ShaderProgram& shaderProgram) { this->m_shaderProgram = shaderProgram; }
@@ -29,10 +34,13 @@ public:
 	bool m_changeToCheckers = false;
 	bool m_checkersTexture = false;
 	bool m_hasTexture = false;
+
+	std::string m_textureUUID;
 	Texture* m_Texture = nullptr;
 
 private:
 	void CreateDefaultTexture();
 
+	Engine::ResourceManager* m_resourceManager = nullptr;
 	ShaderProgram m_shaderProgram;
 };

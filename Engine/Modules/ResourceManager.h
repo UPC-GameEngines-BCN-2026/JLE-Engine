@@ -28,8 +28,6 @@ namespace Engine {
         Resource* RequestResource(std::string uuid);
         void ReleaseResource(std::string uuid);
     private:
-        void MirrorAssetsFolder();
-        Resource* CreateNewResource(const char* assetsFile, ResourceType type);
         Resource* LoadResourceFromDB(std::string uuid);
         Resource* CreateResource(const char* libraryFile, std::string uuid, ResourceType resourceType);
     public:

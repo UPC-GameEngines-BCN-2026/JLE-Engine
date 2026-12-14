@@ -46,6 +46,9 @@ void VertexLayout::SetLayout(VertexLayoutType type) {
 		stride += 2 * sizeof(float);
 	}
 }
+Mesh::Mesh() {
+
+}
 
 Mesh::~Mesh() {
 	//Clear();

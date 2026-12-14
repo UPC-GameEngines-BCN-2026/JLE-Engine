@@ -53,19 +53,28 @@ void Grid::SetData(unsigned int size) {
 }
 
 void Grid::Init() {
-    meshComponent->SetData(App::GetInstance().render->CreateMesh(m_vertex.data(), m_vertex.size() * sizeof(float), m_indices.data(), m_indices.size()));
+    App::GetInstance().render->CreateMesh(*meshComponent, m_vertex.data(), m_vertex.size() * sizeof(float), m_indices.data(), m_indices.size());
 }
 
 void Grid::Render() {
-    glBindVertexArray(meshComponent->m_mesh.m_VAO);
+    if (!meshComponent->m_mesh ||
+        meshComponent->m_mesh->m_VAO == 0) {
+        return;
+    }
+    glBindVertexArray(meshComponent->m_mesh->m_VAO);
     glDrawElements(GL_LINES, meshComponent->m_index, GL_UNSIGNED_INT, 0);
 
     glBindVertexArray(0);
 }
 
 void Grid::Clean() {
-    auto& mesh = meshComponent->m_mesh;
-    if (mesh.m_VAO != 0) glDeleteVertexArrays(1, &mesh.m_VAO);
-    if (mesh.m_VBO != 0) glDeleteBuffers(1, &mesh.m_VBO);
-    if (mesh.m_EBO != 0) glDeleteBuffers(1, &mesh.m_EBO);
+    if (meshComponent && meshComponent->m_mesh) {
+        meshComponent->m_mesh->Clear();
+        delete meshComponent->m_mesh;
+        meshComponent->m_mesh = nullptr;
+    }
+
+    if (meshComponent) {
+        meshComponent->m_index = 0;
+    }
 }

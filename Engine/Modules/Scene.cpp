@@ -40,7 +40,7 @@ void Engine::Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 {
 	auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH)); //set up AABB
 	if (meshComponent) {
-		gameObject->SetAABB(meshComponent->m_mesh.m_BoundingBox.min, meshComponent->m_mesh.m_BoundingBox.max);
+		gameObject->SetAABB(meshComponent->m_mesh->m_BoundingBox.min, meshComponent->m_mesh->m_BoundingBox.max);
 	}
 	if (!m_rootGameObject) {
 		m_rootGameObject = std::move(gameObject);
@@ -64,17 +64,17 @@ std::unique_ptr<GameObject> Engine::Scene::CreatePrimitive(Primitive& primitive,
 
 	transformComponent->m_position = position;
 
-	meshComponent->m_mesh = App::GetInstance().modelLoader->LoadPrimitive(primitive.vertex, primitive.index);
+	meshComponent->m_mesh = &App::GetInstance().modelLoader->LoadPrimitive(primitive.vertex, primitive.index);
 
 	//add indices
-	meshComponent->m_mesh.m_Indices.clear();
+	meshComponent->m_mesh->m_Indices.clear();
 	for (const auto& index : primitive.index) {
-		meshComponent->m_mesh.m_Indices.emplace_back((unsigned int)index);
+		meshComponent->m_mesh->m_Indices.emplace_back((unsigned int)index);
 	}
 
-	App::GetInstance().modelLoader->LoadFaceNormals(meshComponent->m_mesh);
+	App::GetInstance().modelLoader->LoadFaceNormals(*meshComponent->m_mesh);
 
-	meshComponent->m_mesh.PopulateFaceNormalsBuffers();
+	meshComponent->m_mesh->PopulateFaceNormalsBuffers();
 
 	//texture
 	materialComponent->m_Texture = new Texture(App::GetInstance().textureLoader->GetCheckersPath());
@@ -189,7 +189,7 @@ void Engine::Scene::RegisterInOctree(GameObject* gameObject)
 	auto* transformComponent = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
 	if (meshComponent && transformComponent) {
 		AABB local;
-		local.Set(meshComponent->m_mesh.m_BoundingBox.min, meshComponent->m_mesh.m_BoundingBox.max);
+		local.Set(meshComponent->m_mesh->m_BoundingBox.min, meshComponent->m_mesh->m_BoundingBox.max);
 
 		glm::vec3 min, max;
 		Engine::TransformAABB(local, transformComponent->m_modelMat, min, max);

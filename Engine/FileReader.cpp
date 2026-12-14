@@ -93,14 +93,13 @@ void FileReader::SetWindowSettings(const WindowSettings& windowSettings)
 	std::ofstream out(path);
 	out << std::setw(4) << windowSettingsFile << std::endl;
 }
-Mesh FileReader::GetMeshFromCustomFile(const char* path) {
-	Mesh mesh;
+bool FileReader::GetMeshFromCustomFile(const char* path, Mesh& mesh) {
 	unsigned int vertexCount, texCount, indexCount, triangleNormalsCount, vertexNormalsCount, vertexLayout;
 	std::ifstream meshFile(path, std::ios::binary);
 	if (!meshFile.is_open())
 	{
 		LOG("Could not open mesh file: " + std::string(path));
-		return mesh;
+		return false;
 	}
 
 	meshFile.read((char*)(&vertexCount), sizeof(vertexCount));
@@ -152,7 +151,7 @@ Mesh FileReader::GetMeshFromCustomFile(const char* path) {
 	meshFile.close();
 	LOG("Read from custom mesh file: " + std::string(path));
 	mesh.PopulateBuffers();
-	return mesh;
+	return true;
 }
 
 Texture* FileReader::GetTextureFromCustomFile(const char* path) {
@@ -236,7 +235,12 @@ std::unique_ptr<GameObject> FileReader::DeserializeGameObject(const json& data, 
 		auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH));
 
 		if (meshComponent) {
-			meshComponent->m_mesh = GetMeshFromCustomFile(meshPath.string().c_str());
+			if (GetMeshFromCustomFile(meshPath.string().c_str(), *meshComponent->m_mesh)) {
+				LOG("Got mesh from path: " + meshPath.string());
+			}
+			else {
+				LOG_ERROR("failed to get mesh from path: " + meshPath.string());
+			}
 		}
 	}
 	if (data.contains("texture")) {

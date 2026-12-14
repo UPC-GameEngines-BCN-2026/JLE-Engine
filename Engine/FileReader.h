@@ -27,7 +27,7 @@ public:
 	static void SetWindowSettings(const WindowSettings& windowSettings);
 
 	//Custom files>> We need to be able to call load/save methods on the Engine side
-	static Mesh GetMeshFromCustomFile(const char* path);
+	static bool GetMeshFromCustomFile(const char* path, Mesh& mesh);
 	static Texture* GetTextureFromCustomFile(const char* path);
 
 	static std::unique_ptr<GameObject> GetGameObjectFromJsonFile(const std::filesystem::path& path);

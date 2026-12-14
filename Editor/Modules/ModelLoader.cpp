@@ -190,24 +190,23 @@ std::unique_ptr<GameObject> Editor::ModelLoader::ProcessNode(const aiNode* node,
 			meshChild->CreateComponents({ ComponentType::TRANSFORM, ComponentType::MESH, ComponentType::MATERIAL });
 
 			auto* meshChildmeshComponent = static_cast<MeshComponent*>(meshChild->GetComponent(ComponentType::MESH));
-			glGenVertexArrays(1, &meshChildmeshComponent->m_mesh.m_VAO);
-			glGenBuffers(1, &meshChildmeshComponent->m_mesh.m_VBO);
-			glGenBuffers(1, &meshChildmeshComponent->m_mesh.m_EBO);
-			glBindVertexArray(meshChildmeshComponent->m_mesh.m_VAO);
+
+			meshChildmeshComponent->m_mesh = new Mesh();
+
 			if (pScene->mMeshes[node->mMeshes[a]]->HasNormals() && pScene->mMeshes[node->mMeshes[a]]->HasTextureCoords(0)) {
-				meshChildmeshComponent->m_mesh.m_vertexLayout.SetLayout(VertexLayoutType::PosNUV);
+				meshChildmeshComponent->m_mesh->m_vertexLayout.SetLayout(VertexLayoutType::PosNUV);
 			}
 			else if (pScene->mMeshes[node->mMeshes[a]]->HasNormals()) {
-				meshChildmeshComponent->m_mesh.m_vertexLayout.SetLayout(VertexLayoutType::PosN);
+				meshChildmeshComponent->m_mesh->m_vertexLayout.SetLayout(VertexLayoutType::PosN);
 			}
 			else {
-				meshChildmeshComponent->m_mesh.m_vertexLayout.SetLayout(VertexLayoutType::Pos);
+				meshChildmeshComponent->m_mesh->m_vertexLayout.SetLayout(VertexLayoutType::Pos);
 			}
-			InitFromScene(meshChildmeshComponent->m_mesh, pScene, filename, node->mMeshes[a]);
+			InitFromScene(*meshChildmeshComponent->m_mesh, pScene, filename, node->mMeshes[a]);
 			//triangle/face normals
-			LoadFaceNormals(meshChildmeshComponent->m_mesh);
-			meshChildmeshComponent->m_mesh.PopulateFaceNormalsBuffers();
-			meshChildmeshComponent->m_mesh.PopulateVertexNormalBuffers();
+			LoadFaceNormals(*meshChildmeshComponent->m_mesh);
+			meshChildmeshComponent->m_mesh->PopulateFaceNormalsBuffers();
+			meshChildmeshComponent->m_mesh->PopulateVertexNormalBuffers();
 
 			auto* materialComponent = static_cast<MaterialComponent*>(meshChild->GetComponent(ComponentType::MATERIAL));
 			unsigned int materialIndex = pScene->mMeshes[node->mMeshes[a]]->mMaterialIndex;
