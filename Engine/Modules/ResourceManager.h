@@ -30,7 +30,6 @@ namespace Engine {
         Resource* RequestResource(std::string uuid);
         void ReleaseResource(std::string uuid);
         void RegisterResource(const ResourceMetadata& metadata);
-        bool IsAssetRegistered(const std::string& assetPath) const;
         const ResourceMetadata* GetResourceMetadata(const std::string& assetPath) const;
         bool RemoveDeletedResources();
     private:
