@@ -45,6 +45,9 @@ namespace Editor {
         //For Loading
         void Set3DFileToLoad(std::string name) { m_fileToLoad3D = name; }
         void SetTextureToLoad(std::string name) { m_fileTextureToChange = name; }
+
+        //scans over the assests folder for the resource.db file
+        void ScansAssets();
     private:
         //Has imgui style in it
         void SetStyle();
@@ -73,6 +76,11 @@ namespace Editor {
 
         //Pending Changes of Texture by the buttons
         void ChangeSavedTexture();
+
+		
+
+
+
     public:
         // Window Resolution
         const int m_SCREEN_WIDTH = 1920;

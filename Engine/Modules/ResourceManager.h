@@ -11,6 +11,7 @@ namespace Engine {
         std::string uuid;
         std::string libraryPath;
         ResourceType resourceType;
+        std::string assetPath;
     };
 
 	class ResourceManager : public Module {
@@ -25,8 +26,13 @@ namespace Engine {
         bool CleanUp();
 
         void LoadResourcesDBFile(const char* resourceDBFile);
+        bool SaveResourcesDBFile(const char* resourceDBFile);
         Resource* RequestResource(std::string uuid);
         void ReleaseResource(std::string uuid);
+        void RegisterResource(const ResourceMetadata& metadata);
+        bool IsAssetRegistered(const std::string& assetPath) const;
+        const ResourceMetadata* GetResourceMetadata(const std::string& assetPath) const;
+        bool RemoveDeletedResources();
     private:
         Resource* LoadResourceFromDB(std::string uuid);
         Resource* CreateResource(const char* libraryFile, std::string uuid, ResourceType resourceType);
@@ -34,7 +40,7 @@ namespace Engine {
 
     private:
         float m_timeWait = 0.0f;
-        const float m_timeWaitReset = 1000.0f;
+        const float m_timeWaitReset = 1.0f;
 
         //<uuid, resource pointer>
         std::unordered_map<std::string, Resource*> m_loadedResources;

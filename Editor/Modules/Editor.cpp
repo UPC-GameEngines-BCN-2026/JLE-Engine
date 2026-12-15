@@ -49,6 +49,11 @@
 //Scene
 #include "../Engine/Modules/Scene.h"
 
+//Resource
+#include "../../Engine/Modules/ResourceManager.h"
+#include "Importer.h"
+#include "../../Engine/uuid.h"
+
 //Additional C++ Headers
 #include <vector>
 #include <dxgi1_4.h> //<----- needed to see VRAM values
@@ -442,6 +447,9 @@ bool Editor::EditorModule::PostUpdate() {
                 bool state = !App::GetInstance().render->GetDebugDrawState();
                 App::GetInstance().render->SetDebugDraw(state);
                 LOG("Icosahdron created.\n");
+            }
+            if (ImGui::Button("Scan Assets")) {
+                ScansAssets();
             }
         }
         if (ImGui::CollapsingHeader("Libraries Used")) {
@@ -966,4 +974,63 @@ void Editor::EditorModule::ChangeSavedTexture() {
     }
     m_textureToChange = nullptr;
     m_fileTextureToChange.clear();
+}
+
+void Editor::EditorModule::ScansAssets() {
+    if (!std::filesystem::exists("Assets")) {
+        return;
+    }
+    auto& resourceManager = *App::GetInstance().resourceManager;
+
+    bool changedAssets = false;
+
+    for (const auto& entry : std::filesystem::recursive_directory_iterator("Assets")) {
+
+        if (!entry.is_regular_file()) {
+            continue;
+        }
+
+        std::string assetPath = entry.path().generic_string();
+        std::string extension = entry.path().extension().string();
+
+        const auto* existingResource = resourceManager.GetResourceMetadata(assetPath);
+
+        if (existingResource != nullptr) {
+            if (!std::filesystem::exists(existingResource->libraryPath) || std::filesystem::last_write_time(assetPath) > std::filesystem::last_write_time(existingResource->libraryPath)) {
+                if (existingResource->resourceType == ResourceType::TEXTURE) {
+                    App::GetInstance().importer->ImportTextureToCustomFile(assetPath,existingResource->libraryPath);
+                    LOG("Asset re-imported: " + assetPath);
+                }
+            }
+
+            continue;
+        }
+
+        if (extension == ".png" || extension == ".dds") {
+
+            Engine::ResourceMetadata metadata;
+
+            metadata.uuid = uuid::generate_uuid_v4();
+            metadata.assetPath = assetPath;
+            metadata.resourceType = ResourceType::TEXTURE;
+            metadata.libraryPath = "Library/" + metadata.uuid + ".jleTexture";
+
+            App::GetInstance().importer->ImportTextureToCustomFile(metadata.assetPath, metadata.libraryPath);
+
+            if (std::filesystem::exists(metadata.libraryPath)) {
+                resourceManager.RegisterResource(metadata);
+				changedAssets = true;
+                LOG("Asset registered: " + assetPath);
+            }
+        }
+    }
+
+    if (resourceManager.RemoveDeletedResources()) {
+        changedAssets = true;
+    }
+
+    if (changedAssets) {
+        resourceManager.SaveResourcesDBFile("Library/resource.db");
+    }
+    
 }

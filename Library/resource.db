@@ -1,0 +1,16 @@
+{
+    "resources": [
+        {
+            "assetPath": "Assets/BigBelly.png",
+            "libraryPath": "Library/f16e773a-9506-494a-b81c-64ffc0efe109.jleTexture",
+            "resourceType": 0,
+            "uuid": "f16e773a-9506-494a-b81c-64ffc0efe109"
+        },
+        {
+            "assetPath": "Assets/BIGCIGAR.png",
+            "libraryPath": "Library/490bec53-d3ce-485d-a50b-f8a63273e188.jleTexture",
+            "resourceType": 0,
+            "uuid": "490bec53-d3ce-485d-a50b-f8a63273e188"
+        }
+    ]
+}

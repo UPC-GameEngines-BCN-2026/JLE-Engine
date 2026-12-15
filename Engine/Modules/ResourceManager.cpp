@@ -1,6 +1,7 @@
 #include "ResourceManager.h"
 #include "../../Editor/App.h"
 #include "../../Editor/Log.h"
+#include "../../Editor/Modules/Editor.h"
 #include <iostream>
 #include <fstream>
 #include <filesystem>
@@ -19,11 +20,27 @@ Engine::ResourceManager::~ResourceManager() {
 
 bool Engine::ResourceManager::Awake() {
 	std::filesystem::create_directories("Library");
+
+	if (!std::filesystem::exists("Library/resource.db")) {
+		std::ofstream file("Library/resource.db");
+		file << R"({"resources": []})";
+		file.close();
+		LOG("resource.db Creatd");
+	}
+
+	LoadResourcesDBFile("Library/resource.db");
 	return true;
 }
 
 bool Engine::ResourceManager::PostUpdate() {
 	//after every second check the Assets folder and update it in case the user decides to change through the file explorer instead of through the editor
+	m_timeWait += App::GetInstance().GetDT();
+
+	if (m_timeWait >= m_timeWaitReset) {
+		App::GetInstance().editor->ScansAssets();
+		m_timeWait = 0.0f;
+	}
+	
 	return true;
 }
 
@@ -39,7 +56,6 @@ bool Engine::ResourceManager::CleanUp(){
 
 Resource* Engine::ResourceManager::LoadResourceFromDB(std::string uuid)
 {
-
 	auto it = m_resourceDB.find(uuid);
 	if (it != m_resourceDB.end())
 	{
@@ -52,6 +68,25 @@ Resource* Engine::ResourceManager::LoadResourceFromDB(std::string uuid)
 	// Option 2: Throw assert/crash, load dummy asset to keep the engine/game running.
 
 	return nullptr;
+}
+
+bool Engine::ResourceManager::SaveResourcesDBFile(const char* resourceDBFile) {
+	json data;
+	data["resources"] = json::array();
+
+	for (const auto& pair : m_resourceDB) {
+		const ResourceMetadata& metadata = pair.second;
+		data["resources"].push_back({{"uuid", metadata.uuid}, {"assetPath", metadata.assetPath}, {"libraryPath", metadata.libraryPath}, {"resourceType", metadata.resourceType}});
+	}
+
+	std::ofstream file(resourceDBFile);
+
+	if (!file.is_open()) {
+		LOG("Failed to save resource.db");
+		return false;
+	}
+	file << data.dump(4);
+	return file.good();
 }
 
 Resource* Engine::ResourceManager::RequestResource(std::string uuid)
@@ -82,9 +117,7 @@ void Engine::ResourceManager::ReleaseResource(std::string uuid) {
 	}
 }
 
-Resource* Engine::ResourceManager::CreateResource(const char* libraryFile, std::string uuid, ResourceType resourceType)
-{
-
+Resource* Engine::ResourceManager::CreateResource(const char* libraryFile, std::string uuid, ResourceType resourceType) {
 	Resource* resource = nullptr;
 	switch (resourceType)
 	{
@@ -121,4 +154,60 @@ Resource* Engine::ResourceManager::CreateResource(const char* libraryFile, std::
 	}
 	return resource;
 
+}
+
+void Engine::ResourceManager::RegisterResource(const ResourceMetadata& metadata) {
+	m_resourceDB[metadata.uuid] = metadata;
+}
+
+void Engine::ResourceManager::LoadResourcesDBFile(const char* resourceDBFile) {
+	std::ifstream file(resourceDBFile);
+
+	if (!file.is_open()) {
+		return;
+	}
+
+	json data;
+	file >> data;
+	m_resourceDB.clear();
+
+	for (const auto& entry : data["resources"]) {
+		ResourceMetadata metadata;
+		metadata.uuid = entry["uuid"];
+		metadata.assetPath = entry["assetPath"];
+		metadata.libraryPath = entry["libraryPath"];
+		metadata.resourceType = entry["resourceType"].get<ResourceType>();
+		RegisterResource(metadata);
+	}
+	LOG("Resource database loaded");
+}
+
+const Engine::ResourceMetadata* Engine::ResourceManager::GetResourceMetadata(const std::string& assetPath) const {
+
+	for (const auto& pair : m_resourceDB) {
+		if (pair.second.assetPath == assetPath) {
+			return &pair.second;
+		}
+	}
+
+	return nullptr;
+}
+
+bool Engine::ResourceManager::RemoveDeletedResources() {
+	bool Change = false;
+
+	for (auto it = m_resourceDB.begin(); it != m_resourceDB.end();) {
+
+		if (!std::filesystem::exists(it->second.assetPath)) {
+
+			std::filesystem::remove(it->second.libraryPath);
+			LOG("Resource deleted: " + it->second.assetPath);
+			it = m_resourceDB.erase(it);
+			Change = true;
+		}
+		else {
+			++it;
+		}
+	}
+	return Change;
 }
