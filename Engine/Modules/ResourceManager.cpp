@@ -199,8 +199,13 @@ bool Engine::ResourceManager::RemoveDeletedResources() {
 	for (auto it = m_resourceDB.begin(); it != m_resourceDB.end();) {
 
 		if (!std::filesystem::exists(it->second.assetPath)) {
-
-			std::filesystem::remove(it->second.libraryPath);
+			if (it->second.resourceType == ResourceType::MODEL) {
+				std::filesystem::path modelPath = it->second.libraryPath;
+				std::filesystem::remove_all(modelPath.parent_path());
+			}
+			else {
+				std::filesystem::remove(it->second.libraryPath);
+			}
 			LOG("Resource deleted: " + it->second.assetPath);
 			it = m_resourceDB.erase(it);
 			Change = true;

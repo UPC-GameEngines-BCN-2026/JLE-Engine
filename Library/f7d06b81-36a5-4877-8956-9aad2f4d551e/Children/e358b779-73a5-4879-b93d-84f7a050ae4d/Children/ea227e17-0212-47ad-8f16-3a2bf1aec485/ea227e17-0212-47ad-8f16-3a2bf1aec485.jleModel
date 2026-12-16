@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "ea227e17-0212-47ad-8f16-3a2bf1aec485",
+    "mesh": "Assets/Meshes/ea227e17-0212-47ad-8f16-3a2bf1aec485.jleMesh",
+    "name": "moustache",
+    "texture": "Assets/Textures/ea227e17-0212-47ad-8f16-3a2bf1aec485.jleTexture",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

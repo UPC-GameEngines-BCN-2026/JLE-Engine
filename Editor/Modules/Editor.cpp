@@ -999,7 +999,14 @@ void Editor::EditorModule::ScansAssets() {
             if (!std::filesystem::exists(existingResource->libraryPath) || std::filesystem::last_write_time(assetPath) > std::filesystem::last_write_time(existingResource->libraryPath)) {
                 if (existingResource->resourceType == ResourceType::TEXTURE) {
                     App::GetInstance().importer->ImportTextureToCustomFile(assetPath,existingResource->libraryPath);
-                    LOG("Asset re-imported: " + assetPath);
+                    LOG("Texture Asset re-imported: " + assetPath);
+                }
+                else if (existingResource->resourceType == ResourceType::MODEL) {
+                    auto model = App::GetInstance().modelLoader->LoadMesh(assetPath);
+                    if (model != nullptr) {
+                        App::GetInstance().importer->ImportModelToJsonFile(*model,existingResource->uuid);
+                        LOG("Model Asset re-imported: " + assetPath);
+                    }
                 }
             }
 
@@ -1013,7 +1020,7 @@ void Editor::EditorModule::ScansAssets() {
             metadata.uuid = uuid::generate_uuid_v4();
             metadata.assetPath = assetPath;
             metadata.resourceType = ResourceType::TEXTURE;
-            metadata.libraryPath = "Library/" + metadata.uuid + ".jleTexture";
+            metadata.libraryPath = "Library/" + metadata.uuid + ".jleTextre";
 
             App::GetInstance().importer->ImportTextureToCustomFile(metadata.assetPath, metadata.libraryPath);
 
@@ -1022,6 +1029,37 @@ void Editor::EditorModule::ScansAssets() {
 				changedAssets = true;
                 LOG("Asset registered: " + assetPath);
             }
+            else {
+                LOG("Failed to register Texture Asset: " + assetPath);
+            }
+        }
+        else if (extension == ".fbx" || extension == ".obj") {
+
+            auto model = App::GetInstance().modelLoader->LoadMesh(assetPath);
+
+            if (!model) {
+                LOG("Failed to load model: " + assetPath);
+                continue;
+            }
+            Engine::ResourceMetadata metadata;
+
+            metadata.uuid = uuid::generate_uuid_v4();
+            metadata.assetPath = assetPath;
+            metadata.resourceType = ResourceType::MODEL;
+            metadata.libraryPath = "Library/" + metadata.uuid + "/" + metadata.uuid + ".jleModel";
+
+            App::GetInstance().importer->ImportModelToJsonFile(*model,metadata.uuid);
+
+            if (std::filesystem::exists(metadata.libraryPath)) {
+                resourceManager.RegisterResource(metadata);
+                changedAssets = true;
+                LOG("Model registered: " + assetPath);
+            }
+            else{
+                LOG("Failed to register Model Asset: " + assetPath);
+            }
+
+            LOG("Model loaded: " + assetPath);
         }
     }
 
