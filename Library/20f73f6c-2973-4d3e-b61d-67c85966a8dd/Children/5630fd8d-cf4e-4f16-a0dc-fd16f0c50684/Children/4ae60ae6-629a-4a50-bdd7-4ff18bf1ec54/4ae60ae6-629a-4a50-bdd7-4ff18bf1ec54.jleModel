@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "4ae60ae6-629a-4a50-bdd7-4ff18bf1ec54",
+    "mesh": "Assets/Meshes/4ae60ae6-629a-4a50-bdd7-4ff18bf1ec54.jleMesh",
+    "name": "Untitled",
+    "texture": "Assets/Textures/4ae60ae6-629a-4a50-bdd7-4ff18bf1ec54.jleTexture",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

@@ -1,0 +1,27 @@
+{
+    "active": true,
+    "children": [
+        "Children/92137248-abc8-4cc7-a2f8-e45689a86ac7/92137248-abc8-4cc7-a2f8-e45689a86ac7.jleModel",
+        "Children/f83c30d7-3a0c-4fd5-85da-0d6c0371fb06/f83c30d7-3a0c-4fd5-85da-0d6c0371fb06.jleModel"
+    ],
+    "id": "fe28ea90-7842-4cfa-bbf8-234c1755b019",
+    "name": "teeth_lower.001",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.00000762939453,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            100.0,
+            100.0,
+            100.0
+        ]
+    },
+    "version": 1
+}

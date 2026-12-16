@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "a3898609-e935-4d68-98cb-8318c35d4190",
+    "mesh": "Assets/Meshes/a3898609-e935-4d68-98cb-8318c35d4190.jleMesh",
+    "name": "hair",
+    "texture": "Assets/Textures/a3898609-e935-4d68-98cb-8318c35d4190.jleTexture",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

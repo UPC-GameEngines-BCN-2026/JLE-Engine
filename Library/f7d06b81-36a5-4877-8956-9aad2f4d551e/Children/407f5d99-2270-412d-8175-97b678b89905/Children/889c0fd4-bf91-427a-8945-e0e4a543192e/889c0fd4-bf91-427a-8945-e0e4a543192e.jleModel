@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "889c0fd4-bf91-427a-8945-e0e4a543192e",
+    "mesh": "Assets/Meshes/889c0fd4-bf91-427a-8945-e0e4a543192e.jleMesh",
+    "name": "eyes",
+    "texture": "Assets/Textures/889c0fd4-bf91-427a-8945-e0e4a543192e.jleTexture",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}
