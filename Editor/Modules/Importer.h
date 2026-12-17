@@ -6,6 +6,7 @@
 #include "../../Engine/Module.h"
 #include "../../Engine/GameObject.h"
 #include "../../Engine/Modules/Scene.h"
+#include "../../Engine/Resource.h"
 #include <string>
 
 using json = nlohmann::json;
@@ -28,6 +29,10 @@ namespace Editor {
 
 		void ImportSceneToJsonFile(Engine::Scene& scene, std::string name);
 	private:
+		std::string GetOrCreateMetaFile(const std::filesystem::path& path, ResourceType type);
 
+		int64_t GetCurrentTimestamp();
+
+		int64_t GetTimestampFromMetaFile(const std::filesystem::path& path);
 	};
 }

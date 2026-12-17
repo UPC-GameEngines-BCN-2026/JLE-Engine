@@ -3,8 +3,6 @@
 #include <filesystem>
 #include "../Modules/ResourceManager.h"
 
-#define SAFE_DELETE(p) if (p) { delete p; p = NULL; }
-
 MaterialComponent::MaterialComponent()
 {
 	m_type = ComponentType::MATERIAL;
@@ -26,7 +24,7 @@ void MaterialComponent::CleanUp() {
 	m_textureUUID.clear();
 	m_resourceManager = nullptr;
 	m_hasTexture = false;
-	SAFE_DELETE(m_Texture);
+	m_Texture = nullptr;
 }
 
 void MaterialComponent::SetTextureResource(Engine::ResourceManager* resourceManager, const std::string& uuid) {

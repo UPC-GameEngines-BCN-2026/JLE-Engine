@@ -2,7 +2,7 @@
 #include "../Log.h"
 #include <iostream>
 #include <fstream>
-#include <Windows.h>
+#include <chrono>
 #include <il.h>
 #include <cstdint>
 #include <vector>
@@ -14,6 +14,8 @@
 #include "../../Engine/Components/MeshComponent.h"
 #include "../../Engine/Components/TransformComponent.h"
 #include "../../Engine/Components/CameraComponent.h"
+#include "../../Engine/Resource.h"
+#include "../../Engine/uuid.h"
 
 #define TAB '\t'
 
@@ -167,14 +169,18 @@ json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::fi
 
     auto* meshComponent = static_cast<MeshComponent*>(gameObject.GetComponent(ComponentType::MESH));
 
-    if (meshComponent) {
+    if (meshComponent && meshComponent->m_mesh) {
         std::string meshFileName = gameObject.GetID() + ".jleMesh";
 
         std::filesystem::path meshPath = assetDirectory / "Meshes" / meshFileName;
 
         ImportMeshToCustomFile(*meshComponent->m_mesh, meshPath.string());
 
-        data["mesh"] = std::filesystem::relative(meshPath, jsonPath.parent_path()).generic_string();
+        std::string uuid = GetOrCreateMetaFile(meshPath, ResourceType::MESH);
+
+        if (!uuid.empty()) {
+            data["mesh"] = uuid;
+        }
     }
 
     auto* materialComponent = static_cast<MaterialComponent*>(gameObject.GetComponent(ComponentType::MATERIAL));
@@ -186,7 +192,11 @@ json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::fi
 
         ImportTextureToCustomFile(materialComponent->m_Texture->m_fileName, texturePath.string());
 
-        data["texture"] = std::filesystem::relative(texturePath, jsonPath.parent_path()).generic_string();
+        std::string uuid = GetOrCreateMetaFile(texturePath, ResourceType::TEXTURE);
+
+        if (!uuid.empty()) {
+            data["texture"] = uuid;
+        }
     }
     //Camera component
 
@@ -278,4 +288,59 @@ void Editor::Importer::ImportSceneToJsonFile(Engine::Scene& scene, std::string n
     sceneFile.close();
 
     LOG("Imported scene: " + name);
+}
+
+std::string Editor::Importer::GetOrCreateMetaFile(const std::filesystem::path& path, ResourceType resourceType) {
+    std::filesystem::path metaPath = path.string() + ".meta";
+    //if the meta file exists, get the uuid instead
+    if (std::filesystem::exists(metaPath)) {
+        std::ifstream metaFile(metaPath);
+        if (metaFile.is_open()) {
+            json meta;
+            metaFile >> meta;
+            return meta["uuid"].get<std::string>();
+        }
+    }
+    //create a the meta file
+    std::string uuid = uuid::generate_uuid_v4();
+    json meta = {
+        { "version", 1 },
+        { "uuid", uuid },
+        { "type", resourceType },
+        { "libraryPath", path.filename().generic_string() },
+        { "lastModified", GetCurrentTimestamp() }
+    };
+
+    std::ofstream metaFile(metaPath);
+
+    if (!metaFile.is_open()) {
+        LOG_ERROR("Could not create meta file: " + metaPath.string());
+        return "";
+    }
+
+    metaFile << meta.dump(4);
+    metaFile.close();
+
+    LOG("Created metadata file: " + metaPath.string());
+    return uuid;
+}
+
+int64_t Editor::Importer::GetCurrentTimestamp() {
+    return std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
+}
+
+int64_t Editor::Importer::GetTimestampFromMetaFile(const std::filesystem::path& path) {
+    if (path.extension() != ".meta") {
+        LOG_ERROR("Tried to access a not .meta file: " + path.string());
+        return -1;
+    }
+    std::ifstream metaFile(path);
+    if (!metaFile.is_open()) {
+        LOG_ERROR("Could not open meta file: " + path.string());
+        return -1;
+    }
+
+    json meta;
+    metaFile >> meta;
+    return meta.value("lastModified", int64_t(-1));
 }
