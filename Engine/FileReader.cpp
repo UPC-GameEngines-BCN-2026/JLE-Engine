@@ -6,6 +6,8 @@
 #include "Components/TransformComponent.h"
 #include "Components/MeshComponent.h"
 #include "Components/MaterialComponent.h"
+#include "../Editor/App.h"
+#include "Modules/ResourceManager.h"
 
 json FileReader::GetFile(const char* path) {
 	std::ifstream file(path);
@@ -151,6 +153,12 @@ bool FileReader::GetMeshFromCustomFile(const char* path, Mesh& mesh) {
 	meshFile.close();
 	LOG("Read from custom mesh file: " + std::string(path));
 	mesh.PopulateBuffers();
+	if (!mesh.m_triangleNormals.empty()) {
+		mesh.PopulateFaceNormalsBuffers();
+	}
+	if (!mesh.m_vertexNormals.empty()) {
+		mesh.PopulateVertexNormalBuffers();
+	}
 	return true;
 }
 
@@ -228,31 +236,36 @@ std::unique_ptr<GameObject> FileReader::DeserializeGameObject(const json& data, 
 		}
 	}
 	if (data.contains("mesh")) {
-		std::filesystem::path meshPath = jsonDirectory / data["mesh"].get<std::string>();
-
+		std::string meshUUID = data["mesh"].get<std::string>();
 		gameObject->CreateComponents({ ComponentType::MESH });
 
 		auto* meshComponent = static_cast<MeshComponent*>(gameObject->GetComponent(ComponentType::MESH));
 
 		if (meshComponent) {
-			if (GetMeshFromCustomFile(meshPath.string().c_str(), *meshComponent->m_mesh)) {
-				LOG("Got mesh from path: " + meshPath.string());
+			meshComponent->SetMeshResource(App::GetInstance().resourceManager.get(), meshUUID);
+			if (meshComponent->m_mesh) {
+				LOG("Got mesh from path: " + meshUUID);
 			}
 			else {
-				LOG_ERROR("failed to get mesh from path: " + meshPath.string());
+				LOG_ERROR("failed to get mesh from path: " + meshUUID);
 			}
 		}
 	}
 	if (data.contains("texture")) {
-		std::filesystem::path texturePath = jsonDirectory / data["texture"].get<std::string>();
-
+		std::string textureUUID = data["texture"].get<std::string>();
 		gameObject->CreateComponents({ ComponentType::MATERIAL });
 
 		auto* materialComponent = static_cast<MaterialComponent*>(gameObject->GetComponent(ComponentType::MATERIAL));
 
 		if (materialComponent) {
-			materialComponent->m_Texture = GetTextureFromCustomFile(texturePath.string().c_str());
+			materialComponent->SetTextureResource(App::GetInstance().resourceManager.get(), textureUUID);
 			materialComponent->m_hasTexture = (materialComponent->m_Texture != nullptr);
+			if (materialComponent->m_Texture) {
+				LOG("Loaded texture resource: " + textureUUID);
+			}
+			else {
+				LOG_ERROR("Failed to load texture resource: " + textureUUID);
+			}
 		}
 	}
 

@@ -25,9 +25,19 @@ void MaterialComponent::CleanUp() {
 	m_resourceManager = nullptr;
 	m_hasTexture = false;
 	m_Texture = nullptr;
+
+	if (m_id != 0) {
+		glDeleteTextures(1, &m_id);
+		m_id = 0;
+	}
 }
 
 void MaterialComponent::SetTextureResource(Engine::ResourceManager* resourceManager, const std::string& uuid) {
+	if (m_resourceManager == resourceManager && m_textureUUID == uuid && m_Texture != nullptr) {
+		return;
+	}
+	CleanUp();
+
 	// Release the previous resource, if there is one.
 	if (m_resourceManager && !m_textureUUID.empty()) {
 		m_resourceManager->ReleaseResource(m_textureUUID);
