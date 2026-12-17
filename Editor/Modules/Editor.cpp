@@ -999,6 +999,7 @@ void Editor::EditorModule::ScansAssets() {
             if (!std::filesystem::exists(existingResource->libraryPath) || std::filesystem::last_write_time(assetPath) > std::filesystem::last_write_time(existingResource->libraryPath)) {
                 if (existingResource->resourceType == ResourceType::TEXTURE) {
                     App::GetInstance().importer->ImportTextureToCustomFile(assetPath,existingResource->libraryPath);
+                    App::GetInstance().importer->GetOrCreateMetaFile(existingResource->libraryPath, ResourceType::TEXTURE, existingResource->uuid, assetPath);
                     LOG("Texture Asset re-imported: " + assetPath);
                 }
                 else if (existingResource->resourceType == ResourceType::MODEL) {
@@ -1023,8 +1024,8 @@ void Editor::EditorModule::ScansAssets() {
             metadata.libraryPath = "Library/" + metadata.uuid + ".jleTexture";
 
             App::GetInstance().importer->ImportTextureToCustomFile(metadata.assetPath, metadata.libraryPath);
-
-            if (std::filesystem::exists(metadata.libraryPath)) {
+            std::string uuid = App::GetInstance().importer->GetOrCreateMetaFile(metadata.libraryPath, metadata.resourceType, metadata.uuid, metadata.assetPath);
+            if (!uuid.empty()) {
                 resourceManager.RegisterResource(metadata);
 				changedAssets = true;
                 LOG("Asset registered: " + assetPath);
@@ -1049,11 +1050,12 @@ void Editor::EditorModule::ScansAssets() {
             metadata.libraryPath = "Library/" + metadata.uuid + "/" + metadata.uuid + ".jleModel";
 
             App::GetInstance().importer->ImportModelToJsonFile(*model,metadata.uuid);
-
-            if (std::filesystem::exists(metadata.libraryPath)) {
+            std::string uuid = App::GetInstance().importer->GetOrCreateMetaFile(metadata.libraryPath, metadata.resourceType, metadata.uuid, metadata.assetPath);
+            if (!uuid.empty()) {
                 resourceManager.RegisterResource(metadata);
                 changedAssets = true;
                 LOG("Model registered: " + assetPath);
+                App::GetInstance().resourceManager->ScanLibraryFolder();
             }
             else{
                 LOG("Failed to register Model Asset: " + assetPath);

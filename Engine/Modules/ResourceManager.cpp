@@ -29,7 +29,9 @@ bool Engine::ResourceManager::Awake() {
 	}
 
 	LoadResourcesDBFile("Library/resource.db");
-	return true;
+
+	ScanLibraryFolder();
+	return SaveResourcesDBFile("Library/resource.db");
 }
 
 bool Engine::ResourceManager::PostUpdate() {
@@ -139,7 +141,7 @@ Resource* Engine::ResourceManager::CreateResource(const char* libraryFile, std::
 		break;
 	}
 	default: {
-		LOG("Unsupported resource, enum: " + resourceType);
+		LOG("Unsupported resource, enum: " + (int)resourceType);
 		break;
 	}
 
@@ -215,4 +217,65 @@ bool Engine::ResourceManager::RemoveDeletedResources() {
 		}
 	}
 	return Change;
+}
+
+void Engine::ResourceManager::ScanLibraryFolder() {
+	if (!std::filesystem::exists("Library")) {
+		return;
+	}
+
+	for (const auto& entry : std::filesystem::recursive_directory_iterator("Library")) {
+
+		if (!entry.is_regular_file()) {
+			continue;
+		}
+
+		if (entry.path().extension() == ".meta") {
+			//Make a function to resgister a resource from meta file
+			RegisterResourceFromMetaFile(entry.path());
+		}
+	}
+
+	LOG("ResourceManaher: scanned Library folder for meta files");
+}
+
+void Engine::ResourceManager::RegisterResourceFromMetaFile(const std::filesystem::path& metaPath) {
+	if (metaPath.extension() != ".meta") {
+		return;
+	}
+
+	std::ifstream metaFile(metaPath);
+
+	if (!metaFile.is_open()) {
+		LOG_ERROR("Could not open meta file: " + metaPath.string());
+		return;
+	}
+
+	json meta;
+	metaFile >> meta;
+
+	ResourceMetadata metadata;
+
+	metadata.uuid = meta["uuid"].get<std::string>();
+	metadata.resourceType = meta["type"].get<ResourceType>();
+
+	metadata.libraryPath = (metaPath.parent_path() / meta["libraryPath"].get<std::string>()).lexically_normal().generic_string();
+
+	// Preserve the original source path if already registered.
+	auto it = m_resourceDB.find(metadata.uuid);
+
+	if (it != m_resourceDB.end()) {
+		metadata.assetPath = it->second.assetPath;
+	}
+
+	if (meta.contains("assetPath")) {
+		metadata.assetPath = meta["assetPath"].get<std::string>();
+	}
+
+	if (!std::filesystem::exists(metadata.libraryPath)) {
+		LOG_ERROR("Library resource not found: " + metadata.libraryPath);
+		return;
+	}
+
+	RegisterResource(metadata);
 }

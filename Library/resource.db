@@ -1,28 +1,28 @@
 {
     "resources": [
         {
-            "assetPath": "Assets/BIGCIGAR.png",
-            "libraryPath": "Library/490bec53-d3ce-485d-a50b-f8a63273e188.jleTexture",
-            "resourceType": 0,
-            "uuid": "490bec53-d3ce-485d-a50b-f8a63273e188"
-        },
-        {
             "assetPath": "Assets/BigBelly.png",
             "libraryPath": "Library/f16e773a-9506-494a-b81c-64ffc0efe109.jleTexture",
             "resourceType": 0,
             "uuid": "f16e773a-9506-494a-b81c-64ffc0efe109"
         },
         {
-            "assetPath": "Assets/BakerHouse.fbx",
-            "libraryPath": "Library/20f73f6c-2973-4d3e-b61d-67c85966a8dd/20f73f6c-2973-4d3e-b61d-67c85966a8dd.jleModel",
-            "resourceType": 2,
-            "uuid": "20f73f6c-2973-4d3e-b61d-67c85966a8dd"
+            "assetPath": "Assets/BIGCIGAR.png",
+            "libraryPath": "Library/490bec53-d3ce-485d-a50b-f8a63273e188.jleTexture",
+            "resourceType": 0,
+            "uuid": "490bec53-d3ce-485d-a50b-f8a63273e188"
         },
         {
             "assetPath": "Assets/ElEskeleto.png",
             "libraryPath": "Library/983e1844-ff66-4564-b85b-b070a3a8640f.jleTexture",
             "resourceType": 0,
             "uuid": "983e1844-ff66-4564-b85b-b070a3a8640f"
+        },
+        {
+            "assetPath": "Assets/BakerHouse.fbx",
+            "libraryPath": "Library/20f73f6c-2973-4d3e-b61d-67c85966a8dd/20f73f6c-2973-4d3e-b61d-67c85966a8dd.jleModel",
+            "resourceType": 2,
+            "uuid": "20f73f6c-2973-4d3e-b61d-67c85966a8dd"
         },
         {
             "assetPath": "Assets/lash.fbx",

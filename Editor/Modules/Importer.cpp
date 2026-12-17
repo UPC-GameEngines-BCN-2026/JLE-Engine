@@ -290,26 +290,46 @@ void Editor::Importer::ImportSceneToJsonFile(Engine::Scene& scene, std::string n
     LOG("Imported scene: " + name);
 }
 
-std::string Editor::Importer::GetOrCreateMetaFile(const std::filesystem::path& path, ResourceType resourceType) {
+std::string Editor::Importer::GetOrCreateMetaFile(const std::filesystem::path& path, ResourceType resourceType, const std::string& resourceUUID, const std::string& assetPath) {
+    if (!std::filesystem::exists(path)) {
+        LOG_ERROR("Asset does not exist: " + path.string());
+        return "";
+    }
+
     std::filesystem::path metaPath = path.string() + ".meta";
+    json meta = json::object();
+
     //if the meta file exists, get the uuid instead
     if (std::filesystem::exists(metaPath)) {
         std::ifstream metaFile(metaPath);
         if (metaFile.is_open()) {
             json meta;
             metaFile >> meta;
-            return meta["uuid"].get<std::string>();
+        }
+        else {
+            return "";
         }
     }
+
+    if (!meta.contains("uuid")) {
+        if (resourceUUID.empty()) {
+            meta["uuid"] = uuid::generate_uuid_v4();
+        }
+        else {
+            meta["uuid"] = resourceUUID;
+        }
+    }
+    //check if theres another duplicate
+    if (!resourceUUID.empty() && meta["uuid"].get<std::string>() != resourceUUID) {
+        LOG_ERROR("Resource UUID mismatch: " + path.string());
+        return "";
+    }
+
     //create a the meta file
-    std::string uuid = uuid::generate_uuid_v4();
-    json meta = {
-        { "version", 1 },
-        { "uuid", uuid },
-        { "type", resourceType },
-        { "libraryPath", path.filename().generic_string() },
-        { "lastModified", GetCurrentTimestamp() }
-    };
+    meta["version"] = 1;
+    meta["type"] = resourceType;
+    meta["libraryPath"] = path.filename().generic_string();
+    meta["lastModified"] = GetCurrentTimestamp();
 
     std::ofstream metaFile(metaPath);
 
@@ -322,7 +342,7 @@ std::string Editor::Importer::GetOrCreateMetaFile(const std::filesystem::path& p
     metaFile.close();
 
     LOG("Created metadata file: " + metaPath.string());
-    return uuid;
+    return meta["uuid"].get<std::string>();
 }
 
 int64_t Editor::Importer::GetCurrentTimestamp() {
