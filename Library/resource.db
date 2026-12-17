@@ -1,34 +1,34 @@
 {
     "resources": [
         {
-            "assetPath": "Assets/BigBelly.png",
-            "libraryPath": "Library/f16e773a-9506-494a-b81c-64ffc0efe109.jleTexture",
-            "resourceType": 0,
-            "uuid": "f16e773a-9506-494a-b81c-64ffc0efe109"
-        },
-        {
             "assetPath": "Assets/BIGCIGAR.png",
-            "libraryPath": "Library/490bec53-d3ce-485d-a50b-f8a63273e188.jleTexture",
+            "libraryPath": "Library/04cd09db-257d-4f0f-994f-d7e08cc7fa3d.jleTexture",
             "resourceType": 0,
-            "uuid": "490bec53-d3ce-485d-a50b-f8a63273e188"
-        },
-        {
-            "assetPath": "Assets/ElEskeleto.png",
-            "libraryPath": "Library/983e1844-ff66-4564-b85b-b070a3a8640f.jleTexture",
-            "resourceType": 0,
-            "uuid": "983e1844-ff66-4564-b85b-b070a3a8640f"
+            "uuid": "04cd09db-257d-4f0f-994f-d7e08cc7fa3d"
         },
         {
             "assetPath": "Assets/BakerHouse.fbx",
-            "libraryPath": "Library/20f73f6c-2973-4d3e-b61d-67c85966a8dd/20f73f6c-2973-4d3e-b61d-67c85966a8dd.jleModel",
+            "libraryPath": "Library/c5d57d05-52ee-42ab-bbc0-c646c98fc54d/c5d57d05-52ee-42ab-bbc0-c646c98fc54d.jleModel",
             "resourceType": 2,
-            "uuid": "20f73f6c-2973-4d3e-b61d-67c85966a8dd"
+            "uuid": "c5d57d05-52ee-42ab-bbc0-c646c98fc54d"
+        },
+        {
+            "assetPath": "Assets/ElEskeleto.png",
+            "libraryPath": "Library/d4f63b54-c57f-43a4-980b-6a8d242affe1.jleTexture",
+            "resourceType": 0,
+            "uuid": "d4f63b54-c57f-43a4-980b-6a8d242affe1"
+        },
+        {
+            "assetPath": "Assets/BigBelly.png",
+            "libraryPath": "Library/fdb2547c-5b31-488c-9c69-9f897d144f5e.jleTexture",
+            "resourceType": 0,
+            "uuid": "fdb2547c-5b31-488c-9c69-9f897d144f5e"
         },
         {
             "assetPath": "Assets/lash.fbx",
-            "libraryPath": "Library/f7d06b81-36a5-4877-8956-9aad2f4d551e/f7d06b81-36a5-4877-8956-9aad2f4d551e.jleModel",
+            "libraryPath": "Library/3fa1156b-5ff2-473c-8f6e-faca4bce53b4/3fa1156b-5ff2-473c-8f6e-faca4bce53b4.jleModel",
             "resourceType": 2,
-            "uuid": "f7d06b81-36a5-4877-8956-9aad2f4d551e"
+            "uuid": "3fa1156b-5ff2-473c-8f6e-faca4bce53b4"
         }
     ]
 }

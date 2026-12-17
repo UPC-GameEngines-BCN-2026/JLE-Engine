@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "7e1f93a3-af52-4511-9135-3bfc47cd6217",
+    "mesh": "b015475c-824b-4305-9070-35ea1ae10260",
+    "name": "Lash knuckles",
+    "texture": "6f4ffdf7-0058-453b-9c4a-a17d8a87f972",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "4fcc6361-ec9f-45b0-88ea-eed6ba6df73b",
+    "mesh": "af9d70fb-a8c6-4628-b95f-48a64db01aec",
+    "name": "teeth_upper",
+    "texture": "dc5f953c-b590-43a9-a02f-e0b05162564e",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

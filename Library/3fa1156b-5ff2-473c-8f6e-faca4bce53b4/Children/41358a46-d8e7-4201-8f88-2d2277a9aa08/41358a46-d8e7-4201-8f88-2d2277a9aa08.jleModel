@@ -1,0 +1,27 @@
+{
+    "active": true,
+    "children": [
+        "Children/4fcc6361-ec9f-45b0-88ea-eed6ba6df73b/4fcc6361-ec9f-45b0-88ea-eed6ba6df73b.jleModel",
+        "Children/6b7f928e-bd7d-405b-ad80-e0aea24f4b5a/6b7f928e-bd7d-405b-ad80-e0aea24f4b5a.jleModel"
+    ],
+    "id": "41358a46-d8e7-4201-8f88-2d2277a9aa08",
+    "name": "teeth_upper",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.00000762939453,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            100.0,
+            100.0,
+            100.0
+        ]
+    },
+    "version": 1
+}

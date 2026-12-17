@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "42b40a21-4885-4eae-bce6-9bf152f82bc3",
+    "mesh": "4b22ad5b-3a0b-41dd-ae81-b5a6a9f64c06",
+    "name": "tongue",
+    "texture": "fc18e09d-8de8-4d93-8742-fd42d09bef66",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}
