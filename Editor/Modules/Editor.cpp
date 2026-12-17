@@ -1020,7 +1020,7 @@ void Editor::EditorModule::ScansAssets() {
             metadata.uuid = uuid::generate_uuid_v4();
             metadata.assetPath = assetPath;
             metadata.resourceType = ResourceType::TEXTURE;
-            metadata.libraryPath = "Library/" + metadata.uuid + ".jleTextre";
+            metadata.libraryPath = "Library/" + metadata.uuid + ".jleTexture";
 
             App::GetInstance().importer->ImportTextureToCustomFile(metadata.assetPath, metadata.libraryPath);
 
