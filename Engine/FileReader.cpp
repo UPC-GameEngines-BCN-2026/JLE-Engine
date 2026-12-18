@@ -53,8 +53,9 @@ EditorSettings FileReader::GetEditorSettings()
 	bool showInspector = file["showInspector"];
 	bool showConsole = file["showConsole"];
 	bool showHierarchy = file["showHierarchy"];
+	bool showAssets = file["showAssets"];
 
-	return EditorSettings(showAbout, showConfig, showScene, showInspector, showConsole, showHierarchy);
+	return EditorSettings(showAbout, showConfig, showScene, showInspector, showConsole, showHierarchy, showAssets);
 }
 
 void FileReader::SetEditorSettings(const EditorSettings& editorSettings)
@@ -68,6 +69,7 @@ void FileReader::SetEditorSettings(const EditorSettings& editorSettings)
 	editorSettingsFile["showInspector"] = editorSettings.showInspector;
 	editorSettingsFile["showConsole"] = editorSettings.showConsole;
 	editorSettingsFile["showHierarchy"] = editorSettings.showHierarchy;
+	editorSettingsFile["showAssets"] = editorSettings.showAssets;
 
 	std::ofstream out(path);
 	out << std::setw(4) << editorSettingsFile << std::endl;

@@ -4,5 +4,6 @@
     "showConsole": true,
     "showInspector": true,
     "showScene": true,
-    "showHierarchy": true
+    "showHierarchy": true,
+    "showAssets": true
 }

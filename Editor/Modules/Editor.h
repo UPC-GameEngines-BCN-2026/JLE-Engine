@@ -1,6 +1,8 @@
 #pragma once
 #include <stdio.h>
 #include <iostream>
+#include <fstream>
+#include <filesystem>
 #include <string>
 #include <vector>
 #include "../../Engine/Module.h"
@@ -77,9 +79,7 @@ namespace Editor {
         //Pending Changes of Texture by the buttons
         void ChangeSavedTexture();
 
-		
-
-
+        void ShowAssetFolderTree(const std::filesystem::path& path);
 
     public:
         // Window Resolution
@@ -90,7 +90,7 @@ namespace Editor {
         ImGuiWindowFlags m_flags;
 
         ImGuizmo::OPERATION m_currentOperation = ImGuizmo::TRANSLATE;
-
+        std::filesystem::path m_root = "./Assets/";
     private:
         std::string m_fileToLoad3D;
 

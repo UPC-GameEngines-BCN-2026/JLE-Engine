@@ -446,10 +446,8 @@ bool Editor::EditorModule::PostUpdate() {
             }
 
             ShowGameObjectHierarchy(App::GetInstance().scene->GetRootGameObject());
-            
-            ImGui::End();
         }
-
+        ImGui::End();
         if (m_pendingReparentChild && m_pendingReparentParent) {
             ReparentGameObject(m_pendingReparentChild, m_pendingReparentParent);
             m_pendingReparentChild = nullptr;
@@ -607,7 +605,13 @@ bool Editor::EditorModule::PostUpdate() {
             }
             else {
                 ImGui::Text("No object selected.");
-                }
+            }
+        }
+        ImGui::End();
+        if (m_editorSettings.showAssets) {
+            if (ImGui::Begin("Assets")) {
+                ShowAssetFolderTree(m_root);
+            }
         }
         ImGui::End();
     }
@@ -1050,4 +1054,29 @@ void Editor::EditorModule::ScansAssets() {
         resourceManager.SaveResourcesDBFile("Library/resource.db");
     }
     
+}
+
+void Editor::EditorModule::ShowAssetFolderTree(const std::filesystem::path& path)
+{
+    for (const auto& entry : std::filesystem::directory_iterator(path))
+    {
+        const bool isDir = entry.is_directory();
+        const std::string name = entry.path().filename().string();
+
+        if (isDir)
+        {
+            ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_OpenOnArrow;
+
+            bool open = ImGui::TreeNodeEx(name.c_str(), flags);
+            if (open)
+            {
+                ShowAssetFolderTree(entry.path());
+                ImGui::TreePop();
+            }
+        }
+        else
+        {
+            ImGui::TreeNodeEx(name.c_str(), ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen);
+        }
+    }
 }
