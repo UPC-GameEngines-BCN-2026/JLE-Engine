@@ -21,7 +21,6 @@ struct EditorSettings {
 	bool showInspector;
 	bool showConsole;
 	bool showHierarchy;
-	bool showAssets;
 
 	EditorSettings() {
 		showAbout = false;
@@ -30,17 +29,15 @@ struct EditorSettings {
 		showInspector = true;
 		showConsole = true;
 		showHierarchy = true;
-		showAssets = true;
 	}
 
-	EditorSettings(const bool& showAbout, const bool& showConfig, const bool& showScene, const bool& showInspector, const bool& showConsole, const bool& showHierarchy, const bool& showAssets) {
+	EditorSettings(const bool& showAbout, const bool& showConfig, const bool& showScene, const bool& showInspector, const bool& showConsole, const bool& showHierarchy) {
 		this->showAbout = showAbout;
 		this->showConfig = showConfig;
 		this->showScene = showScene;
 		this->showInspector = showInspector;
 		this->showConsole = showConsole;
 		this->showHierarchy = showHierarchy;
-		this->showAssets = showAssets;
 	}
 };
 
