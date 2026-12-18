@@ -34,7 +34,7 @@ public:
 
 	std::string m_meshUUID;
 	Mesh* m_mesh = nullptr;
-
+	int m_importMeshIndex = -1;
 private:
 	Engine::ResourceManager* m_resourceManager = nullptr;
 };

@@ -19,17 +19,21 @@ namespace Editor {
 
 		~Importer();
 
-		void ImportMeshToCustomFile(const Mesh& mesh, const std::string& path);
+		bool ImportMeshToCustomFile(const Mesh& mesh, const std::string& path);
 
-		void ImportTextureToCustomFile(const std::string& fileName, const std::string& path);
+		bool ImportTextureToCustomFile(const std::string& fileName, const std::string& path);
 
-		void ImportModelToJsonFile(GameObject& gameObject, std::string name = "gameObject");
+		bool ImportModelToJsonFile(GameObject& gameObject, std::string name = "gameObject", const std::string& assetPath);
 
-		json SerializeGameObject(GameObject& gameObject, const std::filesystem::path& jsonPath, const std::filesystem::path& assetDirectory, const std::filesystem::path& objectDirectory);
+		json SerializeGameObject(GameObject& gameObject, const std::filesystem::path& jsonPath, const std::filesystem::path& assetDirectory, const std::filesystem::path& objectDirectory, json* meta = nullptr);
 
 		void ImportSceneToJsonFile(Engine::Scene& scene, std::string name);
 
-		std::string GetOrCreateMetaFile(const std::filesystem::path& path, ResourceType type, const std::string& resourceUUID = "", const std::string& assetPath = "");
+		std::string GetOrCreateMetaFile(const std::filesystem::path& path, ResourceType type, const std::string& resourceUUID, const std::string& assetPath);
+
+		std::string GetOrCreateSubResource(json& meta, const std::string& resourceKey, ResourceType resourceType);
+
+		bool SaveMetaFile(const std::filesystem::path& metaPath, const json& meta);
 	private:
 		int64_t GetCurrentTimestamp();
 

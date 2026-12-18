@@ -21,16 +21,10 @@ Engine::ResourceManager::~ResourceManager() {
 bool Engine::ResourceManager::Awake() {
 	std::filesystem::create_directories("Library");
 
-	if (!std::filesystem::exists("Library/resource.db")) {
-		std::ofstream file("Library/resource.db");
-		file << R"({"resources": []})";
-		file.close();
-		LOG("resource.db Creatd");
-	}
+	m_resourceDB.clear();
 
-	LoadResourcesDBFile("Library/resource.db");
+	ScanMetaFiles();
 
-	ScanLibraryFolder();
 	return SaveResourcesDBFile("Library/resource.db");
 }
 
@@ -219,8 +213,8 @@ bool Engine::ResourceManager::RemoveDeletedResources() {
 	return Change;
 }
 
-void Engine::ResourceManager::ScanLibraryFolder() {
-	if (!std::filesystem::exists("Library")) {
+void Engine::ResourceManager::ScanMetaFiles() {
+	if (!std::filesystem::exists("Assets")) {
 		return;
 	}
 
@@ -236,7 +230,7 @@ void Engine::ResourceManager::ScanLibraryFolder() {
 		}
 	}
 
-	LOG("ResourceManaher: scanned Library folder for meta files");
+	LOG("ResourceManaher: scanned Assets folder for meta files, resource count: " m_resourceDB.size());
 }
 
 void Engine::ResourceManager::RegisterResourceFromMetaFile(const std::filesystem::path& metaPath) {
@@ -259,7 +253,7 @@ void Engine::ResourceManager::RegisterResourceFromMetaFile(const std::filesystem
 	metadata.uuid = meta["uuid"].get<std::string>();
 	metadata.resourceType = meta["type"].get<ResourceType>();
 
-	metadata.libraryPath = (metaPath.parent_path() / meta["libraryPath"].get<std::string>()).lexically_normal().generic_string();
+	metadata.libraryPath = meta["libraryPath"].get<std::string>();
 
 	// Preserve the original source path if already registered.
 	auto it = m_resourceDB.find(metadata.uuid);
@@ -278,4 +272,21 @@ void Engine::ResourceManager::RegisterResourceFromMetaFile(const std::filesystem
 	}
 
 	RegisterResource(metadata);
+
+	if (meta.contains("subResources")) {
+
+		for (const auto& entry : meta["subResources"].items()) {
+
+			const auto& subResource = entry.value();
+			ResourceMetadata subMetadata;
+
+			subMetadata.uuid = subResource["uuid"].get<std::string>();
+			subMetadata.resourceType = subResource["type"].get<ResourceType>();
+			subMetadata.libraryPath = subResource["libraryPath"].get<std::string>();
+
+			subMetadata.assetPath = "";
+
+			RegisterResource(subMetadata);
+		}
+	}
 }

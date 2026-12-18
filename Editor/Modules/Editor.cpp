@@ -985,14 +985,23 @@ void Editor::EditorModule::ScansAssets() {
     bool changedAssets = false;
 
     for (const auto& entry : std::filesystem::recursive_directory_iterator("Assets")) {
-
+        
         if (!entry.is_regular_file()) {
             continue;
         }
 
         std::string assetPath = entry.path().generic_string();
         std::string extension = entry.path().extension().string();
+        if (extension == ".meta") {
+            continue;
+        }
+        std::filesystem::path metaPath = assetPath + ".meta";
 
+        if (std::filesystem::exists(metaPath) &&
+            resourceManager.GetResourceMetadata(assetPath) == nullptr) {
+            resourceManager.RegisterResourceFromMetaFile(metaPath);
+            changedAssets = true;
+        }
         const auto* existingResource = resourceManager.GetResourceMetadata(assetPath);
 
         if (existingResource != nullptr) {
@@ -1000,13 +1009,17 @@ void Editor::EditorModule::ScansAssets() {
                 if (existingResource->resourceType == ResourceType::TEXTURE) {
                     App::GetInstance().importer->ImportTextureToCustomFile(assetPath,existingResource->libraryPath);
                     App::GetInstance().importer->GetOrCreateMetaFile(existingResource->libraryPath, ResourceType::TEXTURE, existingResource->uuid, assetPath);
+                    changedAssets = true;
                     LOG("Texture Asset re-imported: " + assetPath);
                 }
                 else if (existingResource->resourceType == ResourceType::MODEL) {
                     auto model = App::GetInstance().modelLoader->LoadMesh(assetPath);
                     if (model != nullptr) {
-                        App::GetInstance().importer->ImportModelToJsonFile(*model,existingResource->uuid);
-                        LOG("Model Asset re-imported: " + assetPath);
+                        if (App::GetInstance().importer->ImportModelToJsonFile(*model, existingResource->uuid, assetPath)) {
+                            resourceManager.RegisterResourceFromMetaFile(metaPath);
+                            changedAssets = true;
+                            LOG("Model Asset re-imported: " + assetPath);
+                        }
                     }
                 }
             }
@@ -1025,9 +1038,10 @@ void Editor::EditorModule::ScansAssets() {
 
             App::GetInstance().importer->ImportTextureToCustomFile(metadata.assetPath, metadata.libraryPath);
             std::string uuid = App::GetInstance().importer->GetOrCreateMetaFile(metadata.libraryPath, metadata.resourceType, metadata.uuid, metadata.assetPath);
-            if (!uuid.empty()) {
-                resourceManager.RegisterResource(metadata);
-				changedAssets = true;
+
+            if (!uuid.empty() && std::filesystem::exists(metadata.libraryPath)) {
+                resourceManager.RegisterResourceFromMetaFile(metaPath);
+                changedAssets = true;
                 LOG("Asset registered: " + assetPath);
             }
             else {
@@ -1035,13 +1049,13 @@ void Editor::EditorModule::ScansAssets() {
             }
         }
         else if (extension == ".fbx" || extension == ".obj") {
-
             auto model = App::GetInstance().modelLoader->LoadMesh(assetPath);
 
             if (!model) {
                 LOG("Failed to load model: " + assetPath);
                 continue;
             }
+
             Engine::ResourceMetadata metadata;
 
             metadata.uuid = uuid::generate_uuid_v4();
@@ -1049,25 +1063,20 @@ void Editor::EditorModule::ScansAssets() {
             metadata.resourceType = ResourceType::MODEL;
             metadata.libraryPath = "Library/" + metadata.uuid + "/" + metadata.uuid + ".jleModel";
 
-            App::GetInstance().importer->ImportModelToJsonFile(*model,metadata.uuid);
-            std::string uuid = App::GetInstance().importer->GetOrCreateMetaFile(metadata.libraryPath, metadata.resourceType, metadata.uuid, metadata.assetPath);
-            if (!uuid.empty()) {
-                resourceManager.RegisterResource(metadata);
+            if (App::GetInstance().importer->ImportModelToJsonFile(*model, metadata.uuid, assetPath)) {
+                resourceManager.RegisterResourceFromMetaFile(metaPath);
                 changedAssets = true;
                 LOG("Model registered: " + assetPath);
-                App::GetInstance().resourceManager->ScanLibraryFolder();
             }
-            else{
+            else {
                 LOG("Failed to register Model Asset: " + assetPath);
             }
-
-            LOG("Model loaded: " + assetPath);
         }
     }
 
-    if (resourceManager.RemoveDeletedResources()) {
+    /*if (resourceManager.RemoveDeletedResources()) {
         changedAssets = true;
-    }
+    }*/
 
     if (changedAssets) {
         resourceManager.SaveResourcesDBFile("Library/resource.db");

@@ -192,6 +192,7 @@ std::unique_ptr<GameObject> Editor::ModelLoader::ProcessNode(const aiNode* node,
 			auto* meshChildmeshComponent = static_cast<MeshComponent*>(meshChild->GetComponent(ComponentType::MESH));
 
 			meshChildmeshComponent->m_mesh = new Mesh();
+			meshChildmeshComponent->m_importMeshIndex =	node->mMeshes[a];
 
 			if (pScene->mMeshes[node->mMeshes[a]]->HasNormals() && pScene->mMeshes[node->mMeshes[a]]->HasTextureCoords(0)) {
 				meshChildmeshComponent->m_mesh->m_vertexLayout.SetLayout(VertexLayoutType::PosNUV);
