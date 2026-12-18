@@ -1,0 +1,39 @@
+{
+    "active": true,
+    "children": [
+        "Children/2b45f883-8d3f-4610-a0d3-451f1e4ac4a9/2b45f883-8d3f-4610-a0d3-451f1e4ac4a9.jleModel",
+        "Children/b055844a-d260-40a3-b2da-081ffeb9d2be/b055844a-d260-40a3-b2da-081ffeb9d2be.jleModel",
+        "Children/c310ee99-eb4e-483f-a88c-72a72ebb0d10/c310ee99-eb4e-483f-a88c-72a72ebb0d10.jleModel",
+        "Children/cc5cad6d-93c3-4636-9396-d04bc9972680/cc5cad6d-93c3-4636-9396-d04bc9972680.jleModel",
+        "Children/52102520-b091-4ef3-835b-1653bbe9d806/52102520-b091-4ef3-835b-1653bbe9d806.jleModel",
+        "Children/d5829087-bb69-4365-925e-66ee89415cd6/d5829087-bb69-4365-925e-66ee89415cd6.jleModel",
+        "Children/1167b543-b652-48ec-8b45-3112d835c158/1167b543-b652-48ec-8b45-3112d835c158.jleModel",
+        "Children/88aa8d90-f6f7-41b2-b223-663c29b5c51e/88aa8d90-f6f7-41b2-b223-663c29b5c51e.jleModel",
+        "Children/4693d30c-e3d6-4d68-aa89-5a28cd80ab92/4693d30c-e3d6-4d68-aa89-5a28cd80ab92.jleModel",
+        "Children/b3de4c16-a2d4-4869-9da8-e793f48020aa/b3de4c16-a2d4-4869-9da8-e793f48020aa.jleModel",
+        "Children/be46125e-fb10-438f-bf2b-c37548aff018/be46125e-fb10-438f-bf2b-c37548aff018.jleModel",
+        "Children/c0577f04-f7be-476b-af06-4a6f1096547b/c0577f04-f7be-476b-af06-4a6f1096547b.jleModel",
+        "Children/ba6cad74-82a9-4e77-b385-8183325f2da1/ba6cad74-82a9-4e77-b385-8183325f2da1.jleModel",
+        "Children/1756e8ac-32c4-47ed-ac19-e3fa1c76dfbe/1756e8ac-32c4-47ed-ac19-e3fa1c76dfbe.jleModel"
+    ],
+    "id": "1d1a934c-0668-4f9f-9b1e-8cc0e3a46a51",
+    "name": "lash",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

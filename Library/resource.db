@@ -1,46 +1,118 @@
 {
     "resources": [
         {
+            "assetPath": "",
+            "libraryPath": "Library/3b064560-c385-4541-a6db-e4dc1e9ee498/Assets/Meshes/7cf51cce-8594-4b59-b90e-9a5684bbd15e.jleMesh",
+            "resourceType": 1,
+            "uuid": "7cf51cce-8594-4b59-b90e-9a5684bbd15e"
+        },
+        {
+            "assetPath": "",
+            "libraryPath": "Library/8e1b40ec-5751-462e-9ac6-39b2e7f31699/Assets/Meshes/b945ea4e-2135-41d7-861a-8eaa26e2f02e.jleMesh",
+            "resourceType": 1,
+            "uuid": "b945ea4e-2135-41d7-861a-8eaa26e2f02e"
+        },
+        {
             "assetPath": "Assets/BigBelly.png",
-            "libraryPath": "Library/f16e773a-9506-494a-b81c-64ffc0efe109.jleTexture",
+            "libraryPath": "Library/dd242560-0f04-4086-8604-87cde0a61076.jleTexture",
             "resourceType": 0,
-            "uuid": "f16e773a-9506-494a-b81c-64ffc0efe109"
+            "uuid": "dd242560-0f04-4086-8604-87cde0a61076"
         },
         {
             "assetPath": "Assets/BIGCIGAR.png",
-            "libraryPath": "Library/490bec53-d3ce-485d-a50b-f8a63273e188.jleTexture",
+            "libraryPath": "Library/5d073cb3-65c7-48e3-b50a-2f04f3cb723d.jleTexture",
             "resourceType": 0,
-            "uuid": "490bec53-d3ce-485d-a50b-f8a63273e188"
+            "uuid": "5d073cb3-65c7-48e3-b50a-2f04f3cb723d"
         },
         {
             "assetPath": "Assets/ElEskeleto.png",
-            "libraryPath": "Library/983e1844-ff66-4564-b85b-b070a3a8640f.jleTexture",
+            "libraryPath": "Library/af15da26-b45a-4d92-84b8-0f0b68ecb066.jleTexture",
             "resourceType": 0,
-            "uuid": "983e1844-ff66-4564-b85b-b070a3a8640f"
+            "uuid": "af15da26-b45a-4d92-84b8-0f0b68ecb066"
         },
         {
             "assetPath": "Assets/BakerHouse.fbx",
-            "libraryPath": "Library/20f73f6c-2973-4d3e-b61d-67c85966a8dd/20f73f6c-2973-4d3e-b61d-67c85966a8dd.jleModel",
+            "libraryPath": "Library/3b064560-c385-4541-a6db-e4dc1e9ee498/3b064560-c385-4541-a6db-e4dc1e9ee498.jleModel",
             "resourceType": 2,
-            "uuid": "20f73f6c-2973-4d3e-b61d-67c85966a8dd"
+            "uuid": "3b064560-c385-4541-a6db-e4dc1e9ee498"
         },
         {
             "assetPath": "Assets/lash.fbx",
-            "libraryPath": "Library/f7d06b81-36a5-4877-8956-9aad2f4d551e/f7d06b81-36a5-4877-8956-9aad2f4d551e.jleModel",
+            "libraryPath": "Library/8e1b40ec-5751-462e-9ac6-39b2e7f31699/8e1b40ec-5751-462e-9ac6-39b2e7f31699.jleModel",
             "resourceType": 2,
-            "uuid": "f7d06b81-36a5-4877-8956-9aad2f4d551e"
+            "uuid": "8e1b40ec-5751-462e-9ac6-39b2e7f31699"
         },
         {
-            "assetPath": "Assets/textures/Building_V01_C.png",
-            "libraryPath": "Library/7e51a3ed-2c9c-45e0-a2cc-11d4a1252691.jleTexture",
+            "assetPath": "",
+            "libraryPath": "Library/3b064560-c385-4541-a6db-e4dc1e9ee498/Assets/Textures/4adb8757-0691-43e7-9999-7348eda0495e.jleTexture",
             "resourceType": 0,
-            "uuid": "7e51a3ed-2c9c-45e0-a2cc-11d4a1252691"
+            "uuid": "4adb8757-0691-43e7-9999-7348eda0495e"
         },
         {
-            "assetPath": "Assets/textures/Building_V02_C.png",
-            "libraryPath": "Library/e85c7971-35fe-48bb-b1e6-907752b1177b.jleTexture",
+            "assetPath": "",
+            "libraryPath": "Library/3b064560-c385-4541-a6db-e4dc1e9ee498/Assets/Meshes/b75eccc0-4cb6-4b18-babf-6e60b509ae71.jleMesh",
+            "resourceType": 1,
+            "uuid": "b75eccc0-4cb6-4b18-babf-6e60b509ae71"
+        },
+        {
+            "assetPath": "",
+            "libraryPath": "Library/8e1b40ec-5751-462e-9ac6-39b2e7f31699/Assets/Meshes/b6c5d293-b951-46a9-81f6-1ac899d6b47a.jleMesh",
+            "resourceType": 1,
+            "uuid": "b6c5d293-b951-46a9-81f6-1ac899d6b47a"
+        },
+        {
+            "assetPath": "",
+            "libraryPath": "Library/8e1b40ec-5751-462e-9ac6-39b2e7f31699/Assets/Meshes/5000453a-5ac2-4529-8b64-30e20ef80a93.jleMesh",
+            "resourceType": 1,
+            "uuid": "5000453a-5ac2-4529-8b64-30e20ef80a93"
+        },
+        {
+            "assetPath": "",
+            "libraryPath": "Library/8e1b40ec-5751-462e-9ac6-39b2e7f31699/Assets/Meshes/4ba725a6-927d-47f2-9fdf-ee89e02069cf.jleMesh",
+            "resourceType": 1,
+            "uuid": "4ba725a6-927d-47f2-9fdf-ee89e02069cf"
+        },
+        {
+            "assetPath": "",
+            "libraryPath": "Library/8e1b40ec-5751-462e-9ac6-39b2e7f31699/Assets/Meshes/29ef7d60-35c7-4e7f-8b13-112eb2e75e4e.jleMesh",
+            "resourceType": 1,
+            "uuid": "29ef7d60-35c7-4e7f-8b13-112eb2e75e4e"
+        },
+        {
+            "assetPath": "",
+            "libraryPath": "Library/8e1b40ec-5751-462e-9ac6-39b2e7f31699/Assets/Meshes/969a5b2b-db87-476a-a327-befb7247e9aa.jleMesh",
+            "resourceType": 1,
+            "uuid": "969a5b2b-db87-476a-a327-befb7247e9aa"
+        },
+        {
+            "assetPath": "",
+            "libraryPath": "Library/8e1b40ec-5751-462e-9ac6-39b2e7f31699/Assets/Meshes/37db24be-0e8e-4b8c-b5ab-60e512ddf752.jleMesh",
+            "resourceType": 1,
+            "uuid": "37db24be-0e8e-4b8c-b5ab-60e512ddf752"
+        },
+        {
+            "assetPath": "",
+            "libraryPath": "Library/8e1b40ec-5751-462e-9ac6-39b2e7f31699/Assets/Meshes/bbc35dd7-565b-4b83-99a5-84614f7fc783.jleMesh",
+            "resourceType": 1,
+            "uuid": "bbc35dd7-565b-4b83-99a5-84614f7fc783"
+        },
+        {
+            "assetPath": "",
+            "libraryPath": "Library/8e1b40ec-5751-462e-9ac6-39b2e7f31699/Assets/Meshes/0df56ed2-436d-466d-b1ac-72264afadc61.jleMesh",
+            "resourceType": 1,
+            "uuid": "0df56ed2-436d-466d-b1ac-72264afadc61"
+        },
+        {
+            "assetPath": "",
+            "libraryPath": "Library/8e1b40ec-5751-462e-9ac6-39b2e7f31699/Assets/Meshes/f10d364e-8035-4c60-b31d-2e06196b7101.jleMesh",
+            "resourceType": 1,
+            "uuid": "f10d364e-8035-4c60-b31d-2e06196b7101"
+        },
+        {
+            "assetPath": "",
+            "libraryPath": "Library/8e1b40ec-5751-462e-9ac6-39b2e7f31699/Assets/Textures/28ee1c27-1aa9-4d61-8148-cb50ab64f72e.jleTexture",
             "resourceType": 0,
-            "uuid": "e85c7971-35fe-48bb-b1e6-907752b1177b"
+            "uuid": "28ee1c27-1aa9-4d61-8148-cb50ab64f72e"
         }
     ]
 }

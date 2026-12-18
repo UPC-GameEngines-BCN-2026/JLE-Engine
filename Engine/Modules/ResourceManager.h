@@ -1,4 +1,7 @@
 #pragma once
+#include <iostream>
+#include <fstream>
+#include <filesystem>
 #include <string>
 #include <map>
 #include <unordered_map>
@@ -32,6 +35,8 @@ namespace Engine {
         void RegisterResource(const ResourceMetadata& metadata);
         const ResourceMetadata* GetResourceMetadata(const std::string& assetPath) const;
         bool RemoveDeletedResources();
+        void ScanMetaFiles();
+        void RegisterResourceFromMetaFile(const std::filesystem::path& metaPath);
     private:
         Resource* LoadResourceFromDB(std::string uuid);
         Resource* CreateResource(const char* libraryFile, std::string uuid, ResourceType resourceType);

@@ -128,55 +128,6 @@ bool Engine::Scene::Start() {
 
 		AddGameObject(std::move(street));
 	}
-	//
-
-	/*auto bakerHouse = App::GetInstance().modelLoader->LoadMesh("Data/BakerHouse.fbx");
-	if (bakerHouse) {
-		bakerHouse->m_name = "Baker House";
-
-		auto* materialComponent = static_cast<MaterialComponent*>(bakerHouse->GetComponent(ComponentType::MATERIAL));
-
-		bakerHouse->SetPosition({ -10, 10, -10 });
-		if (materialComponent) {
-			if (!materialComponent->m_hasTexture) {
-				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
-			}
-		}
-
-		AddGameObject(std::move(bakerHouse));
-	}
-
-	auto lash = App::GetInstance().modelLoader->LoadMesh("Data/lash.fbx");
-	if (lash) {
-		lash->m_name = "LAsh";
-
-		auto* materialComponent = static_cast<MaterialComponent*>(lash->GetComponent(ComponentType::MATERIAL));
-
-		lash->SetPosition({ -9, -10, -10 });
-		if (materialComponent) {
-			if (!materialComponent->m_hasTexture) {
-				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
-			}
-		}
-
-		AddGameObject(std::move(lash));
-	}
-
-	auto srChina = App::GetInstance().modelLoader->LoadMesh("Data/Sr.China.fbx");
-	if (srChina) {
-		srChina->m_name = "Sr. China";
-
-		auto* materialComponent = static_cast<MaterialComponent*>(srChina->GetComponent(ComponentType::MATERIAL));
-
-		srChina->SetPosition({ 10, 10, 10 });
-		if (materialComponent) {
-			if (!materialComponent->m_hasTexture) {
-				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
-			}
-		}
-
-		AddGameObject(std::move(srChina));
-	}*/
 
 	auto cameraMain = CreateCamera({ 0,0,0 }, "Main Camera");
 	App::GetInstance().camera->SetActiveCamera(static_cast<CameraComponent*>(cameraMain->GetComponent(ComponentType::CAMERA)));

@@ -18,6 +18,7 @@ void MeshComponent::CleanUp() {
 	m_mesh = nullptr;
 	m_meshUUID.clear();
 	m_resourceManager = nullptr;
+	m_index = 0;
 }
 
 void MeshComponent::SetData(const MeshComponent& meshComponent) {
@@ -40,6 +41,10 @@ glm::vec3 MeshComponent::GetCenter()
 }
 
 void MeshComponent::SetMeshResource(Engine::ResourceManager* resourceManager, const std::string& uuid) {
+	if (m_resourceManager == resourceManager &&	m_meshUUID == uuid && m_mesh != nullptr) {
+		return;
+	}
+	CleanUp();
     // Release the previous resource, if there is one.
     if (m_resourceManager && !m_meshUUID.empty()) {
         m_resourceManager->ReleaseResource(m_meshUUID);
@@ -51,5 +56,6 @@ void MeshComponent::SetMeshResource(Engine::ResourceManager* resourceManager, co
 
     if (m_resourceManager && !m_meshUUID.empty()) {
         m_mesh = static_cast<Mesh*>(m_resourceManager->RequestResource(m_meshUUID));
+		m_index = m_mesh->m_Indices.size();
     }
 }

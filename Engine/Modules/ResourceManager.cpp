@@ -21,15 +21,10 @@ Engine::ResourceManager::~ResourceManager() {
 bool Engine::ResourceManager::Awake() {
 	std::filesystem::create_directories("Library");
 
-	if (!std::filesystem::exists("Library/resource.db")) {
-		std::ofstream file("Library/resource.db");
-		file << R"({"resources": []})";
-		file.close();
-		LOG("resource.db Creatd");
-	}
+	m_resourceDB.clear();
+	ScanMetaFiles();
 
-	LoadResourcesDBFile("Library/resource.db");
-	return true;
+	return SaveResourcesDBFile("Library/resource.db");
 }
 
 bool Engine::ResourceManager::PostUpdate() {
@@ -139,7 +134,7 @@ Resource* Engine::ResourceManager::CreateResource(const char* libraryFile, std::
 		break;
 	}
 	default: {
-		LOG("Unsupported resource, enum: " + resourceType);
+		LOG("Unsupported resource, enum: " + std::to_string((int)resourceType));
 		break;
 	}
 
@@ -215,4 +210,70 @@ bool Engine::ResourceManager::RemoveDeletedResources() {
 		}
 	}
 	return Change;
+}
+
+void Engine::ResourceManager::ScanMetaFiles() {
+	if (!std::filesystem::exists("Assets")) {
+		LOG("ASSETS FOLDER NOT FOUND ALERT");
+		return;
+	}
+
+	for (const auto& entry : std::filesystem::recursive_directory_iterator("Assets")) {
+
+		if (!entry.is_regular_file()) {
+			continue;
+		}
+
+		if (entry.path().extension() == ".meta") {
+			//Make a function to resgister a resource from meta file
+			RegisterResourceFromMetaFile(entry.path());
+		}
+	}
+
+	LOG("ResourceManaher: scanned Assets folder for meta files");
+}
+
+void Engine::ResourceManager::RegisterResourceFromMetaFile(const std::filesystem::path& metaPath) {
+	if (metaPath.extension() != ".meta") {
+		return;
+	}
+
+	std::ifstream metaFile(metaPath);
+
+	if (!metaFile.is_open()) {
+		LOG_ERROR("Could not open meta file: " + metaPath.string());
+		return;
+	}
+
+	json meta;
+	metaFile >> meta;
+
+	ResourceMetadata metadata;
+
+	metadata.uuid = meta["uuid"].get<std::string>();
+	metadata.resourceType = meta["type"].get<ResourceType>();
+	metadata.libraryPath = meta["libraryPath"].get<std::string>();
+
+	std::filesystem::path assetPath = metaPath;
+	assetPath.replace_extension();
+
+	metadata.assetPath = assetPath.generic_string();
+
+	RegisterResource(metadata);
+
+	if (meta.contains("subResources")) {
+
+		for (const auto& entry : meta["subResources"].items()) {
+			const auto& subResource = entry.value();
+			ResourceMetadata subMetadata;
+
+			subMetadata.uuid = subResource["uuid"].get<std::string>();
+			subMetadata.resourceType = subResource["type"].get<ResourceType>();
+			subMetadata.libraryPath = subResource["libraryPath"].get<std::string>();
+
+			subMetadata.assetPath = "";
+
+			RegisterResource(subMetadata);
+		}
+	}
 }

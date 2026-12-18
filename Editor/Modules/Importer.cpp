@@ -2,7 +2,7 @@
 #include "../Log.h"
 #include <iostream>
 #include <fstream>
-#include <Windows.h>
+#include <chrono>
 #include <il.h>
 #include <cstdint>
 #include <vector>
@@ -14,6 +14,8 @@
 #include "../../Engine/Components/MeshComponent.h"
 #include "../../Engine/Components/TransformComponent.h"
 #include "../../Engine/Components/CameraComponent.h"
+#include "../../Engine/Resource.h"
+#include "../../Engine/uuid.h"
 
 #define TAB '\t'
 
@@ -27,7 +29,7 @@ Editor::Importer::~Importer() {
 
 }
 
-void Editor::Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::string& path) {
+bool Editor::Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::string& path) {
 	std::ofstream meshFile(path, std::ios::binary);
 
     unsigned int vertexCount = mesh.m_Positions.size();
@@ -78,8 +80,9 @@ void Editor::Importer::ImportMeshToCustomFile(const Mesh& mesh, const std::strin
     }
 	meshFile.close();
 	LOG("Imported to custom mesh file: " + path);
+    return true;
 }
-void Editor::Importer::ImportTextureToCustomFile(const std::string& fileName, const std::string& path) {
+bool Editor::Importer::ImportTextureToCustomFile(const std::string& fileName, const std::string& path) {
     //Load the image here, Texture class DOESNT store the pixel data
     ILuint imageID;
     ilGenImages(1, &imageID);
@@ -87,7 +90,7 @@ void Editor::Importer::ImportTextureToCustomFile(const std::string& fileName, co
     if (!ilLoadImage(fileName.c_str())) {
         LOG("Failed to load Texture:" + fileName);
         ilDeleteImages(1, &imageID);
-        return;
+        return false;
     }
     ilConvertImage(IL_RGBA, IL_UNSIGNED_BYTE);
     size_t byteSize = ilGetInteger(IL_IMAGE_SIZE_OF_DATA);
@@ -109,11 +112,28 @@ void Editor::Importer::ImportTextureToCustomFile(const std::string& fileName, co
     textureFile.close();
     ilDeleteImages(1, &imageID);
     LOG("Imported to custom texture file: " + path);
+    return true;
 }
-void Editor::Importer::ImportModelToJsonFile(GameObject& gameObject, std::string name) {
+bool Editor::Importer::ImportModelToJsonFile(GameObject& gameObject, std::string name, const std::string& assetPath) {
+    LOG("Importing model: " + assetPath);
     std::filesystem::path modelDirectory = "Library/" + name;
     std::string path = (modelDirectory / (name + ".jleModel")).string();
-    
+    std::string modelUUID = GetOrCreateMetaFile(path, ResourceType::MODEL, name, assetPath);
+    if (modelUUID.empty()) {
+        LOG("Failed to create meta file for model:" + name);
+        return false;
+    }
+    std::filesystem::path metaPath = assetPath + ".meta";
+    json meta;
+    {
+        std::ifstream metaFile(metaPath);
+
+        if (!metaFile.is_open()) {
+            return false;
+        }
+
+        metaFile >> meta;
+    }
     std::filesystem::path assetDirectory = modelDirectory / "Assets";
     std::filesystem::path objectDirectory = modelDirectory / "Children";
 
@@ -121,22 +141,29 @@ void Editor::Importer::ImportModelToJsonFile(GameObject& gameObject, std::string
     std::filesystem::create_directories(assetDirectory / "Textures");
     std::filesystem::create_directories(objectDirectory);
 
-    json file = SerializeGameObject(gameObject, modelDirectory / (name + ".jleModel"), assetDirectory, objectDirectory);
+    json file = SerializeGameObject(gameObject, modelDirectory / (name + ".jleModel"), assetDirectory, objectDirectory, &meta);
 
     std::ofstream modelFile(path);
 
     if (!modelFile.is_open()) {
         LOG("Failed to create model file: " + path);
-        return;
+        return true;
     }
 
     modelFile << file.dump(4);
     modelFile.close();
 
+    meta["lastModified"] = GetCurrentTimestamp();
+
+    if (!SaveMetaFile(metaPath, meta)) {
+        return false;
+    }
+
     LOG("Imported to custom model file: " + name);
+    return true;
 }
 
-json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::filesystem::path& jsonPath, const std::filesystem::path& assetDirectory, const std::filesystem::path& objectDirectory) {
+json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::filesystem::path& jsonPath, const std::filesystem::path& assetDirectory, const std::filesystem::path& objectDirectory, json* meta) {
     json data;
 
     data["version"] = 1;
@@ -167,26 +194,52 @@ json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::fi
 
     auto* meshComponent = static_cast<MeshComponent*>(gameObject.GetComponent(ComponentType::MESH));
 
-    if (meshComponent) {
-        std::string meshFileName = gameObject.GetID() + ".jleMesh";
+    if (meshComponent && meshComponent->m_mesh) {
+        if (!meshComponent->m_meshUUID.empty()) {
+            data["mesh"] = meshComponent->m_meshUUID;
+        }
+        else if (meta && meshComponent->m_importMeshIndex >= 0) {
+            std::string resourceKey = "mesh_" + meshComponent->m_importMeshIndex;
 
-        std::filesystem::path meshPath = assetDirectory / "Meshes" / meshFileName;
+            std::string meshUUID = GetOrCreateSubResource(*meta, resourceKey, ResourceType::MESH);
 
-        ImportMeshToCustomFile(*meshComponent->m_mesh, meshPath.string());
+            std::filesystem::path meshPath = std::filesystem::path((*meta)["libraryPath"].get<std::string>()).parent_path() / "Assets" / "Meshes" / (meshUUID + ".jleMesh");
 
-        data["mesh"] = std::filesystem::relative(meshPath, jsonPath.parent_path()).generic_string();
+            ImportMeshToCustomFile(*meshComponent->m_mesh, meshPath.string());
+
+            (*meta)["subResources"][resourceKey]["libraryPath"] = meshPath.generic_string();
+
+            data["mesh"] = meshUUID;
+        }
+        else {
+            LOG_ERROR("Cannot serialize mesh without a resource identity");
+        }
     }
 
     auto* materialComponent = static_cast<MaterialComponent*>(gameObject.GetComponent(ComponentType::MATERIAL));
 
     if (materialComponent && materialComponent->m_hasTexture && materialComponent->m_Texture) {
-        std::string textureFileName = gameObject.GetID() + ".jleTexture";
+        if (!materialComponent->m_textureUUID.empty()) {
+            data["texture"] = materialComponent->m_textureUUID;
+        }
+        else if (meta) {
+            std::string sourcePath = materialComponent->m_Texture->m_fileName;
 
-        std::filesystem::path texturePath = assetDirectory / "Textures" / textureFileName;
+            std::string resourceKey = "texture_" + std::filesystem::path(sourcePath).lexically_normal().generic_string();
 
-        ImportTextureToCustomFile(materialComponent->m_Texture->m_fileName, texturePath.string());
+            std::string textureUUID = GetOrCreateSubResource(*meta, resourceKey, ResourceType::TEXTURE);
 
-        data["texture"] = std::filesystem::relative(texturePath, jsonPath.parent_path()).generic_string();
+            std::filesystem::path texturePath = std::filesystem::path((*meta)["libraryPath"].get<std::string>()).parent_path() / "Assets" / "Textures" / (textureUUID + ".jleTexture");
+
+            ImportTextureToCustomFile(sourcePath, texturePath.string());
+
+            (*meta)["subResources"][resourceKey]["libraryPath"] = texturePath.generic_string();
+
+            data["texture"] = textureUUID;
+        }
+        else {
+            LOG_ERROR("Cannot serialize texture without a resource identity");
+        }
     }
     //Camera component
 
@@ -206,7 +259,7 @@ json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::fi
 
             std::filesystem::path childPath = childDirectory / (child->GetID() + ".jleModel");
 
-            json childData = SerializeGameObject(*child, childPath, childAssetDirectory, childObjectDirectory);
+            json childData = SerializeGameObject(*child, childPath, childAssetDirectory, childObjectDirectory, meta);
 
             std::ofstream childFile(childPath);
 
@@ -278,4 +331,103 @@ void Editor::Importer::ImportSceneToJsonFile(Engine::Scene& scene, std::string n
     sceneFile.close();
 
     LOG("Imported scene: " + name);
+}
+
+std::string Editor::Importer::GetOrCreateMetaFile(const std::filesystem::path& path, ResourceType resourceType, const std::string& resourceUUID, const std::string& assetPath) {
+    if (assetPath.empty() || !std::filesystem::exists(assetPath)) {
+        LOG_ERROR("Asset does not exist: " + assetPath);
+        return "";
+    }
+
+    std::filesystem::path metaPath = assetPath + ".meta";
+
+    json meta = json::object();
+
+    //if the meta file exists, get the uuid instead
+    if (std::filesystem::exists(metaPath)) {
+        std::ifstream metaFile(metaPath);
+        if (metaFile.is_open()) {
+            metaFile >> meta;
+        }
+        else {
+            return "";
+        }
+    }
+
+    if (!meta.contains("uuid")) {
+        if (resourceUUID.empty()) {
+            meta["uuid"] = uuid::generate_uuid_v4();
+        }
+        else {
+            meta["uuid"] = resourceUUID;
+        }
+    }
+    //check if theres another duplicate
+    if (!resourceUUID.empty() && meta["uuid"].get<std::string>() != resourceUUID) {
+        LOG_ERROR("Resource UUID mismatch: " + path.string());
+        return "";
+    }
+
+    //create a the meta file
+    meta["version"] = 1;
+    meta["type"] = resourceType;
+    meta["libraryPath"] = path.generic_string();
+    meta["lastModified"] = GetCurrentTimestamp();
+
+    if (!meta.contains("subResources")) {
+        meta["subResources"] = json::object();
+    }
+
+    if (!SaveMetaFile(metaPath, meta)) {
+        return "";
+    }
+
+    LOG("Created metadata file: " + metaPath.string());
+    return meta["uuid"].get<std::string>();
+}
+
+int64_t Editor::Importer::GetCurrentTimestamp() {
+    return std::chrono::duration_cast<std::chrono::seconds>(std::chrono::system_clock::now().time_since_epoch()).count();
+}
+
+int64_t Editor::Importer::GetTimestampFromMetaFile(const std::filesystem::path& path) {
+    if (path.extension() != ".meta") {
+        LOG_ERROR("Tried to access a not .meta file: " + path.string());
+        return -1;
+    }
+    std::ifstream metaFile(path);
+    if (!metaFile.is_open()) {
+        LOG_ERROR("Could not open meta file: " + path.string());
+        return -1;
+    }
+
+    json meta;
+    metaFile >> meta;
+    return meta.value("lastModified", int64_t(-1));
+}
+
+std::string Editor::Importer::GetOrCreateSubResource(json& meta, const std::string& resourceKey, ResourceType resourceType) {
+    auto& subResource = meta["subResources"][resourceKey];
+
+    if (!subResource.contains("uuid")) {
+        subResource["uuid"] = uuid::generate_uuid_v4();
+    }
+
+    subResource["type"] = resourceType;
+
+    return subResource["uuid"].get<std::string>();
+}
+
+bool  Editor::Importer::SaveMetaFile(const std::filesystem::path& metaPath, const json& meta) {
+    std::ofstream metaFile(metaPath);
+
+    if (!metaFile.is_open()) {
+        LOG_ERROR("Could not save meta file: " + metaPath.string());
+        return false;
+    }
+
+    metaFile << meta.dump(4);
+    metaFile.close();
+
+    return true;
 }
