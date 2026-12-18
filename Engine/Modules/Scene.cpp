@@ -108,7 +108,29 @@ bool Engine::Scene::Start() {
 
 	AddGameObject(root);
 
-	auto bakerHouse = App::GetInstance().modelLoader->LoadMesh("Data/BakerHouse.fbx");
+	// load street fbx
+	auto street = App::GetInstance().modelLoader->LoadMesh("Assets/Street environment_V01.FBX");
+	//auto* transformComponent = static_cast<TransformComponent*>(street->GetComponent(ComponentType::TRANSFORM));
+	//transformComponent->m_rotation = {0,0,0};
+	if (street) {
+		street->m_name = "Street";
+
+		auto* materialComponent = static_cast<MaterialComponent*>(street->GetComponent(ComponentType::MATERIAL));
+
+		street->SetPosition({ 0, 0, 0 });
+		if (materialComponent) {
+			if (!materialComponent->m_hasTexture) {
+				//App::GetInstance().textureLoader->LoadTexture(materialComponent->m_Texture, "Assets/Building_V01_C.png");
+				//App::GetInstance().textureLoader->LoadTexture(materialComponent->m_Texture, "Assets/Building_V02_C.png");
+				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
+			}
+		}
+
+		AddGameObject(std::move(street));
+	}
+	//
+
+	/*auto bakerHouse = App::GetInstance().modelLoader->LoadMesh("Data/BakerHouse.fbx");
 	if (bakerHouse) {
 		bakerHouse->m_name = "Baker House";
 
@@ -154,7 +176,7 @@ bool Engine::Scene::Start() {
 		}
 
 		AddGameObject(std::move(srChina));
-	}
+	}*/
 
 	auto cameraMain = CreateCamera({ 0,0,0 }, "Main Camera");
 	App::GetInstance().camera->SetActiveCamera(static_cast<CameraComponent*>(cameraMain->GetComponent(ComponentType::CAMERA)));

@@ -899,7 +899,8 @@ void Editor::EditorModule::ProcessDropFile(const std::string fileFullPath) {
         App::GetInstance().scene->AddGameObject(std::move(newGameObject));
     }
     else if (fileName.extension() == ".png" ||
-        fileName.extension() == ".dds") {
+        fileName.extension() == ".dds" ||
+        fileName.extension() == ".tga") {
 
         auto target = App::GetInstance().scene->GetSelectedGameObject();
         if (!target) {

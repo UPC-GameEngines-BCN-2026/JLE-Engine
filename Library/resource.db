@@ -1,22 +1,16 @@
 {
     "resources": [
         {
-            "assetPath": "Assets/BIGCIGAR.png",
-            "libraryPath": "Library/490bec53-d3ce-485d-a50b-f8a63273e188.jleTexture",
-            "resourceType": 0,
-            "uuid": "490bec53-d3ce-485d-a50b-f8a63273e188"
-        },
-        {
             "assetPath": "Assets/BigBelly.png",
             "libraryPath": "Library/f16e773a-9506-494a-b81c-64ffc0efe109.jleTexture",
             "resourceType": 0,
             "uuid": "f16e773a-9506-494a-b81c-64ffc0efe109"
         },
         {
-            "assetPath": "Assets/BakerHouse.fbx",
-            "libraryPath": "Library/20f73f6c-2973-4d3e-b61d-67c85966a8dd/20f73f6c-2973-4d3e-b61d-67c85966a8dd.jleModel",
-            "resourceType": 2,
-            "uuid": "20f73f6c-2973-4d3e-b61d-67c85966a8dd"
+            "assetPath": "Assets/BIGCIGAR.png",
+            "libraryPath": "Library/490bec53-d3ce-485d-a50b-f8a63273e188.jleTexture",
+            "resourceType": 0,
+            "uuid": "490bec53-d3ce-485d-a50b-f8a63273e188"
         },
         {
             "assetPath": "Assets/ElEskeleto.png",
@@ -25,10 +19,28 @@
             "uuid": "983e1844-ff66-4564-b85b-b070a3a8640f"
         },
         {
+            "assetPath": "Assets/BakerHouse.fbx",
+            "libraryPath": "Library/20f73f6c-2973-4d3e-b61d-67c85966a8dd/20f73f6c-2973-4d3e-b61d-67c85966a8dd.jleModel",
+            "resourceType": 2,
+            "uuid": "20f73f6c-2973-4d3e-b61d-67c85966a8dd"
+        },
+        {
             "assetPath": "Assets/lash.fbx",
             "libraryPath": "Library/f7d06b81-36a5-4877-8956-9aad2f4d551e/f7d06b81-36a5-4877-8956-9aad2f4d551e.jleModel",
             "resourceType": 2,
             "uuid": "f7d06b81-36a5-4877-8956-9aad2f4d551e"
+        },
+        {
+            "assetPath": "Assets/textures/Building_V01_C.png",
+            "libraryPath": "Library/7e51a3ed-2c9c-45e0-a2cc-11d4a1252691.jleTexture",
+            "resourceType": 0,
+            "uuid": "7e51a3ed-2c9c-45e0-a2cc-11d4a1252691"
+        },
+        {
+            "assetPath": "Assets/textures/Building_V02_C.png",
+            "libraryPath": "Library/e85c7971-35fe-48bb-b1e6-907752b1177b.jleTexture",
+            "resourceType": 0,
+            "uuid": "e85c7971-35fe-48bb-b1e6-907752b1177b"
         }
     ]
 }
