@@ -41,6 +41,8 @@ void Engine::Camera::UpdateCameraPosition() {
     // Model Matrix
     m_activeCamera->m_projectionMatrix = glm::perspective(glm::radians(m_activeCamera->m_fov), static_cast<float>(App::GetInstance().windows->m_SCREEN_WIDTH) / static_cast<float>(App::GetInstance().windows->m_SCREEN_HEIGHT), m_activeCamera->m_nearPlane, m_activeCamera->m_farPlane);
 
+    m_activeCamera->GetTransform()->Update();
+
     return;
 }
 
@@ -59,6 +61,8 @@ void Engine::Camera::UpdateOrbitPosition() {
 	m_direction = glm::normalize(m_orbitCentre - position);
 
     m_activeCamera->m_viewMatrix = glm::lookAt(position, m_orbitCentre, m_Y_axis);
+
+    m_activeCamera->GetTransform()->Update();
 
 	return;
 }

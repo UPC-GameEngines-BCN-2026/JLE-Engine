@@ -68,6 +68,15 @@ Component& GameObject::CreateComponent(const ComponentType& type) {
 	return *ret;
 }
 
+glm::mat4 GameObject::GetWorldMatrix() {
+	glm::mat4 local(1.0f);
+	auto* transformComponent = static_cast<TransformComponent*>(GetComponent(ComponentType::TRANSFORM));
+	if (transformComponent) {
+		local = transformComponent->m_modelMat;
+		return m_parent ? m_parent->GetWorldMatrix() * local : local;
+	}
+}
+
 Component* GameObject::GetComponent(const ComponentType& type) {
 	for (auto& component : m_components) {
 		if (component->m_type == type) {
@@ -142,29 +151,25 @@ bool GameObject::IsDescendantOf(GameObject* ancestor)
 	return false;
 }
 
-void GameObject::ApplyTransformation(const glm::mat4& model)
+void GameObject::ApplyTransformation(const glm::mat4& local)
 {
 	auto* transform = static_cast<TransformComponent*>(GetComponent(ComponentType::TRANSFORM));
+	if (!transform) return;
 
-	if(transform) {
-		transform->m_position = glm::vec3(model[3]);
+	glm::vec3 scale(glm::length(glm::vec3(local[0])), glm::length(glm::vec3(local[1])), glm::length(glm::vec3(local[2])));
 
-		glm::mat4 rotationMatrix = glm::mat4(1.0f);
-		rotationMatrix[0] = glm::vec4(glm::vec3(model[0]) / transform->m_scale.x, 0.0f);
-		rotationMatrix[1] = glm::vec4(glm::vec3(model[1]) / transform->m_scale.y, 0.0f);
-		rotationMatrix[2] = glm::vec4(glm::vec3(model[2]) / transform->m_scale.z, 0.0f);
-		float x, y, z;
-		glm::extractEulerAngleXYZ(rotationMatrix, x, y, z); //THIS IS AN EXPERIMENTAL GLM FUNCTION
-		transform->m_rotation = glm::degrees(glm::vec3(x, y, z));
+	glm::mat4 rot(1.0f);
+	if (scale.x != 0.0f) rot[0] = glm::vec4(glm::vec3(local[0]) / scale.x, 0.0f);
+	if (scale.y != 0.0f) rot[1] = glm::vec4(glm::vec3(local[1]) / scale.y, 0.0f);
+	if (scale.z != 0.0f) rot[2] = glm::vec4(glm::vec3(local[2]) / scale.z, 0.0f);
 
-		transform->m_scale = glm::vec3(glm::length(glm::vec3(model[0])), glm::length(glm::vec3(model[1])), glm::length(glm::vec3(model[2])));
-		transform->Update();
-	}
-	
+	float x, y, z;
+	glm::extractEulerAngleZYX(rot, z, y, x);
 
-	for (auto& child : m_children) {
-		child->ApplyTransformation(model);
-	}
+	transform->m_position = glm::vec3(local[3]);
+	transform->m_rotation = glm::degrees(glm::vec3(x, y, z));
+	transform->m_scale = scale;
+	transform->Update();
 }
 
 void GameObject::SetPosition(const glm::vec3& pos)

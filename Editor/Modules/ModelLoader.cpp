@@ -17,6 +17,8 @@
 #include "TextureLoader.h"
 #define GLM_ENABLE_EXPERIMENTAL
 #include <glm/gtx/matrix_decompose.hpp>
+#include "imgui.h"
+#include "ImGuizmo.h"
 
 #define ARRAY_SIZE_IN_ELEMENTS(a) (sizeof(a)/sizeof(a[0]))
 #define ASSIMP_LOAD_FLAGS (aiProcess_Triangulate | aiProcess_GenSmoothNormals | aiProcess_FlipUVs | aiProcess_JoinIdenticalVertices | aiProcess_GenBoundingBoxes)
@@ -234,7 +236,7 @@ std::unique_ptr<GameObject> Editor::ModelLoader::ProcessNode(const aiNode* node,
 }
 
 void Editor::ModelLoader::ApplyNodeTransform(GameObject* gameObject, const aiMatrix4x4& transformation) {
-	glm::mat4 matrix(1.0f);
+	/*glm::mat4 matrix(1.0f);
 	matrix[0][0] = transformation.a1;
 	matrix[1][0] = transformation.a2;
 	matrix[2][0] = transformation.a3;
@@ -266,5 +268,10 @@ void Editor::ModelLoader::ApplyNodeTransform(GameObject* gameObject, const aiMat
 
 	transform->m_position = translation;
 	transform->m_scale = scale;
-	transform->m_rotation = glm::degrees(glm::eulerAngles(rotation));
+	transform->m_rotation = glm::degrees(glm::eulerAngles(rotation));*/
+	glm::mat4 matrix = glm::transpose(glm::make_mat4(&transformation.a1)); // Assimp is row-major
+
+	auto* transform = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
+	ImGuizmo::DecomposeMatrixToComponents(glm::value_ptr(matrix), glm::value_ptr(transform->m_position), glm::value_ptr(transform->m_rotation), glm::value_ptr(transform->m_scale));
+	transform->Update();
 }

@@ -161,7 +161,8 @@ bool Engine::Render::Update() {
         glUseProgram(program);
         glUniform1f(glGetUniformLocation(program, "isOutline"), 0.0f);
 
-        glm::mat4 mvp = m_projectionMatrix * m_viewMatrix * transformComponent->m_modelMat;
+        glm::mat4 world = gameObject->GetWorldMatrix();
+        glm::mat4 mvp = m_projectionMatrix * m_viewMatrix * world;
         glUniformMatrix4fv(m_modelViewProjLocation, 1, GL_FALSE, glm::value_ptr(mvp));
 
         glActiveTexture(GL_TEXTURE0);
@@ -203,7 +204,7 @@ bool Engine::Render::Update() {
         auto* meshComponent = static_cast<MeshComponent*>(selected->GetComponent(ComponentType::MESH));
 
         if (transformComponent && materialComponent && meshComponent) {
-            glm::mat4 model = transformComponent->m_modelMat;
+            glm::mat4 model = selected->GetWorldMatrix();
             model = glm::translate(model, meshComponent->GetCenter());
             model = glm::scale(model, glm::vec3(1.1f));
             model = glm::translate(model, -meshComponent->GetCenter());

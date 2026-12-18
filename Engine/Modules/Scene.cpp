@@ -97,7 +97,7 @@ std::unique_ptr<GameObject> Engine::Scene::CreateCamera(glm::vec3 position, std:
 }
 
 bool Engine::Scene::Awake() {
-	m_octree = new Engine::Octree(AABB({20, 20, 20}, { 0, 0, 0 }), 8, 3);
+	m_octree = new Engine::Octree(AABB({100, 100, 100}, { 0, 0, 0 }), 8, 3);
 	return true;
 }
 
@@ -215,7 +215,7 @@ void Engine::Scene::RegisterInOctree(GameObject* gameObject)
 		local.Set(meshComponent->m_mesh->m_BoundingBox.min, meshComponent->m_mesh->m_BoundingBox.max);
 
 		glm::vec3 min, max;
-		Engine::TransformAABB(local, transformComponent->m_modelMat, min, max);
+		Engine::TransformAABB(local, gameObject->GetWorldMatrix(), min, max);
 
 		gameObject->SetAABB(min, max);
 		m_octree->Insert(gameObject);
