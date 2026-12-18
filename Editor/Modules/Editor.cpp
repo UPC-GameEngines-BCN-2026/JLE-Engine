@@ -525,7 +525,7 @@ bool Editor::EditorModule::PostUpdate() {
                 // Mesh information
                 if (ImGui::CollapsingHeader("MESH", ImGuiTreeNodeFlags_DefaultOpen)) {
                     auto* meshComponent = static_cast<MeshComponent*>(selectedObject->GetComponent(ComponentType::MESH));
-                    if (meshComponent) {
+                    if (meshComponent && meshComponent->m_mesh) {
                         Mesh& mesh = *meshComponent->m_mesh;
 
                         ImGui::Text("Vertices: %i", mesh.m_Positions.size());

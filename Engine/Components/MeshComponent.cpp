@@ -31,6 +31,8 @@ void MeshComponent::SetData(const MeshComponent& meshComponent) {
 
 glm::vec3 MeshComponent::GetCenter()
 {
+	if (!m_mesh) return {0,0,0};
+
 	glm::vec3 minP(1e10);
 	glm::vec3 maxP(-1e10);
 	for (const auto& v : m_mesh->m_Positions) {
