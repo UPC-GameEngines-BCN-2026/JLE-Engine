@@ -4,7 +4,7 @@ Made by [Jia Hao Zhao](https://github.com/JiaHaoZhao05), [Luying Bao Cheng](http
 
 
 
-https://github.com/ErikArgemi/JLE-Engine
+https://github.com/UPC-GameEngines-BCN-2026/JLE-Engine
 
 This is a game engine made for our Videogame engine course for 3D videogames.
 
@@ -39,12 +39,9 @@ This is a game engine made for our Videogame engine course for 3D videogames.
 
 * \[X]: Quit
 
+#### How to see frustrum culling
 
-
-## Extras:
-
-* Added dragbars to the inspector window that transforms selected objects.
-* Added Camera sliders in the Configuration Window that allows adjusting of movement speed and sensitivity.
-* Added panning to the camera with middle mouse button.
-* Added the option to add a .fbx through opening a file explorer and confirming through the file explorer.
+1. Create a new camera: Configuration window -> Camera -> Create camera
+2. Select the new camera and in the Inspector press the "Set culling camera" button.
+3. Finally, activate the debug draw: Configuration window -> Debug -> Debug draw
 
