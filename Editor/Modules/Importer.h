@@ -23,7 +23,7 @@ namespace Editor {
 
 		bool ImportTextureToCustomFile(const std::string& fileName, const std::string& path);
 
-		bool ImportModelToJsonFile(GameObject& gameObject, std::string name = "gameObject", const std::string& assetPath);
+		bool ImportModelToJsonFile(GameObject& gameObject, std::string name = "gameObject", const std::string& assetPath = "");
 
 		json SerializeGameObject(GameObject& gameObject, const std::filesystem::path& jsonPath, const std::filesystem::path& assetDirectory, const std::filesystem::path& objectDirectory, json* meta = nullptr);
 

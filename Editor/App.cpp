@@ -49,13 +49,12 @@ App::App() {
 	AddModule(std::static_pointer_cast<Engine::Module>(scene));
 		//Render always last
 	AddModule(std::static_pointer_cast<Engine::Module>(render));
-	AddModule(std::static_pointer_cast<Engine::Module>(resourceManager));
 
 	AddModule(std::static_pointer_cast<Engine::Module>(editor));
 	AddModule(std::static_pointer_cast<Engine::Module>(modelLoader));
 	AddModule(std::static_pointer_cast<Engine::Module>(textureLoader));
 	AddModule(std::static_pointer_cast<Engine::Module>(importer));
-	
+	AddModule(std::static_pointer_cast<Engine::Module>(resourceManager));
 
 }
 

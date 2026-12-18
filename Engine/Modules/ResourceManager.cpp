@@ -22,7 +22,6 @@ bool Engine::ResourceManager::Awake() {
 	std::filesystem::create_directories("Library");
 
 	m_resourceDB.clear();
-
 	ScanMetaFiles();
 
 	return SaveResourcesDBFile("Library/resource.db");
@@ -135,7 +134,7 @@ Resource* Engine::ResourceManager::CreateResource(const char* libraryFile, std::
 		break;
 	}
 	default: {
-		LOG("Unsupported resource, enum: " + (int)resourceType);
+		LOG("Unsupported resource, enum: " + std::to_string((int)resourceType));
 		break;
 	}
 
@@ -215,10 +214,11 @@ bool Engine::ResourceManager::RemoveDeletedResources() {
 
 void Engine::ResourceManager::ScanMetaFiles() {
 	if (!std::filesystem::exists("Assets")) {
+		LOG("ASSETS FOLDER NOT FOUND ALERT");
 		return;
 	}
 
-	for (const auto& entry : std::filesystem::recursive_directory_iterator("Library")) {
+	for (const auto& entry : std::filesystem::recursive_directory_iterator("Assets")) {
 
 		if (!entry.is_regular_file()) {
 			continue;
@@ -230,7 +230,7 @@ void Engine::ResourceManager::ScanMetaFiles() {
 		}
 	}
 
-	LOG("ResourceManaher: scanned Assets folder for meta files, resource count: " m_resourceDB.size());
+	LOG("ResourceManaher: scanned Assets folder for meta files");
 }
 
 void Engine::ResourceManager::RegisterResourceFromMetaFile(const std::filesystem::path& metaPath) {
@@ -252,31 +252,18 @@ void Engine::ResourceManager::RegisterResourceFromMetaFile(const std::filesystem
 
 	metadata.uuid = meta["uuid"].get<std::string>();
 	metadata.resourceType = meta["type"].get<ResourceType>();
-
 	metadata.libraryPath = meta["libraryPath"].get<std::string>();
 
-	// Preserve the original source path if already registered.
-	auto it = m_resourceDB.find(metadata.uuid);
+	std::filesystem::path assetPath = metaPath;
+	assetPath.replace_extension();
 
-	if (it != m_resourceDB.end()) {
-		metadata.assetPath = it->second.assetPath;
-	}
-
-	if (meta.contains("assetPath")) {
-		metadata.assetPath = meta["assetPath"].get<std::string>();
-	}
-
-	if (!std::filesystem::exists(metadata.libraryPath)) {
-		LOG_ERROR("Library resource not found: " + metadata.libraryPath);
-		return;
-	}
+	metadata.assetPath = assetPath.generic_string();
 
 	RegisterResource(metadata);
 
 	if (meta.contains("subResources")) {
 
 		for (const auto& entry : meta["subResources"].items()) {
-
 			const auto& subResource = entry.value();
 			ResourceMetadata subMetadata;
 

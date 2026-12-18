@@ -1049,6 +1049,7 @@ void Editor::EditorModule::ScansAssets() {
             }
         }
         else if (extension == ".fbx" || extension == ".obj") {
+            LOG("Found model asset: " + assetPath);
             auto model = App::GetInstance().modelLoader->LoadMesh(assetPath);
 
             if (!model) {

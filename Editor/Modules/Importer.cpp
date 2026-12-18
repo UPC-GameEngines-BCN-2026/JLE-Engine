@@ -115,6 +115,7 @@ bool Editor::Importer::ImportTextureToCustomFile(const std::string& fileName, co
     return true;
 }
 bool Editor::Importer::ImportModelToJsonFile(GameObject& gameObject, std::string name, const std::string& assetPath) {
+    LOG("Importing model: " + assetPath);
     std::filesystem::path modelDirectory = "Library/" + name;
     std::string path = (modelDirectory / (name + ".jleModel")).string();
     std::string modelUUID = GetOrCreateMetaFile(path, ResourceType::MODEL, name, assetPath);
@@ -146,7 +147,7 @@ bool Editor::Importer::ImportModelToJsonFile(GameObject& gameObject, std::string
 
     if (!modelFile.is_open()) {
         LOG("Failed to create model file: " + path);
-        return;
+        return true;
     }
 
     modelFile << file.dump(4);
@@ -159,6 +160,7 @@ bool Editor::Importer::ImportModelToJsonFile(GameObject& gameObject, std::string
     }
 
     LOG("Imported to custom model file: " + name);
+    return true;
 }
 
 json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::filesystem::path& jsonPath, const std::filesystem::path& assetDirectory, const std::filesystem::path& objectDirectory, json* meta) {
