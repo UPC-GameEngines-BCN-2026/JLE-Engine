@@ -334,8 +334,8 @@ void Editor::Importer::ImportSceneToJsonFile(Engine::Scene& scene, std::string n
 }
 
 std::string Editor::Importer::GetOrCreateMetaFile(const std::filesystem::path& path, ResourceType resourceType, const std::string& resourceUUID, const std::string& assetPath) {
-    if (!std::filesystem::exists(path)) {
-        LOG_ERROR("Asset does not exist: " + path.string());
+    if (assetPath.empty() || !std::filesystem::exists(assetPath)) {
+        LOG_ERROR("Asset does not exist: " + assetPath);
         return "";
     }
 

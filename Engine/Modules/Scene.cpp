@@ -108,7 +108,7 @@ bool Engine::Scene::Start() {
 
 	AddGameObject(root);
 
-	auto bakerHouse = App::GetInstance().modelLoader->LoadMesh("Data/BakerHouse.fbx");
+	/*auto bakerHouse = App::GetInstance().modelLoader->LoadMesh("Data/BakerHouse.fbx");
 	if (bakerHouse) {
 		bakerHouse->m_name = "Baker House";
 
@@ -154,7 +154,7 @@ bool Engine::Scene::Start() {
 		}
 
 		AddGameObject(std::move(srChina));
-	}
+	}*/
 
 	auto cameraMain = CreateCamera({ 0,0,0 }, "Main Camera");
 	App::GetInstance().camera->SetActiveCamera(static_cast<CameraComponent*>(cameraMain->GetComponent(ComponentType::CAMERA)));
