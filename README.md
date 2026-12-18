@@ -39,9 +39,9 @@ This is a game engine made for our Videogame engine course for 3D videogames.
 
 * \[X]: Quit
 
-#### How to see frustrum culling
+#### How to see frustrum culling and octree
 
 1. Create a new camera: Configuration window -> Camera -> Create camera
 2. Select the new camera and in the Inspector press the "Set culling camera" button.
-3. Finally, activate the debug draw: Configuration window -> Debug -> Debug draw
+3. Finally, activate the debug draw: Configuration window -> Debug -> Debug draw. This also activates the octree debug draw.
 
