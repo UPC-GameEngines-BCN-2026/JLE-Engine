@@ -97,7 +97,7 @@ std::unique_ptr<GameObject> Engine::Scene::CreateCamera(glm::vec3 position, std:
 }
 
 bool Engine::Scene::Awake() {
-	m_octree = new Engine::Octree(AABB({20, 20, 20}, { 0, 0, 0 }), 8, 3);
+	m_octree = new Engine::Octree(AABB({100, 100, 100}, { 0, 0, 0 }), 8, 3);
 	return true;
 }
 
@@ -108,53 +108,26 @@ bool Engine::Scene::Start() {
 
 	AddGameObject(root);
 
-	/*auto bakerHouse = App::GetInstance().modelLoader->LoadMesh("Data/BakerHouse.fbx");
-	if (bakerHouse) {
-		bakerHouse->m_name = "Baker House";
+	// load street fbx
+	auto street = App::GetInstance().modelLoader->LoadMesh("Assets/Street environment_V01.FBX");
+	//auto* transformComponent = static_cast<TransformComponent*>(street->GetComponent(ComponentType::TRANSFORM));
+	//transformComponent->m_rotation = {0,0,0};
+	if (street) {
+		street->m_name = "Street";
 
-		auto* materialComponent = static_cast<MaterialComponent*>(bakerHouse->GetComponent(ComponentType::MATERIAL));
+		auto* materialComponent = static_cast<MaterialComponent*>(street->GetComponent(ComponentType::MATERIAL));
 
-		bakerHouse->SetPosition({ -10, 10, -10 });
+		street->SetPosition({ 0, 0, 0 });
 		if (materialComponent) {
 			if (!materialComponent->m_hasTexture) {
+				//App::GetInstance().textureLoader->LoadTexture(materialComponent->m_Texture, "Assets/Building_V01_C.png");
+				//App::GetInstance().textureLoader->LoadTexture(materialComponent->m_Texture, "Assets/Building_V02_C.png");
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
 			}
 		}
 
-		AddGameObject(std::move(bakerHouse));
+		AddGameObject(std::move(street));
 	}
-
-	auto lash = App::GetInstance().modelLoader->LoadMesh("Data/lash.fbx");
-	if (lash) {
-		lash->m_name = "LAsh";
-
-		auto* materialComponent = static_cast<MaterialComponent*>(lash->GetComponent(ComponentType::MATERIAL));
-
-		lash->SetPosition({ -9, -10, -10 });
-		if (materialComponent) {
-			if (!materialComponent->m_hasTexture) {
-				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
-			}
-		}
-
-		AddGameObject(std::move(lash));
-	}
-
-	auto srChina = App::GetInstance().modelLoader->LoadMesh("Data/Sr.China.fbx");
-	if (srChina) {
-		srChina->m_name = "Sr. China";
-
-		auto* materialComponent = static_cast<MaterialComponent*>(srChina->GetComponent(ComponentType::MATERIAL));
-
-		srChina->SetPosition({ 10, 10, 10 });
-		if (materialComponent) {
-			if (!materialComponent->m_hasTexture) {
-				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
-			}
-		}
-
-		AddGameObject(std::move(srChina));
-	}*/
 
 	auto cameraMain = CreateCamera({ 0,0,0 }, "Main Camera");
 	App::GetInstance().camera->SetActiveCamera(static_cast<CameraComponent*>(cameraMain->GetComponent(ComponentType::CAMERA)));
@@ -193,7 +166,7 @@ void Engine::Scene::RegisterInOctree(GameObject* gameObject)
 		local.Set(meshComponent->m_mesh->m_BoundingBox.min, meshComponent->m_mesh->m_BoundingBox.max);
 
 		glm::vec3 min, max;
-		Engine::TransformAABB(local, transformComponent->m_modelMat, min, max);
+		Engine::TransformAABB(local, gameObject->GetWorldMatrix(), min, max);
 
 		gameObject->SetAABB(min, max);
 		m_octree->Insert(gameObject);

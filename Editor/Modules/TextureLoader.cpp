@@ -56,12 +56,7 @@ Texture* Editor::TextureLoader::InitMaterial(const aiScene* pScene, const std::s
 		return nullptr;
 	}
 	std::replace(p.begin(), p.end(), '\\', '/');
-	std::filesystem::path dirTextPath = p;
-			// Resolve relative paths against the FBX directory.
-	if (dirTextPath.is_relative())
-	{
-		dirTextPath = fileDir / dirTextPath;
-	}
+	std::filesystem::path dirTextPath = std::filesystem::path("Assets/textures") / std::filesystem::path(p).filename();
 			//Load texture
 	Texture* newTexture = new Texture(dirTextPath.string());
 	if (!LoadFromFile(newTexture, newTexture->m_fileName, hasTexture)) {
@@ -116,6 +111,9 @@ bool Editor::TextureLoader::LoadTexture(Texture* tex, const std::string& fileNam
 	ilBindImage(imageID);
 
 	if (!ilLoadImage(fileName.c_str())) {
+		LOG("cwd: " + std::filesystem::current_path().string());
+		LOG("exists: " + std::to_string(std::filesystem::exists(fileName)));
+		LOG("DevIL error: " + std::to_string(ilGetError()));
 		LOG("Failed to load Texture:" + fileName);
 		ilDeleteImages(1, &imageID);
 		return false;

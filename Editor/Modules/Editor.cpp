@@ -168,50 +168,17 @@ bool Editor::EditorModule::PostUpdate() {
         GameObject* selectedObject = App::GetInstance().scene->GetSelectedGameObject();
         if (selectedObject != nullptr) {
             auto* transform = static_cast<TransformComponent*>(selectedObject->GetComponent(ComponentType::TRANSFORM));
-
             if (transform != nullptr) {
-                glm::mat4 model = glm::mat4(1.0f);
+                glm::mat4 parentWorld = selectedObject->m_parent ? selectedObject->m_parent->GetWorldMatrix() : glm::mat4(1.0f);
+                glm::mat4 world = parentWorld * transform->m_modelMat;
 
-                model = glm::translate(model, transform->m_position);
-
-                model = glm::rotate(model, glm::radians(transform->m_rotation.x), glm::vec3(1, 0, 0));
-
-                model = glm::rotate(model, glm::radians(transform->m_rotation.y), glm::vec3(0, 1, 0));
-
-                model = glm::rotate(model, glm::radians(transform->m_rotation.z), glm::vec3(0, 0, 1));
-
-                model = glm::scale(model, transform->m_scale);
-
-                bool transformChanged = ImGuizmo::Manipulate(glm::value_ptr(App::GetInstance().render->m_viewMatrix), glm::value_ptr(App::GetInstance().render->m_projectionMatrix), m_currentOperation, ImGuizmo::WORLD, glm::value_ptr(model));
-
-                /*ImGui::Text("IsOver: %s", ImGuizmo::IsOver() ? "true" : "false");
-                ImGui::Text("IsUsing: %s", ImGuizmo::IsUsing() ? "true" : "false");
-                ImGui::Text("TransformChanged: %s", transformChanged ? "true" : "false");*/
-
-                if (transformChanged) {
-                    glm::vec3 newPosition;
-                    glm::vec3 newRotation;
-                    glm::vec3 newScale;
-
-                    ImGuizmo::DecomposeMatrixToComponents(
-                        glm::value_ptr(model),
-                        glm::value_ptr(newPosition),
-                        glm::value_ptr(newRotation),
-                        glm::value_ptr(newScale)
-                    );
-
-                    transform->m_position = newPosition;
-                    transform->m_rotation = newRotation;
-                    transform->m_scale = newScale;
-
-                    transform->Update();
-                    selectedObject->ApplyTransformation(model);
-
+                if (ImGuizmo::Manipulate(glm::value_ptr(App::GetInstance().render->m_viewMatrix), glm::value_ptr(App::GetInstance().render->m_projectionMatrix), m_currentOperation, ImGuizmo::WORLD, glm::value_ptr(world))) {
+                    glm::mat4 newLocal = glm::inverse(parentWorld) * world;
+                    selectedObject->ApplyTransformation(newLocal);
                     App::GetInstance().scene->ResetOctree();
                 }
-			}
-
-		}
+            }
+        }
         glEnable(GL_DEPTH_TEST);
         ImGui::End();
     }
@@ -551,7 +518,6 @@ bool Editor::EditorModule::PostUpdate() {
 
                     if (transformChanged) {
                         transform->Update();
-                        selectedObject->ApplyTransformation(transform->m_modelMat);
                         App::GetInstance().scene->ResetOctree();
                     }
                 }
@@ -899,7 +865,8 @@ void Editor::EditorModule::ProcessDropFile(const std::string fileFullPath) {
         App::GetInstance().scene->AddGameObject(std::move(newGameObject));
     }
     else if (fileName.extension() == ".png" ||
-        fileName.extension() == ".dds") {
+        fileName.extension() == ".dds" ||
+        fileName.extension() == ".tga") {
 
         auto target = App::GetInstance().scene->GetSelectedGameObject();
         if (!target) {

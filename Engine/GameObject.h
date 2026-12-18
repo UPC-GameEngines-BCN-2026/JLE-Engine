@@ -39,6 +39,8 @@ public:
 	void SetAABB(const AABB& aabb) { this->m_aabb = aabb; }
 	void SetAABB(const glm::vec3& min, const glm::vec3& max) { m_aabb.Set(min, max); }
 
+	glm::mat4 GetWorldMatrix();
+
 public:
 	Component* GetComponent(const ComponentType& type);
 	void GetAllGameObjects(std::vector<GameObject*>& vec); //call only with the rootGameObject

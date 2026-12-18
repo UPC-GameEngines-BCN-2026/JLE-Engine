@@ -25,5 +25,5 @@ private:
     std::vector<float> m_vertex;
     std::vector<int> m_indices;
     const int m_unit = 1;
-    unsigned int m_N = 50; //default points per line/column
+    unsigned int m_N = 100; //default points per line/column
 };
