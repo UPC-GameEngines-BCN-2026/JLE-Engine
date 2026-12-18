@@ -1027,7 +1027,7 @@ void Editor::EditorModule::ScansAssets() {
             continue;
         }
 
-        if (extension == ".png" || extension == ".dds") {
+        if (extension == ".png" || extension == ".dds" || extension == ".tga") {
 
             Engine::ResourceMetadata metadata;
 
@@ -1048,7 +1048,7 @@ void Editor::EditorModule::ScansAssets() {
                 LOG("Failed to register Texture Asset: " + assetPath);
             }
         }
-        else if (extension == ".fbx" || extension == ".obj") {
+        else if (extension == ".fbx" || extension == ".obj" || extension == ".FBX") {
             LOG("Found model asset: " + assetPath);
             auto model = App::GetInstance().modelLoader->LoadMesh(assetPath);
 
