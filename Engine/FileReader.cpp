@@ -231,7 +231,7 @@ std::unique_ptr<GameObject> FileReader::DeserializeGameObject(const json& data, 
 			const auto& scale = transformData["scale"];
 
 			transform->m_position = glm::vec3(position[0], position[1], position[2]);
-			transform->m_rotation = glm::vec3(rotation[0], rotation[1], rotation[2]);
+			transform->SetRotationEuler({ rotation[0], rotation[1], rotation[2]});
 			transform->m_scale = glm::vec3(scale[0], scale[1], scale[2]);
 		}
 	}

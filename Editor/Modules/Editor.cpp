@@ -497,6 +497,7 @@ bool Editor::EditorModule::PostUpdate() {
 
                     ImGui::Text("Rotation");
                     if (ImGui::DragFloat3("R", &transform->m_rotation.x, m_transformIncrements)) {
+                        transform->SetRotationEuler(transform->m_rotation);
                         transformChanged = true;
                     }
 
@@ -510,7 +511,7 @@ bool Editor::EditorModule::PostUpdate() {
                     if (ImGui::Button("RESET TO DEFAULT"))
                     {
                         transform->m_position = glm::vec3(0.0f);
-                        transform->m_rotation = glm::vec3(0.0f);
+                        transform->SetRotationEuler(glm::vec3(0.0f));
                         transform->m_scale = glm::vec3(1.0f);
 
                         transformChanged = true;

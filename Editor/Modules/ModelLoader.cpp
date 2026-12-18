@@ -237,42 +237,5 @@ std::unique_ptr<GameObject> Editor::ModelLoader::ProcessNode(const aiNode* node,
 }
 
 void Editor::ModelLoader::ApplyNodeTransform(GameObject* gameObject, const aiMatrix4x4& transformation) {
-	/*glm::mat4 matrix(1.0f);
-	matrix[0][0] = transformation.a1;
-	matrix[1][0] = transformation.a2;
-	matrix[2][0] = transformation.a3;
-	matrix[3][0] = transformation.a4;
-
-	matrix[0][1] = transformation.b1;
-	matrix[1][1] = transformation.b2;
-	matrix[2][1] = transformation.b3;
-	matrix[3][1] = transformation.b4;
-
-	matrix[0][2] = transformation.c1;
-	matrix[1][2] = transformation.c2;
-	matrix[2][2] = transformation.c3;
-	matrix[3][2] = transformation.c4;
-
-	matrix[0][3] = transformation.d1;
-	matrix[1][3] = transformation.d2;
-	matrix[2][3] = transformation.d3;
-	matrix[3][3] = transformation.d4;
-
-	glm::vec3 scale;
-	glm::quat rotation;
-	glm::vec3 translation;
-	glm::vec3 skew;
-	glm::vec4 perspective;
-	glm::decompose(matrix, scale, rotation, translation, skew, perspective);
-
-	auto* transform = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
-
-	transform->m_position = translation;
-	transform->m_scale = scale;
-	transform->m_rotation = glm::degrees(glm::eulerAngles(rotation));*/
-	glm::mat4 matrix = glm::transpose(glm::make_mat4(&transformation.a1)); // Assimp is row-major
-
-	auto* transform = static_cast<TransformComponent*>(gameObject->GetComponent(ComponentType::TRANSFORM));
-	ImGuizmo::DecomposeMatrixToComponents(glm::value_ptr(matrix), glm::value_ptr(transform->m_position), glm::value_ptr(transform->m_rotation), glm::value_ptr(transform->m_scale));
-	transform->Update();
+	gameObject->ApplyTransformation(glm::transpose(glm::make_mat4(&transformation.a1)));
 }
