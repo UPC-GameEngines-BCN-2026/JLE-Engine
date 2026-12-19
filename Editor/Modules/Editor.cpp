@@ -240,6 +240,21 @@ bool Editor::EditorModule::PostUpdate() {
         ImGui::EndMainMenuBar();
     }
 
+    ImGui::BeginGroup();
+    ImGui::SameLine();
+    if (ImGui::Button("Play", { 25,25 })) {
+
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Pause", { 25,25 })) {
+
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Stop ", { 25,25 })) {
+
+    }
+    ImGui::EndGroup();
+
     //about us window with license and credits
     if (m_editorSettings.showAbout)
     {
