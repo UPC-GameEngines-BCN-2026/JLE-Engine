@@ -45,3 +45,7 @@ This is a game engine made for our Videogame engine course for 3D videogames.
 2. Select the new camera and in the Inspector press the "Set culling camera" button.
 3. Finally, activate the debug draw: Configuration window -> Debug -> Debug draw. This also activates the octree debug draw.
 
+#### How to see in-game time
+
+Configuration window -> Game time.
+Here you can set the "time scale" and see related values.
