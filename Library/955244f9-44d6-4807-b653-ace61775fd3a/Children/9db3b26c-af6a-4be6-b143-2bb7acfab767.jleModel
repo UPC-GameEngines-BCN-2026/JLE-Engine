@@ -1,0 +1,55 @@
+{
+    "active": true,
+    "children": [
+        "dd0d8103-c16a-47d9-b399-ad11c93c8e55.jleModel",
+        "c4790856-62f5-4612-bff0-fcc821e752c9.jleModel",
+        "1f91c823-8d74-421d-8e1c-4c7f4e356c6a.jleModel",
+        "6134f736-1d00-4ffe-bf00-8c9b597fd533.jleModel",
+        "60c51dae-a90f-44a1-bcec-28c4e86bf533.jleModel",
+        "af2f04fc-8c4a-41fe-a1bf-e9abe0c6e023.jleModel",
+        "85734287-d080-4da4-8a2d-52a3b9d8ba7f.jleModel",
+        "88d491e4-5c59-4d4a-8585-326bc27c246f.jleModel",
+        "4a317fb0-45b8-4956-8370-effab4474d9d.jleModel",
+        "dd7aba97-1281-4d64-8e0c-f4bb5df6ed92.jleModel",
+        "179c71fc-97bc-4852-8184-973d8168dc1c.jleModel",
+        "0959a2bc-b3e9-4409-93fb-3cc1f6ae9d11.jleModel",
+        "a4bbde93-f6db-4931-a12c-ae700d315793.jleModel",
+        "30c21889-ca06-484d-a44c-bf003d1a82a7.jleModel",
+        "9d05f9c6-2871-4488-9ae6-1012a5c265c3.jleModel",
+        "abfe2ec2-b4ff-4b47-bd64-b16bb976570d.jleModel",
+        "4c2608a7-2593-4bd4-b949-d6caff59b90e.jleModel",
+        "94f6ceb9-58c7-4926-ae27-fddd193ba7b8.jleModel",
+        "955efeba-40d5-44d0-8b6c-db509348395b.jleModel",
+        "221e1bbc-9f3c-4560-a095-18b1b553388b.jleModel",
+        "f1bb9090-d56c-40b1-8841-e373580d91b7.jleModel",
+        "7fe8e970-9125-43c6-b569-2c572c162a3b.jleModel",
+        "c57f9827-472a-4e74-8dc6-d3b74b96b0a0.jleModel",
+        "8f02aad8-e3c2-49f5-85f3-7f5df0e189ac.jleModel",
+        "410d9e69-aa7a-420f-b870-86cab742773a.jleModel",
+        "d716d582-da3e-4754-b8e0-a8979fd99e60.jleModel",
+        "c08d5506-edaf-44c5-a303-5f5896ebecfb.jleModel",
+        "6eb188a2-0b8e-4f24-890f-1fbf776291c6.jleModel",
+        "615df886-8f8f-4607-aea8-e9b1489ee101.jleModel",
+        "173102bf-d214-4998-95ca-32d4e9cb5353.jleModel"
+    ],
+    "id": "9db3b26c-af6a-4be6-b143-2bb7acfab767",
+    "name": "Dummy001",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

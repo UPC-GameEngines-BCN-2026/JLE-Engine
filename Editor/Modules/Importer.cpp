@@ -16,6 +16,7 @@
 #include "../../Engine/Components/CameraComponent.h"
 #include "../../Engine/Resource.h"
 #include "../../Engine/uuid.h"
+#include "../../Engine/Modules/ResourceManager.h"
 
 #define TAB '\t'
 
@@ -138,7 +139,6 @@ bool Editor::Importer::ImportModelToJsonFile(GameObject& gameObject, std::string
     std::filesystem::path objectDirectory = modelDirectory / "Children";
 
     std::filesystem::create_directories(assetDirectory / "Meshes");
-    std::filesystem::create_directories(assetDirectory / "Textures");
     std::filesystem::create_directories(objectDirectory);
 
     json file = SerializeGameObject(gameObject, modelDirectory / (name + ".jleModel"), assetDirectory, objectDirectory, &meta);
@@ -199,7 +199,7 @@ json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::fi
             data["mesh"] = meshComponent->m_meshUUID;
         }
         else if (meta && meshComponent->m_importMeshIndex >= 0) {
-            std::string resourceKey = "mesh_" + meshComponent->m_importMeshIndex;
+            std::string resourceKey = "mesh_" + std::to_string(meshComponent->m_importMeshIndex);
 
             std::string meshUUID = GetOrCreateSubResource(*meta, resourceKey, ResourceType::MESH);
 
@@ -223,19 +223,16 @@ json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::fi
             data["texture"] = materialComponent->m_textureUUID;
         }
         else if (meta) {
-            std::string sourcePath = materialComponent->m_Texture->m_fileName;
+            std::string sourcePath = std::filesystem::path(materialComponent->m_Texture->m_fileName).lexically_normal().generic_string();
 
-            std::string resourceKey = "texture_" + std::filesystem::path(sourcePath).lexically_normal().generic_string();
+            const auto* textureMetadata = App::GetInstance().resourceManager->GetResourceMetadata(sourcePath);
 
-            std::string textureUUID = GetOrCreateSubResource(*meta, resourceKey, ResourceType::TEXTURE);
-
-            std::filesystem::path texturePath = std::filesystem::path((*meta)["libraryPath"].get<std::string>()).parent_path() / "Assets" / "Textures" / (textureUUID + ".jleTexture");
-
-            ImportTextureToCustomFile(sourcePath, texturePath.string());
-
-            (*meta)["subResources"][resourceKey]["libraryPath"] = texturePath.generic_string();
-
-            data["texture"] = textureUUID;
+            if (textureMetadata && textureMetadata->resourceType == ResourceType::TEXTURE) {
+                data["texture"] = textureMetadata->uuid;
+            }
+            else {
+                LOG_ERROR("Cannot find texture resource: " + sourcePath);
+            }
         }
         else {
             LOG_ERROR("Cannot serialize texture without a resource identity");

@@ -991,94 +991,106 @@ void Editor::EditorModule::ScansAssets() {
     auto& resourceManager = *App::GetInstance().resourceManager;
 
     bool changedAssets = false;
+    //first pass texture, second pass mesh
+    for (int pass = 0; pass < 2; pass++) {
+        for (const auto& entry : std::filesystem::recursive_directory_iterator("Assets")) {
 
-    for (const auto& entry : std::filesystem::recursive_directory_iterator("Assets")) {
-        
-        if (!entry.is_regular_file()) {
-            continue;
-        }
-
-        std::string assetPath = entry.path().generic_string();
-        std::string extension = entry.path().extension().string();
-        if (extension == ".meta") {
-            continue;
-        }
-        std::filesystem::path metaPath = assetPath + ".meta";
-
-        if (std::filesystem::exists(metaPath) &&
-            resourceManager.GetResourceMetadata(assetPath) == nullptr) {
-            resourceManager.RegisterResourceFromMetaFile(metaPath);
-            changedAssets = true;
-        }
-        const auto* existingResource = resourceManager.GetResourceMetadata(assetPath);
-
-        if (existingResource != nullptr) {
-            if (!std::filesystem::exists(existingResource->libraryPath) || std::filesystem::last_write_time(assetPath) > std::filesystem::last_write_time(existingResource->libraryPath)) {
-                if (existingResource->resourceType == ResourceType::TEXTURE) {
-                    App::GetInstance().importer->ImportTextureToCustomFile(assetPath,existingResource->libraryPath);
-                    App::GetInstance().importer->GetOrCreateMetaFile(existingResource->libraryPath, ResourceType::TEXTURE, existingResource->uuid, assetPath);
-                    changedAssets = true;
-                    LOG("Texture Asset re-imported: " + assetPath);
-                }
-                else if (existingResource->resourceType == ResourceType::MODEL) {
-                    auto model = App::GetInstance().modelLoader->LoadMesh(assetPath);
-                    if (model != nullptr) {
-                        if (App::GetInstance().importer->ImportModelToJsonFile(*model, existingResource->uuid, assetPath)) {
-                            resourceManager.RegisterResourceFromMetaFile(metaPath);
-                            changedAssets = true;
-                            LOG("Model Asset re-imported: " + assetPath);
-                        }
-                    }
-                }
-            }
-
-            continue;
-        }
-
-        if (extension == ".png" || extension == ".dds" || extension == ".tga") {
-
-            Engine::ResourceMetadata metadata;
-
-            metadata.uuid = uuid::generate_uuid_v4();
-            metadata.assetPath = assetPath;
-            metadata.resourceType = ResourceType::TEXTURE;
-            metadata.libraryPath = "Library/" + metadata.uuid + ".jleTexture";
-
-            App::GetInstance().importer->ImportTextureToCustomFile(metadata.assetPath, metadata.libraryPath);
-            std::string uuid = App::GetInstance().importer->GetOrCreateMetaFile(metadata.libraryPath, metadata.resourceType, metadata.uuid, metadata.assetPath);
-
-            if (!uuid.empty() && std::filesystem::exists(metadata.libraryPath)) {
-                resourceManager.RegisterResourceFromMetaFile(metaPath);
-                changedAssets = true;
-                LOG("Asset registered: " + assetPath);
-            }
-            else {
-                LOG("Failed to register Texture Asset: " + assetPath);
-            }
-        }
-        else if (extension == ".fbx" || extension == ".obj" || extension == ".FBX") {
-            LOG("Found model asset: " + assetPath);
-            auto model = App::GetInstance().modelLoader->LoadMesh(assetPath);
-
-            if (!model) {
-                LOG("Failed to load model: " + assetPath);
+            if (!entry.is_regular_file()) {
                 continue;
             }
 
-            Engine::ResourceMetadata metadata;
+            std::string assetPath = entry.path().generic_string();
+            std::string extension = entry.path().extension().string();
+            if (extension == ".meta") {
+                continue;
+            }
+            if (pass == 0) {
+                if (extension == ".fbx") continue;
+                if (extension == ".obj") continue;
+                if (extension == ".FBX") continue;
+            }
+            if (pass == 1) {
+                if (extension == ".png") continue;
+                if (extension == ".dds") continue;
+                if (extension == ".tga") continue;
+            }
+            std::filesystem::path metaPath = assetPath + ".meta";
 
-            metadata.uuid = uuid::generate_uuid_v4();
-            metadata.assetPath = assetPath;
-            metadata.resourceType = ResourceType::MODEL;
-            metadata.libraryPath = "Library/" + metadata.uuid + "/" + metadata.uuid + ".jleModel";
-
-            if (App::GetInstance().importer->ImportModelToJsonFile(*model, metadata.uuid, assetPath)) {
+            if (std::filesystem::exists(metaPath) &&
+                resourceManager.GetResourceMetadata(assetPath) == nullptr) {
                 resourceManager.RegisterResourceFromMetaFile(metaPath);
                 changedAssets = true;
-                LOG("Model registered: " + assetPath);
             }
-            else {
-                LOG("Failed to register Model Asset: " + assetPath);
+            const auto* existingResource = resourceManager.GetResourceMetadata(assetPath);
+
+            if (existingResource != nullptr) {
+                if (!std::filesystem::exists(existingResource->libraryPath) || std::filesystem::last_write_time(assetPath) > std::filesystem::last_write_time(existingResource->libraryPath)) {
+                    if (existingResource->resourceType == ResourceType::TEXTURE) {
+                        App::GetInstance().importer->ImportTextureToCustomFile(assetPath, existingResource->libraryPath);
+                        App::GetInstance().importer->GetOrCreateMetaFile(existingResource->libraryPath, ResourceType::TEXTURE, existingResource->uuid, assetPath);
+                        changedAssets = true;
+                        LOG("Texture Asset re-imported: " + assetPath);
+                    }
+                    else if (existingResource->resourceType == ResourceType::MODEL) {
+                        auto model = App::GetInstance().modelLoader->LoadMesh(assetPath);
+                        if (model != nullptr) {
+                            if (App::GetInstance().importer->ImportModelToJsonFile(*model, existingResource->uuid, assetPath)) {
+                                resourceManager.RegisterResourceFromMetaFile(metaPath);
+                                changedAssets = true;
+                                LOG("Model Asset re-imported: " + assetPath);
+                            }
+                        }
+                    }
+                }
+
+                continue;
+            }
+
+            if (extension == ".png" || extension == ".dds" || extension == ".tga") {
+
+                Engine::ResourceMetadata metadata;
+
+                metadata.uuid = uuid::generate_uuid_v4();
+                metadata.assetPath = assetPath;
+                metadata.resourceType = ResourceType::TEXTURE;
+                metadata.libraryPath = "Library/" + metadata.uuid + ".jleTexture";
+
+                App::GetInstance().importer->ImportTextureToCustomFile(metadata.assetPath, metadata.libraryPath);
+                std::string uuid = App::GetInstance().importer->GetOrCreateMetaFile(metadata.libraryPath, metadata.resourceType, metadata.uuid, metadata.assetPath);
+
+                if (!uuid.empty() && std::filesystem::exists(metadata.libraryPath)) {
+                    resourceManager.RegisterResourceFromMetaFile(metaPath);
+                    changedAssets = true;
+                    LOG("Asset registered: " + assetPath);
+                }
+                else {
+                    LOG("Failed to register Texture Asset: " + assetPath);
+                }
+            }
+            else if (extension == ".fbx" || extension == ".obj" || extension == ".FBX") {
+                LOG("Found model asset: " + assetPath);
+                auto model = App::GetInstance().modelLoader->LoadMesh(assetPath);
+
+                if (!model) {
+                    LOG("Failed to load model: " + assetPath);
+                    continue;
+                }
+
+                Engine::ResourceMetadata metadata;
+
+                metadata.uuid = uuid::generate_uuid_v4();
+                metadata.assetPath = assetPath;
+                metadata.resourceType = ResourceType::MODEL;
+                metadata.libraryPath = "Library/" + metadata.uuid + "/" + metadata.uuid + ".jleModel";
+
+                if (App::GetInstance().importer->ImportModelToJsonFile(*model, metadata.uuid, assetPath)) {
+                    resourceManager.RegisterResourceFromMetaFile(metaPath);
+                    changedAssets = true;
+                    LOG("Model registered: " + assetPath);
+                }
+                else {
+                    LOG("Failed to register Model Asset: " + assetPath);
+                }
             }
         }
     }

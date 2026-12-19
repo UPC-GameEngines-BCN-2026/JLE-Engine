@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "64b00a24-5a3e-40d9-bad4-c24cd3e7b082",
+    "mesh": "7adf2bbe-3c86-49a4-8259-05a654a96576",
+    "name": "teeth_lower.001",
+    "texture": "1b6a2f02-ff4e-41ad-94d9-4124cab9d8e0",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

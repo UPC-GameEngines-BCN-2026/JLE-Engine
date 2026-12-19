@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "774e8eab-9193-415d-bba4-89d00630e6b3.jleModel"
+    ],
+    "id": "da3a5c1f-ad70-4560-9997-b0d830ddb474",
+    "name": "Baker_house",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.00000762939453,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            100.0,
+            100.0,
+            100.0
+        ]
+    },
+    "version": 1
+}

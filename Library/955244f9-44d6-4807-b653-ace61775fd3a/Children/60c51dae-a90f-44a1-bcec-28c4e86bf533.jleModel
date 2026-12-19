@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "8faf58fe-b884-48a5-8f7d-c123f2c0c305.jleModel"
+    ],
+    "id": "60c51dae-a90f-44a1-bcec-28c4e86bf533",
+    "name": "Line002",
+    "transform": {
+        "position": [
+            -2.1597719192504883,
+            1.8538382053375244,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            -90.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

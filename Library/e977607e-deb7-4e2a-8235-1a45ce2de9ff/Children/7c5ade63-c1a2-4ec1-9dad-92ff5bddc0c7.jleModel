@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "7c5ade63-c1a2-4ec1-9dad-92ff5bddc0c7",
+    "mesh": "64f8a02a-6aa0-462b-9c2e-6f29b1be0713",
+    "name": "lash_body_lash_body_LOD0",
+    "texture": "1b6a2f02-ff4e-41ad-94d9-4124cab9d8e0",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

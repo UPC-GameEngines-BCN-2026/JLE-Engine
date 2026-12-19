@@ -1,0 +1,27 @@
+{
+    "active": true,
+    "children": [
+        "a90d1e42-f9d7-4b06-8b0f-4297fa0bb1c8.jleModel",
+        "8f277722-a355-4bca-8b13-791f9b4c7e39.jleModel"
+    ],
+    "id": "6ba7d0fd-eef6-4c38-b8bd-a0a1d5f248dd",
+    "name": "teeth_upper",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.00000762939453,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            100.0,
+            100.0,
+            100.0
+        ]
+    },
+    "version": 1
+}

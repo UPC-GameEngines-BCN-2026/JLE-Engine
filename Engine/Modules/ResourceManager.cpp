@@ -182,8 +182,10 @@ void Engine::ResourceManager::LoadResourcesDBFile(const char* resourceDBFile) {
 
 const Engine::ResourceMetadata* Engine::ResourceManager::GetResourceMetadata(const std::string& assetPath) const {
 
+	std::string normalizedPath = std::filesystem::path(assetPath).lexically_normal().generic_string();
+
 	for (const auto& pair : m_resourceDB) {
-		if (pair.second.assetPath == assetPath) {
+		if (std::filesystem::path(pair.second.assetPath).lexically_normal().generic_string() == normalizedPath) {
 			return &pair.second;
 		}
 	}

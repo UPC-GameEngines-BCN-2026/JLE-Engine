@@ -1,0 +1,39 @@
+{
+    "active": true,
+    "children": [
+        "Children/84021976-93d7-4d84-b6c5-a91d5414c8f0.jleModel",
+        "Children/c6b295f6-0668-478b-8ada-4e57d6913814.jleModel",
+        "Children/2a59de7e-f862-464e-b50e-b2770237f0a7.jleModel",
+        "Children/d1101584-a589-404b-9e86-32900ab9bd12.jleModel",
+        "Children/6b28d38b-7719-4cdb-b752-101f64e9c708.jleModel",
+        "Children/236287b2-4030-4a8a-acc1-1f3752770bc8.jleModel",
+        "Children/486d2383-5f46-48f9-b5a0-34fa436e177c.jleModel",
+        "Children/3a055f03-c385-473f-b83c-f21820cfeb62.jleModel",
+        "Children/8b3ca306-3f41-4156-ab93-a1707d7a1ff2.jleModel",
+        "Children/26db8668-97b2-427c-a9fd-7038f6a943e2.jleModel",
+        "Children/3ca2b856-3632-4aaf-9a1b-08618d4bec4f.jleModel",
+        "Children/1a9ecc2f-fd04-4020-a51a-84806bd56d3d.jleModel",
+        "Children/6ba7d0fd-eef6-4c38-b8bd-a0a1d5f248dd.jleModel",
+        "Children/c372997d-e9dc-4b71-9bfa-408b2949a461.jleModel"
+    ],
+    "id": "d0438d3f-8c6a-4260-92d5-e70c7c87191d",
+    "name": "lash",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

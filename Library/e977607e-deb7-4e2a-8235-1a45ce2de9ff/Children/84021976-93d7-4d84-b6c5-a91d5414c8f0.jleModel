@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "03d726f5-31a8-4be5-a1f8-841727695584.jleModel"
+    ],
+    "id": "84021976-93d7-4d84-b6c5-a91d5414c8f0",
+    "name": "Lash knuckles",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.00000762939453,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            100.0,
+            100.0,
+            100.0
+        ]
+    },
+    "version": 1
+}

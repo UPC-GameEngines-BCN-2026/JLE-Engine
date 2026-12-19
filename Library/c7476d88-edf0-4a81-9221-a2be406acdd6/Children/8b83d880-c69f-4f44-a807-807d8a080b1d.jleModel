@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "33adbd34-5cf0-4c2e-b24b-43d74022a241.jleModel"
+    ],
+    "id": "8b83d880-c69f-4f44-a807-807d8a080b1d",
+    "name": "Chimney",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.00000762939453,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            100.0,
+            100.0,
+            100.0
+        ]
+    },
+    "version": 1
+}

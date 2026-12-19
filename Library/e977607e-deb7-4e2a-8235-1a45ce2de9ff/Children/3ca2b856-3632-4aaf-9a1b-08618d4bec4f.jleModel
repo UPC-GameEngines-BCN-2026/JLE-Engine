@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "6a19852c-8ccd-4fd5-9e82-79504fe09745.jleModel"
+    ],
+    "id": "3ca2b856-3632-4aaf-9a1b-08618d4bec4f",
+    "name": "mouth_bag",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.00000762939453,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            100.0,
+            100.0,
+            100.0
+        ]
+    },
+    "version": 1
+}

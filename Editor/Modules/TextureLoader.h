@@ -33,6 +33,6 @@ namespace Editor {
 		std::string GetCheckersPath() { return m_checkersPath; }
 	private:
 
-		std::string m_checkersPath = "Data/PrimitiveTextures/checkerboard.dds";
+		std::string m_checkersPath = "Assets/checkerboard.dds";
 	};
 }

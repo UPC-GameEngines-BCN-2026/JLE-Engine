@@ -18,7 +18,7 @@
                                             {
                                                 "active": true,
                                                 "children": [],
-                                                "id": "9ff6c669-312e-451f-a1a1-ae62528ba5d3",
+                                                "id": "c0932858-78c8-458a-9eef-dc985b3e33c7",
                                                 "name": "Sky001",
                                                 "transform": {
                                                     "position": [
@@ -40,7 +40,7 @@
                                                 "version": 1
                                             }
                                         ],
-                                        "id": "10134291-7087-43ff-aa4a-de94757f24f8",
+                                        "id": "a98feb25-1f1c-4b82-9428-17a99e351264",
                                         "name": "Sky001_$AssimpFbx$_PostRotation",
                                         "transform": {
                                             "position": [
@@ -51,7 +51,7 @@
                                             "rotation": [
                                                 90.0,
                                                 -0.0,
-                                                -0.0
+                                                0.0
                                             ],
                                             "scale": [
                                                 1.0,
@@ -62,7 +62,7 @@
                                         "version": 1
                                     }
                                 ],
-                                "id": "6596aa27-06b8-48c6-bfa0-c3478dd5f533",
+                                "id": "fa2eaaff-57a3-473f-84f9-3d0300966ea5",
                                 "name": "Sky001_$AssimpFbx$_PreRotation",
                                 "transform": {
                                     "position": [
@@ -84,7 +84,7 @@
                                 "version": 1
                             }
                         ],
-                        "id": "0b069382-599b-43bf-a42b-df354e0ae715",
+                        "id": "c34914e8-5ad5-4ec1-86d4-09e4cbbf9118",
                         "name": "Sky001_$AssimpFbx$_Translation",
                         "transform": {
                             "position": [
@@ -120,10 +120,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "41b9ea3e-ae94-43c5-883a-73f62f34f4ef",
-                                                        "mesh": "8d94d86a-ce75-47b1-b9ba-ea70f68afcad",
+                                                        "id": "cc869ce0-c660-4214-a554-b7e0419f0dd2",
+                                                        "mesh": "33ce4c5d-3694-4170-bdd0-a73486c59e53",
                                                         "name": "City_building_004",
-                                                        "texture": "2567950e-3767-4ffb-9eb2-4b52ef9fd1cc",
+                                                        "texture": "dbbe7aa1-b3b7-447d-b836-2f0769b8513c",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -144,7 +144,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "964a6fe5-a782-4571-b051-e1a92bb118a2",
+                                                "id": "dd0d8103-c16a-47d9-b399-ad11c93c8e55",
                                                 "name": "City_building_004",
                                                 "transform": {
                                                     "position": [
@@ -171,10 +171,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "b8f12088-cdb0-409c-b115-75abe76f0ce1",
-                                                        "mesh": "c86fcb8d-4038-4d57-b947-6aa68389ebf8",
+                                                        "id": "3eb21791-23ad-4c9f-936c-eaddcf8507e8",
+                                                        "mesh": "6fa567a3-944b-4c81-bb3a-09fcd0582086",
                                                         "name": "City_building_001",
-                                                        "texture": "4b3e6c55-c57e-4759-ba37-41747027ec31",
+                                                        "texture": "8c9b9440-d17e-4903-b552-efb50a80af47",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -195,7 +195,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "1118f699-7f66-42b3-aacc-a47cf9949e9a",
+                                                "id": "c4790856-62f5-4612-bff0-fcc821e752c9",
                                                 "name": "City_building_001",
                                                 "transform": {
                                                     "position": [
@@ -222,10 +222,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "8fad58af-bbb6-4e3a-8d7c-c787f4b7bc2c",
-                                                        "mesh": "9c0eb8f7-7f2e-4697-bcb1-cd43e61a742e",
+                                                        "id": "ae5412c8-43d2-4511-875a-ebfa4cb0d4b6",
+                                                        "mesh": "cdbaaa4b-8d85-41f3-8d65-b9b678d1480e",
                                                         "name": "City_building_007",
-                                                        "texture": "c0a4a645-2a5e-40b8-b46f-ae3cd243cfeb",
+                                                        "texture": "8d1e4801-fa82-48d0-9226-ce961c1e76a7",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -246,7 +246,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "9f964e97-89e5-45a8-a03c-61b41f724ebb",
+                                                "id": "1f91c823-8d74-421d-8e1c-4c7f4e356c6a",
                                                 "name": "City_building_007",
                                                 "transform": {
                                                     "position": [
@@ -273,10 +273,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "a6de8c62-79a8-45a8-b441-b49e4fbd9f21",
-                                                        "mesh": "1b6b6a16-d101-47a9-a72e-d0909b40e323",
+                                                        "id": "e9e8828c-a290-4c54-aad0-d108a4c3a722",
+                                                        "mesh": "c1a64af9-3121-43d3-ac73-232858d5ffaa",
                                                         "name": "City_building_008",
-                                                        "texture": "219b2683-aa81-4c84-980a-137e1fe09a7d",
+                                                        "texture": "09d26d29-427a-4681-bce7-54b344852296",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -297,7 +297,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "e71d4d4d-77b0-456e-a6c5-f106cc096a15",
+                                                "id": "6134f736-1d00-4ffe-bf00-8c9b597fd533",
                                                 "name": "City_building_008",
                                                 "transform": {
                                                     "position": [
@@ -324,10 +324,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "3723c578-e7f3-42ca-810e-ef6fc2f70e63",
-                                                        "mesh": "46de0314-7b3b-4b1f-9178-7e3c2676a540",
+                                                        "id": "8faf58fe-b884-48a5-8f7d-c123f2c0c305",
+                                                        "mesh": "c0e94d1b-f722-4da9-b4b5-2be3b250101b",
                                                         "name": "Line002",
-                                                        "texture": "1e5335c7-49a8-4ce6-905b-8ce99b2c7f45",
+                                                        "texture": "1b6a2f02-ff4e-41ad-94d9-4124cab9d8e0",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -348,7 +348,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "6866f4b4-1760-4f9e-9784-fab26a12e1ad",
+                                                "id": "60c51dae-a90f-44a1-bcec-28c4e86bf533",
                                                 "name": "Line002",
                                                 "transform": {
                                                     "position": [
@@ -375,10 +375,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "85b5a8b4-4aa4-442d-af26-791c426fcac0",
-                                                        "mesh": "bfe4ff5d-86ae-428c-937c-89a3ad528dae",
+                                                        "id": "d60d3c8e-0793-4217-b176-2c687da88142",
+                                                        "mesh": "9e369c25-906c-454c-99cf-9818c21ea331",
                                                         "name": "Plane001",
-                                                        "texture": "1e5335c7-49a8-4ce6-905b-8ce99b2c7f45",
+                                                        "texture": "1b6a2f02-ff4e-41ad-94d9-4124cab9d8e0",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -399,7 +399,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "612af93e-42a7-475c-97e8-ac8743395acf",
+                                                "id": "af2f04fc-8c4a-41fe-a1bf-e9abe0c6e023",
                                                 "name": "Plane001",
                                                 "transform": {
                                                     "position": [
@@ -426,10 +426,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "1761eb23-0e81-4e4d-abed-7dd034ad5212",
-                                                        "mesh": "bfe4ff5d-86ae-428c-937c-89a3ad528dae",
+                                                        "id": "23f2cc69-b5b9-42f4-8a95-8af8814e73e5",
+                                                        "mesh": "57b128f5-6a77-4dc2-b0e3-fec88d70fb9d",
                                                         "name": "City_building_010",
-                                                        "texture": "37b4d913-3855-402b-ac8b-6b31931405bc",
+                                                        "texture": "37194019-270e-4bf5-9d8c-f568aa4975d9",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -450,7 +450,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "724dc62b-943d-4937-a1e5-39b5a5af3f2c",
+                                                "id": "85734287-d080-4da4-8a2d-52a3b9d8ba7f",
                                                 "name": "City_building_010",
                                                 "transform": {
                                                     "position": [
@@ -477,10 +477,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "2bf0183d-c5a3-49da-9da9-9b573b364f80",
-                                                        "mesh": "bfe4ff5d-86ae-428c-937c-89a3ad528dae",
+                                                        "id": "a3080380-e19c-4edd-834d-138729a51f98",
+                                                        "mesh": "c34fc617-e468-458e-b3e5-30b08f2bf4ad",
                                                         "name": "City_building_011",
-                                                        "texture": "c0a4a645-2a5e-40b8-b46f-ae3cd243cfeb",
+                                                        "texture": "8d1e4801-fa82-48d0-9226-ce961c1e76a7",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -501,7 +501,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "3456c27a-6fb3-47dc-8ac2-ffac91ca0096",
+                                                "id": "88d491e4-5c59-4d4a-8585-326bc27c246f",
                                                 "name": "City_building_011",
                                                 "transform": {
                                                     "position": [
@@ -528,10 +528,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "d8654cab-58e2-4d72-994e-e44efa589188",
-                                                        "mesh": "bfe4ff5d-86ae-428c-937c-89a3ad528dae",
+                                                        "id": "05fd6004-730d-4d5d-a5d8-5e9b63c6cdbd",
+                                                        "mesh": "4e65c6d1-7f2a-4fc7-b01f-70ee217237d3",
                                                         "name": "City_building_013",
-                                                        "texture": "c0f7239f-0f56-4f54-9e7a-e9df223627ef",
+                                                        "texture": "d10b835d-8014-42df-afc3-1f876ca335f3",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -552,7 +552,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "8c211e7d-60fd-4f6d-92ef-91d6fab308df",
+                                                "id": "4a317fb0-45b8-4956-8370-effab4474d9d",
                                                 "name": "City_building_013",
                                                 "transform": {
                                                     "position": [
@@ -579,10 +579,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "e43b0ba4-c220-46b2-8c4f-fa95f7674e83",
-                                                        "mesh": "bfe4ff5d-86ae-428c-937c-89a3ad528dae",
+                                                        "id": "de886507-6ae5-49fc-a297-98fe22739f4c",
+                                                        "mesh": "def0a62b-e9af-40c2-ac39-88d997d478ea",
                                                         "name": "City_building_014",
-                                                        "texture": "2567950e-3767-4ffb-9eb2-4b52ef9fd1cc",
+                                                        "texture": "dbbe7aa1-b3b7-447d-b836-2f0769b8513c",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -603,7 +603,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "3cec947c-c467-4841-b9a7-316c224f1f15",
+                                                "id": "dd7aba97-1281-4d64-8e0c-f4bb5df6ed92",
                                                 "name": "City_building_014",
                                                 "transform": {
                                                     "position": [
@@ -614,7 +614,7 @@
                                                     "rotation": [
                                                         0.0,
                                                         -0.0,
-                                                        -179.99998474121094
+                                                        -180.0
                                                     ],
                                                     "scale": [
                                                         1.0,
@@ -630,10 +630,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "a89cf07b-480f-46c6-85e8-a915193f03f8",
-                                                        "mesh": "bfe4ff5d-86ae-428c-937c-89a3ad528dae",
+                                                        "id": "1293ddbc-f826-4e89-9c83-f70599181a6a",
+                                                        "mesh": "0a0eca7c-d721-4fea-bf6d-2332c6601206",
                                                         "name": "City_building_016",
-                                                        "texture": "37b4d913-3855-402b-ac8b-6b31931405bc",
+                                                        "texture": "37194019-270e-4bf5-9d8c-f568aa4975d9",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -654,7 +654,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "a7ce8294-3ee9-4c54-afd0-30ca3c368f5d",
+                                                "id": "179c71fc-97bc-4852-8184-973d8168dc1c",
                                                 "name": "City_building_016",
                                                 "transform": {
                                                     "position": [
@@ -665,7 +665,7 @@
                                                     "rotation": [
                                                         0.0,
                                                         -0.0,
-                                                        -179.99998474121094
+                                                        -180.0
                                                     ],
                                                     "scale": [
                                                         1.0,
@@ -681,10 +681,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "41128b66-da11-40d6-807d-9057252dc408",
-                                                        "mesh": "bfe4ff5d-86ae-428c-937c-89a3ad528dae",
+                                                        "id": "f61eb049-1f8d-4a2e-984a-a11016ab0d3c",
+                                                        "mesh": "5991e05e-6ed0-415f-a0d4-cae56bb55d1b",
                                                         "name": "City_building_017",
-                                                        "texture": "37b4d913-3855-402b-ac8b-6b31931405bc",
+                                                        "texture": "37194019-270e-4bf5-9d8c-f568aa4975d9",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -705,7 +705,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "ac8a1b8d-c2f7-4551-8e9f-6da9ccb98172",
+                                                "id": "0959a2bc-b3e9-4409-93fb-3cc1f6ae9d11",
                                                 "name": "City_building_017",
                                                 "transform": {
                                                     "position": [
@@ -732,10 +732,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "cb6328f4-775f-4620-9d87-a410c69ef3a6",
-                                                        "mesh": "6c8d79d8-7fca-4f14-b781-97f7fb9976a8",
+                                                        "id": "5d78f1b0-5719-4802-bef9-ce48809371f8",
+                                                        "mesh": "efcbec1f-286b-46df-86c6-43c750f3b02e",
                                                         "name": "City_building_022",
-                                                        "texture": "d708588c-0614-41cc-b5ca-001be243f42d",
+                                                        "texture": "14a9dd9f-a345-490a-bfa6-27a178fc7751",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -756,7 +756,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "86ef0d9e-a12b-4bab-bbce-d557ecb630e9",
+                                                "id": "a4bbde93-f6db-4931-a12c-ae700d315793",
                                                 "name": "City_building_022",
                                                 "transform": {
                                                     "position": [
@@ -767,7 +767,7 @@
                                                     "rotation": [
                                                         0.0,
                                                         -0.0,
-                                                        179.99996948242188
+                                                        179.99998474121094
                                                     ],
                                                     "scale": [
                                                         1.0,
@@ -783,10 +783,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "6464bce2-1e93-499f-ae8a-3de35c34b909",
-                                                        "mesh": "c7d42685-2e51-46a4-ac4e-cc400e65f284",
+                                                        "id": "36845095-37bb-4a8d-a21e-0605eeb175fb",
+                                                        "mesh": "46f5664a-954f-47c4-a933-05ed54a8d709",
                                                         "name": "City_building_023",
-                                                        "texture": "c0a4a645-2a5e-40b8-b46f-ae3cd243cfeb",
+                                                        "texture": "8d1e4801-fa82-48d0-9226-ce961c1e76a7",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -807,7 +807,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "07c57a30-70c7-4df7-bef5-cddbb448e033",
+                                                "id": "30c21889-ca06-484d-a44c-bf003d1a82a7",
                                                 "name": "City_building_023",
                                                 "transform": {
                                                     "position": [
@@ -834,10 +834,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "228eecaa-6df9-451f-b7e7-6facd60aac08",
-                                                        "mesh": "9f220be0-25c0-4efa-965d-1b2d990d688b",
+                                                        "id": "f77f08ac-b3d5-462f-a1b2-c8670f4d8c4d",
+                                                        "mesh": "f228cb6f-49e2-47c5-b6da-76eda6bf69d4",
                                                         "name": "City_building_024",
-                                                        "texture": "219b2683-aa81-4c84-980a-137e1fe09a7d",
+                                                        "texture": "09d26d29-427a-4681-bce7-54b344852296",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -858,7 +858,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "7054a2c9-54de-4d86-88df-0d16fd3bf869",
+                                                "id": "9d05f9c6-2871-4488-9ae6-1012a5c265c3",
                                                 "name": "City_building_024",
                                                 "transform": {
                                                     "position": [
@@ -869,7 +869,7 @@
                                                     "rotation": [
                                                         0.0,
                                                         -0.0,
-                                                        179.99998474121094
+                                                        180.0
                                                     ],
                                                     "scale": [
                                                         1.0,
@@ -885,10 +885,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "b4ca7d4a-f951-486d-bb50-18fc9a7a8e53",
-                                                        "mesh": "0b22fa7e-b4ac-4f99-932b-dfb7f23b2ea4",
+                                                        "id": "25a4ebd5-f63e-4e3d-a44f-afaee4f78e20",
+                                                        "mesh": "6012d149-0c49-466d-bf8c-9ed778602d2c",
                                                         "name": "City_building_026",
-                                                        "texture": "d708588c-0614-41cc-b5ca-001be243f42d",
+                                                        "texture": "14a9dd9f-a345-490a-bfa6-27a178fc7751",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -909,7 +909,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "629182a6-c52e-4999-a1b4-b5894eda27ba",
+                                                "id": "abfe2ec2-b4ff-4b47-bd64-b16bb976570d",
                                                 "name": "City_building_026",
                                                 "transform": {
                                                     "position": [
@@ -920,7 +920,7 @@
                                                     "rotation": [
                                                         0.0,
                                                         -0.0,
-                                                        179.99998474121094
+                                                        180.0
                                                     ],
                                                     "scale": [
                                                         1.0,
@@ -936,10 +936,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "191a1db2-499a-4a17-9321-639d8fa2a889",
-                                                        "mesh": "d28d8a10-0640-4c45-93c4-891305fc5dc4",
+                                                        "id": "cd81ae55-edbc-4fea-b012-07e1f211bc7d",
+                                                        "mesh": "987ea41c-5cc6-4077-af5d-c8f8baf66b18",
                                                         "name": "City_building_028",
-                                                        "texture": "052c08a3-badd-4391-84fc-7e3f024cf809",
+                                                        "texture": "fd7044b2-10e3-4970-a681-62e5dd352421",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -960,7 +960,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "0cd47a26-32ee-4215-9c90-75a361af9f26",
+                                                "id": "4c2608a7-2593-4bd4-b949-d6caff59b90e",
                                                 "name": "City_building_028",
                                                 "transform": {
                                                     "position": [
@@ -993,10 +993,10 @@
                                                                     {
                                                                         "active": true,
                                                                         "children": [],
-                                                                        "id": "9cb54170-e7c8-437d-b766-69f9826d33f3",
-                                                                        "mesh": "62b57e72-0b24-4ecd-9972-4718bd30c02f",
+                                                                        "id": "337cee64-8c75-4cd8-9fed-a806bf0ea60d",
+                                                                        "mesh": "ffd8f116-8a97-4132-a0c8-687ab6565d80",
                                                                         "name": "Object010",
-                                                                        "texture": "1e5335c7-49a8-4ce6-905b-8ce99b2c7f45",
+                                                                        "texture": "1b6a2f02-ff4e-41ad-94d9-4124cab9d8e0",
                                                                         "transform": {
                                                                             "position": [
                                                                                 0.0,
@@ -1017,7 +1017,7 @@
                                                                         "version": 1
                                                                     }
                                                                 ],
-                                                                "id": "849f6fcf-3ae2-45e0-a9c8-08277f8d67e6",
+                                                                "id": "3c488ddf-ce51-4b62-b8ff-e9c4a4237355",
                                                                 "name": "Object010",
                                                                 "transform": {
                                                                     "position": [
@@ -1039,7 +1039,7 @@
                                                                 "version": 1
                                                             }
                                                         ],
-                                                        "id": "6da69caa-e59a-485f-9971-254916dea692",
+                                                        "id": "87484493-6010-4109-a76f-a04d38b0a0e0",
                                                         "name": "Object010_$AssimpFbx$_GeometricTranslation",
                                                         "transform": {
                                                             "position": [
@@ -1061,7 +1061,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "c1302106-2441-4039-8819-0dfef73fe152",
+                                                "id": "94f6ceb9-58c7-4926-ae27-fddd193ba7b8",
                                                 "name": "Object010_$AssimpFbx$_Translation",
                                                 "transform": {
                                                     "position": [
@@ -1088,10 +1088,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "a9774780-f484-479f-9851-31cb128f3865",
-                                                        "mesh": "cd237413-6914-4fb3-a713-f662850bd907",
+                                                        "id": "f310dc8a-7d4a-4156-8bbe-5aae854d5503",
+                                                        "mesh": "1bbd456f-46df-4627-abba-02ce26f23db3",
                                                         "name": "City_building_030",
-                                                        "texture": "052c08a3-badd-4391-84fc-7e3f024cf809",
+                                                        "texture": "fd7044b2-10e3-4970-a681-62e5dd352421",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -1112,7 +1112,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "d127e041-a4e3-49b2-a65a-f954b8fca431",
+                                                "id": "955efeba-40d5-44d0-8b6c-db509348395b",
                                                 "name": "City_building_030",
                                                 "transform": {
                                                     "position": [
@@ -1139,10 +1139,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "447eefb0-3af2-4f22-8e92-303a358351e1",
-                                                        "mesh": "dda980c9-4084-40af-a9d7-042006058007",
+                                                        "id": "64e284a9-59ee-496b-90c0-1815d9126c96",
+                                                        "mesh": "f8f13e4c-cf2a-40af-a0cf-e3015ad7936f",
                                                         "name": "City_building_031",
-                                                        "texture": "052c08a3-badd-4391-84fc-7e3f024cf809",
+                                                        "texture": "fd7044b2-10e3-4970-a681-62e5dd352421",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -1163,7 +1163,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "bf580f20-ff36-4dc5-b220-a1cd2794a43f",
+                                                "id": "221e1bbc-9f3c-4560-a095-18b1b553388b",
                                                 "name": "City_building_031",
                                                 "transform": {
                                                     "position": [
@@ -1190,10 +1190,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "154f8a25-fe19-4aba-9d59-e988899940c1",
-                                                        "mesh": "bfe4ff5d-86ae-428c-937c-89a3ad528dae",
+                                                        "id": "a25bca96-bcc2-44a2-8087-ce23a74eb4ea",
+                                                        "mesh": "0b3ec133-35cc-4f90-be48-ba62dfd5507f",
                                                         "name": "City_building_032",
-                                                        "texture": "2567950e-3767-4ffb-9eb2-4b52ef9fd1cc",
+                                                        "texture": "dbbe7aa1-b3b7-447d-b836-2f0769b8513c",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -1214,7 +1214,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "eff9df14-51c5-4cff-b7c8-f013ee383470",
+                                                "id": "f1bb9090-d56c-40b1-8841-e373580d91b7",
                                                 "name": "City_building_032",
                                                 "transform": {
                                                     "position": [
@@ -1241,10 +1241,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "83d2417c-7ea8-4c6c-80a5-477de67480e3",
-                                                        "mesh": "bfe4ff5d-86ae-428c-937c-89a3ad528dae",
+                                                        "id": "5e9e5cdc-8b4f-4aad-9071-9db84972fa32",
+                                                        "mesh": "c959f0c0-2579-4293-bf37-bbced084abe7",
                                                         "name": "City_building_033",
-                                                        "texture": "c0f7239f-0f56-4f54-9e7a-e9df223627ef",
+                                                        "texture": "d10b835d-8014-42df-afc3-1f876ca335f3",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -1265,7 +1265,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "48783470-3f01-4bd9-9166-9644b709c3e7",
+                                                "id": "7fe8e970-9125-43c6-b569-2c572c162a3b",
                                                 "name": "City_building_033",
                                                 "transform": {
                                                     "position": [
@@ -1292,10 +1292,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "0e4f2efa-dbf5-4ee0-a578-8eb6f42f6a02",
-                                                        "mesh": "bfe4ff5d-86ae-428c-937c-89a3ad528dae",
+                                                        "id": "1ba3507d-f685-49f5-9e47-f25e4d8bec8a",
+                                                        "mesh": "b8b6fa1d-86b9-4f96-b4c5-87edab6ce918",
                                                         "name": "City_building_034",
-                                                        "texture": "d708588c-0614-41cc-b5ca-001be243f42d",
+                                                        "texture": "14a9dd9f-a345-490a-bfa6-27a178fc7751",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -1316,7 +1316,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "8b474dc2-6ca4-4fac-afc2-98ef2338e9f5",
+                                                "id": "c57f9827-472a-4e74-8dc6-d3b74b96b0a0",
                                                 "name": "City_building_034",
                                                 "transform": {
                                                     "position": [
@@ -1327,7 +1327,7 @@
                                                     "rotation": [
                                                         0.0,
                                                         -0.0,
-                                                        -90.00000762939453
+                                                        -90.0000228881836
                                                     ],
                                                     "scale": [
                                                         1.0,
@@ -1343,10 +1343,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "e68f8e43-29a8-48ea-8aeb-dbb970e4a64b",
-                                                        "mesh": "bfe4ff5d-86ae-428c-937c-89a3ad528dae",
+                                                        "id": "392495e9-e214-4795-9512-dbac0fd17298",
+                                                        "mesh": "c0184f64-a02d-4ca3-a176-4f535f693350",
                                                         "name": "City_building_035",
-                                                        "texture": "052c08a3-badd-4391-84fc-7e3f024cf809",
+                                                        "texture": "fd7044b2-10e3-4970-a681-62e5dd352421",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -1367,7 +1367,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "5707f686-08c8-4198-b8db-932e45caf4e6",
+                                                "id": "8f02aad8-e3c2-49f5-85f3-7f5df0e189ac",
                                                 "name": "City_building_035",
                                                 "transform": {
                                                     "position": [
@@ -1394,10 +1394,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "a4b1bbc7-948e-49d4-b8c9-0d5b4645ed55",
-                                                        "mesh": "d03c54e6-79d2-4cda-9057-03f6a5829ec5",
+                                                        "id": "f4b69d5f-1d9e-4460-b5c7-4ba7957e3721",
+                                                        "mesh": "66b92744-5c5f-40a9-a515-4893c52fca0c",
                                                         "name": "City_building_036",
-                                                        "texture": "c0f7239f-0f56-4f54-9e7a-e9df223627ef",
+                                                        "texture": "d10b835d-8014-42df-afc3-1f876ca335f3",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -1418,7 +1418,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "0a770fa7-e2fe-44a0-a74e-cae1e6e4502f",
+                                                "id": "410d9e69-aa7a-420f-b870-86cab742773a",
                                                 "name": "City_building_036",
                                                 "transform": {
                                                     "position": [
@@ -1445,10 +1445,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "ef55c8b5-781d-4193-835b-b158055e8383",
-                                                        "mesh": "38a5b9dc-2966-444c-a520-12953388b642",
+                                                        "id": "9660cfd0-4108-44fa-8c13-3f201448b5fa",
+                                                        "mesh": "aa2f63eb-dc7d-46e2-ba6d-34e05b2423b3",
                                                         "name": "City_building_037",
-                                                        "texture": "d708588c-0614-41cc-b5ca-001be243f42d",
+                                                        "texture": "14a9dd9f-a345-490a-bfa6-27a178fc7751",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -1469,7 +1469,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "5aa4ec0a-3b33-4245-bec4-3a6ffccf4739",
+                                                "id": "d716d582-da3e-4754-b8e0-a8979fd99e60",
                                                 "name": "City_building_037",
                                                 "transform": {
                                                     "position": [
@@ -1480,7 +1480,7 @@
                                                     "rotation": [
                                                         0.0,
                                                         -0.0,
-                                                        179.99996948242188
+                                                        179.99998474121094
                                                     ],
                                                     "scale": [
                                                         1.0,
@@ -1496,10 +1496,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "f4e4b053-0395-4207-bbb7-27a11d10c556",
-                                                        "mesh": "52a726e8-a763-431f-bed8-d90c7d3dbea8",
+                                                        "id": "e49569fd-39cd-44e7-ae0f-c56498942408",
+                                                        "mesh": "0c1d2762-f379-41ce-8666-409a2e56649c",
                                                         "name": "City_building_038",
-                                                        "texture": "d708588c-0614-41cc-b5ca-001be243f42d",
+                                                        "texture": "14a9dd9f-a345-490a-bfa6-27a178fc7751",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -1520,7 +1520,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "95a12f6a-4ef7-454e-bfc2-077d564b204d",
+                                                "id": "c08d5506-edaf-44c5-a303-5f5896ebecfb",
                                                 "name": "City_building_038",
                                                 "transform": {
                                                     "position": [
@@ -1531,7 +1531,7 @@
                                                     "rotation": [
                                                         0.0,
                                                         -0.0,
-                                                        -90.00000762939453
+                                                        -90.0000228881836
                                                     ],
                                                     "scale": [
                                                         1.0,
@@ -1547,10 +1547,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "51dbb7b2-eb26-444d-9867-48422e0fa39e",
-                                                        "mesh": "1e4f0035-2660-4c24-b046-a70c1405e4fa",
+                                                        "id": "34bb8dbe-7fc3-4af2-8f2f-699529a09f9d",
+                                                        "mesh": "47c0a46d-07f9-47ff-ba87-a3e4a1f70068",
                                                         "name": "City_building_039",
-                                                        "texture": "052c08a3-badd-4391-84fc-7e3f024cf809",
+                                                        "texture": "fd7044b2-10e3-4970-a681-62e5dd352421",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -1571,7 +1571,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "976cf6d0-0a20-4d4c-bb40-9ddc51b9202b",
+                                                "id": "6eb188a2-0b8e-4f24-890f-1fbf776291c6",
                                                 "name": "City_building_039",
                                                 "transform": {
                                                     "position": [
@@ -1598,10 +1598,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "f10c5b45-e089-4d71-8084-fcc4f4f8b2ce",
-                                                        "mesh": "13c0dad9-4e99-40a2-bd9b-70d29d1ce6e7",
+                                                        "id": "b2d8cdf4-d0ab-4e38-b934-9d868fad2bbb",
+                                                        "mesh": "da66a79a-751e-43bb-9d1b-ec793b435ac7",
                                                         "name": "City_building_040",
-                                                        "texture": "052c08a3-badd-4391-84fc-7e3f024cf809",
+                                                        "texture": "fd7044b2-10e3-4970-a681-62e5dd352421",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -1622,7 +1622,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "02d18b92-26d2-40da-b76c-bdbe0e392173",
+                                                "id": "615df886-8f8f-4607-aea8-e9b1489ee101",
                                                 "name": "City_building_040",
                                                 "transform": {
                                                     "position": [
@@ -1649,10 +1649,10 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "29ae9332-93db-4c04-8785-f64943dbfa85",
-                                                        "mesh": "ee1229f5-7578-431d-8a85-63809a49c8cc",
+                                                        "id": "98277c88-7b11-46ce-98da-29f104ea4026",
+                                                        "mesh": "af64d0ed-96d2-4645-820a-1881fc7f56ff",
                                                         "name": "City_building_041",
-                                                        "texture": "4b3e6c55-c57e-4759-ba37-41747027ec31",
+                                                        "texture": "8c9b9440-d17e-4903-b552-efb50a80af47",
                                                         "transform": {
                                                             "position": [
                                                                 0.0,
@@ -1673,7 +1673,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "cde1d3c2-7bd3-4948-8c11-e7afc3a8536e",
+                                                "id": "173102bf-d214-4998-95ca-32d4e9cb5353",
                                                 "name": "City_building_041",
                                                 "transform": {
                                                     "position": [
@@ -1695,7 +1695,7 @@
                                                 "version": 1
                                             }
                                         ],
-                                        "id": "8949659a-5031-42b1-88ea-88646230ea65",
+                                        "id": "9db3b26c-af6a-4be6-b143-2bb7acfab767",
                                         "name": "Dummy001",
                                         "transform": {
                                             "position": [
@@ -1717,7 +1717,7 @@
                                         "version": 1
                                     }
                                 ],
-                                "id": "c6f3f2e9-b9e4-4c66-8e7b-a5a72ed0005a",
+                                "id": "bc4ab9d8-7cbf-4ec8-a2d4-64ba12495b8d",
                                 "name": "Dummy001_$AssimpFbx$_Rotation",
                                 "transform": {
                                     "position": [
@@ -1739,7 +1739,7 @@
                                 "version": 1
                             }
                         ],
-                        "id": "c460a4ea-bb3e-45c9-9296-a445c458acaf",
+                        "id": "17a3d5c8-ad04-437e-a20b-669b93ca03c5",
                         "name": "Dummy001_$AssimpFbx$_PreRotation",
                         "transform": {
                             "position": [
@@ -1772,7 +1772,7 @@
                                             {
                                                 "active": true,
                                                 "children": [],
-                                                "id": "e1c9311a-c9db-495d-b57b-6eb28b59e831",
+                                                "id": "e7379776-02c7-4e27-987f-4ce48b7c36c6",
                                                 "name": "Camera001",
                                                 "transform": {
                                                     "position": [
@@ -1794,7 +1794,7 @@
                                                 "version": 1
                                             }
                                         ],
-                                        "id": "ce1fbf94-08fb-49e4-b88f-a8812af6758f",
+                                        "id": "c289d341-9fab-4c86-adcb-c52b06e40bd2",
                                         "name": "Camera001_$AssimpFbx$_Rotation",
                                         "transform": {
                                             "position": [
@@ -1805,7 +1805,7 @@
                                             "rotation": [
                                                 73.00000762939453,
                                                 -0.0,
-                                                -140.99998474121094
+                                                -141.0
                                             ],
                                             "scale": [
                                                 1.0,
@@ -1816,7 +1816,7 @@
                                         "version": 1
                                     }
                                 ],
-                                "id": "89ac7057-1d5f-4e1b-8fdd-b91f433aee81",
+                                "id": "f1eb3a06-7e17-42fd-8448-dccc1a985999",
                                 "name": "Camera001_$AssimpFbx$_PreRotation",
                                 "transform": {
                                     "position": [
@@ -1838,7 +1838,7 @@
                                 "version": 1
                             }
                         ],
-                        "id": "b9049014-8f7c-4a33-83db-e3b98f589752",
+                        "id": "5e294a43-8dc2-4d0e-a943-e69fb5fc59eb",
                         "name": "Camera001_$AssimpFbx$_Translation",
                         "transform": {
                             "position": [
@@ -1871,7 +1871,7 @@
                                             {
                                                 "active": true,
                                                 "children": [],
-                                                "id": "2a19fdde-fc24-4e63-8680-350802ebb6e9",
+                                                "id": "837b64e5-c335-4f4c-aad6-6beee7632745",
                                                 "name": "Camera001.Target",
                                                 "transform": {
                                                     "position": [
@@ -1893,7 +1893,7 @@
                                                 "version": 1
                                             }
                                         ],
-                                        "id": "515a09cd-40d7-4e4b-a083-db7014d79c90",
+                                        "id": "07047dd7-9ed4-42fd-8836-89844d8c1311",
                                         "name": "Camera001.Target_$AssimpFbx$_Rotation",
                                         "transform": {
                                             "position": [
@@ -1902,9 +1902,9 @@
                                                 0.0
                                             ],
                                             "rotation": [
-                                                73.00000762939453,
-                                                -0.0,
-                                                -140.99996948242188
+                                                73.00001525878906,
+                                                -3.4150946248701075e-06,
+                                                -140.99998474121094
                                             ],
                                             "scale": [
                                                 1.0,
@@ -1915,7 +1915,7 @@
                                         "version": 1
                                     }
                                 ],
-                                "id": "7609fbf5-e931-40a2-90bd-59cde25072fc",
+                                "id": "1d5e8e57-a923-48d8-8b22-6057aba83fff",
                                 "name": "Camera001.Target_$AssimpFbx$_PreRotation",
                                 "transform": {
                                     "position": [
@@ -1937,7 +1937,7 @@
                                 "version": 1
                             }
                         ],
-                        "id": "1e9089dc-cc2f-42fe-95ad-139b4b6f77da",
+                        "id": "6cf19034-30a2-4892-ab5d-02db48865cd6",
                         "name": "Camera001.Target_$AssimpFbx$_Translation",
                         "transform": {
                             "position": [
@@ -1973,7 +1973,7 @@
                                                     {
                                                         "active": true,
                                                         "children": [],
-                                                        "id": "48c19f89-defb-4fc0-800c-983db26e8c62",
+                                                        "id": "b5c5b00c-c1f3-4904-9080-0417275d2400",
                                                         "name": "Spot001",
                                                         "transform": {
                                                             "position": [
@@ -1995,7 +1995,7 @@
                                                         "version": 1
                                                     }
                                                 ],
-                                                "id": "ffabd613-bd74-449a-a39b-d66f8ff9a5a1",
+                                                "id": "4d77d38f-d712-41c6-8d65-9411afc66168",
                                                 "name": "Spot001_$AssimpFbx$_PostRotation",
                                                 "transform": {
                                                     "position": [
@@ -2006,7 +2006,7 @@
                                                     "rotation": [
                                                         90.0,
                                                         -0.0,
-                                                        -0.0
+                                                        0.0
                                                     ],
                                                     "scale": [
                                                         1.0,
@@ -2017,7 +2017,7 @@
                                                 "version": 1
                                             }
                                         ],
-                                        "id": "3785b71e-4a35-43d9-b4a6-8d5099cd1ea6",
+                                        "id": "834cb434-9998-4078-a1a4-bfb0e46f7223",
                                         "name": "Spot001_$AssimpFbx$_Rotation",
                                         "transform": {
                                             "position": [
@@ -2026,9 +2026,9 @@
                                                 0.0
                                             ],
                                             "rotation": [
-                                                25.231353759765625,
-                                                -0.0,
-                                                -89.99998474121094
+                                                25.231355667114258,
+                                                2.5613210254959995e-06,
+                                                -90.0
                                             ],
                                             "scale": [
                                                 1.0,
@@ -2039,7 +2039,7 @@
                                         "version": 1
                                     }
                                 ],
-                                "id": "ecf269db-5f21-4cfe-866d-8de1efac0874",
+                                "id": "18147266-c244-46b2-8768-1478fe471445",
                                 "name": "Spot001_$AssimpFbx$_PreRotation",
                                 "transform": {
                                     "position": [
@@ -2061,7 +2061,7 @@
                                 "version": 1
                             }
                         ],
-                        "id": "6786ba11-15f1-4bac-8dfb-fe0ef99ca2aa",
+                        "id": "836de6a1-b689-4752-8109-e0d8f8b20b8e",
                         "name": "Spot001_$AssimpFbx$_Translation",
                         "transform": {
                             "position": [
@@ -2094,7 +2094,7 @@
                                             {
                                                 "active": true,
                                                 "children": [],
-                                                "id": "10fc05bf-7b66-41da-85e4-b2f34c7887c4",
+                                                "id": "1f60cf2e-6a90-4326-86c9-bfc2fe649594",
                                                 "name": "Spot001.Target",
                                                 "transform": {
                                                     "position": [
@@ -2116,7 +2116,7 @@
                                                 "version": 1
                                             }
                                         ],
-                                        "id": "e0c2830e-016e-4907-8fe9-985bd283ca52",
+                                        "id": "614b04db-36b2-4553-8b22-d2cec7ced3ff",
                                         "name": "Spot001.Target_$AssimpFbx$_Rotation",
                                         "transform": {
                                             "position": [
@@ -2138,7 +2138,7 @@
                                         "version": 1
                                     }
                                 ],
-                                "id": "f6449509-d10a-47e4-9d53-9fc444f5d383",
+                                "id": "23314b63-b4bb-4b21-9a04-258976c1f221",
                                 "name": "Spot001.Target_$AssimpFbx$_PreRotation",
                                 "transform": {
                                     "position": [
@@ -2160,7 +2160,7 @@
                                 "version": 1
                             }
                         ],
-                        "id": "eea828df-7aab-4400-bef1-47f0e9f82ca4",
+                        "id": "44e87f2f-1d3d-4b8c-ab89-f1cc06549a71",
                         "name": "Spot001.Target_$AssimpFbx$_Translation",
                         "transform": {
                             "position": [
@@ -2182,7 +2182,7 @@
                         "version": 1
                     }
                 ],
-                "id": "10ab485a-21ed-49ef-9212-d1578c71d92d",
+                "id": "455f8c11-4dbf-4da3-b0ea-44ff100b5658",
                 "name": "Street",
                 "transform": {
                     "position": [
@@ -2206,13 +2206,13 @@
             {
                 "active": true,
                 "children": [],
-                "id": "bf184c34-f089-419d-882f-b6084f96429e",
+                "id": "6a8b8952-dd90-43f8-b0fe-7bfb593759ef",
                 "name": "Main Camera",
                 "transform": {
                     "position": [
-                        2.6226828140352154e-06,
                         0.0,
-                        60.0
+                        0.0,
+                        0.0
                     ],
                     "rotation": [
                         0.0,
@@ -2228,7 +2228,7 @@
                 "version": 1
             }
         ],
-        "id": "25be5be4-5476-4537-8765-887b556ba6f4",
+        "id": "98f27b10-1e95-4588-a4f0-60d673389b39",
         "name": "GameObject",
         "transform": {
             "position": [

@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "b07d3bcd-5303-409e-b14c-c9bd80787203",
+    "mesh": "059e086f-8018-4dac-befc-d0c5137ad0c7",
+    "name": "eyes",
+    "texture": "1b6a2f02-ff4e-41ad-94d9-4124cab9d8e0",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

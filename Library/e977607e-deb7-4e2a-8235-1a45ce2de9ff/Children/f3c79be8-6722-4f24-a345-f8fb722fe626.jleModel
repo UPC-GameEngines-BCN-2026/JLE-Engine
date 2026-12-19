@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "f3c79be8-6722-4f24-a345-f8fb722fe626",
+    "mesh": "5a7e746d-2468-4113-86cc-11ff7187c75f",
+    "name": "moustache",
+    "texture": "1b6a2f02-ff4e-41ad-94d9-4124cab9d8e0",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

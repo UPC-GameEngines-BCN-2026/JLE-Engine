@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "d60d3c8e-0793-4217-b176-2c687da88142",
+    "mesh": "9e369c25-906c-454c-99cf-9818c21ea331",
+    "name": "Plane001",
+    "texture": "1b6a2f02-ff4e-41ad-94d9-4124cab9d8e0",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "9db3b26c-af6a-4be6-b143-2bb7acfab767.jleModel"
+    ],
+    "id": "bc4ab9d8-7cbf-4ec8-a2d4-64ba12495b8d",
+    "name": "Dummy001_$AssimpFbx$_Rotation",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

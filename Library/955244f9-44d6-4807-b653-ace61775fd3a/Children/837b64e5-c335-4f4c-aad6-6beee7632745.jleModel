@@ -1,0 +1,24 @@
+{
+    "active": true,
+    "children": [],
+    "id": "837b64e5-c335-4f4c-aad6-6beee7632745",
+    "name": "Camera001.Target",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

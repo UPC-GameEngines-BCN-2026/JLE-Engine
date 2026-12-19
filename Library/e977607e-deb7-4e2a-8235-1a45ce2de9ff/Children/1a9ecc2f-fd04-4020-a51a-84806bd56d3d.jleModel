@@ -1,0 +1,27 @@
+{
+    "active": true,
+    "children": [
+        "64b00a24-5a3e-40d9-bad4-c24cd3e7b082.jleModel",
+        "2c995ce6-5a01-4ed4-97c5-44435bdf7b81.jleModel"
+    ],
+    "id": "1a9ecc2f-fd04-4020-a51a-84806bd56d3d",
+    "name": "teeth_lower.001",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.00000762939453,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            100.0,
+            100.0,
+            100.0
+        ]
+    },
+    "version": 1
+}

@@ -1,0 +1,27 @@
+{
+    "active": true,
+    "children": [
+        "Children/8b83d880-c69f-4f44-a807-807d8a080b1d.jleModel",
+        "Children/da3a5c1f-ad70-4560-9997-b0d830ddb474.jleModel"
+    ],
+    "id": "77fc665d-2ef9-4ecd-8687-9b270f99bfb0",
+    "name": "BakerHouse",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

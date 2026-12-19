@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "34bb8dbe-7fc3-4af2-8f2f-699529a09f9d.jleModel"
+    ],
+    "id": "6eb188a2-0b8e-4f24-890f-1fbf776291c6",
+    "name": "City_building_039",
+    "transform": {
+        "position": [
+            -42.8072395324707,
+            -30.643888473510742,
+            -9.383451811117993e-07
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            -90.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}
