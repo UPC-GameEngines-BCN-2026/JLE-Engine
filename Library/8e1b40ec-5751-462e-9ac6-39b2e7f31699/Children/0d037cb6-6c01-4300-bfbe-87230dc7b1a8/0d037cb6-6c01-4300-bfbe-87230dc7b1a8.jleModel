@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "Children/2e5fda74-0a86-41e8-9311-bc3de0da30b7/2e5fda74-0a86-41e8-9311-bc3de0da30b7.jleModel"
+    ],
+    "id": "0d037cb6-6c01-4300-bfbe-87230dc7b1a8",
+    "name": "hair",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.00000762939453,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            100.0,
+            100.0,
+            100.0
+        ]
+    },
+    "version": 1
+}

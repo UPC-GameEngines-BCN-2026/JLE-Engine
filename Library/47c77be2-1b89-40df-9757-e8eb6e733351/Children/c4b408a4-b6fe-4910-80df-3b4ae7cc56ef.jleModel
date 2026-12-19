@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "3a64eb56-1bd6-42fb-a7be-455e96f56375.jleModel"
+    ],
+    "id": "c4b408a4-b6fe-4910-80df-3b4ae7cc56ef",
+    "name": "Spot001_$AssimpFbx$_Translation",
+    "transform": {
+        "position": [
+            -66.72126770019531,
+            141.9341278076172,
+            6.204137662280118e-06
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

@@ -248,18 +248,9 @@ json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::fi
 
     for (const auto& child : gameObject.GetChildren()) {
         if (child) {
-            std::filesystem::path childDirectory = objectDirectory / child->GetID();
+            std::filesystem::path childPath = objectDirectory / (child->GetID() + ".jleModel");
 
-            std::filesystem::path childAssetDirectory = childDirectory / "Assets";
-            std::filesystem::path childObjectDirectory = childDirectory / "Children";
-
-            std::filesystem::create_directories(childAssetDirectory / "Meshes");
-            std::filesystem::create_directories(childAssetDirectory / "Textures");
-            std::filesystem::create_directories(childObjectDirectory);
-
-            std::filesystem::path childPath = childDirectory / (child->GetID() + ".jleModel");
-
-            json childData = SerializeGameObject(*child, childPath, childAssetDirectory, childObjectDirectory, meta);
+            json childData = SerializeGameObject(*child, childPath, assetDirectory, objectDirectory, meta);
 
             std::ofstream childFile(childPath);
 
@@ -270,6 +261,7 @@ json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::fi
 
             childFile << childData.dump(4);
             childFile.close();
+
             data["children"].push_back(std::filesystem::relative(childPath, jsonPath.parent_path()).generic_string());
         }
     }

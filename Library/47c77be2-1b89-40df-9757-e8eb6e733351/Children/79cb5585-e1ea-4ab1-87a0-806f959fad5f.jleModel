@@ -1,0 +1,24 @@
+{
+    "active": true,
+    "children": [],
+    "id": "79cb5585-e1ea-4ab1-87a0-806f959fad5f",
+    "name": "Sky001",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

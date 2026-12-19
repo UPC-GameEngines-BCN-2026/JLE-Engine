@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "4563ccf7-dfd6-405a-95c7-1e323e942472",
+    "mesh": "bfe4ff5d-86ae-428c-937c-89a3ad528dae",
+    "name": "City_building_016",
+    "texture": "37b4d913-3855-402b-ac8b-6b31931405bc",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

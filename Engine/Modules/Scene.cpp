@@ -12,6 +12,8 @@
 #include "../../Editor/Log.h"
 //temp include
 #include "../../Editor/Modules/Importer.h"
+#include "ResourceManager.h"
+#include "../FileReader.h"
 
 #include "Render.h"
 
@@ -109,24 +111,17 @@ bool Engine::Scene::Start() {
 	AddGameObject(root);
 
 	// load street fbx
-	auto street = App::GetInstance().modelLoader->LoadMesh("Assets/Street environment_V01.FBX");
-	//auto* transformComponent = static_cast<TransformComponent*>(street->GetComponent(ComponentType::TRANSFORM));
-	//transformComponent->m_rotation = {0,0,0};
-	if (street) {
-		street->m_name = "Street";
+	const auto* metadata = App::GetInstance().resourceManager->GetResourceMetadata("Assets/Street.FBX");
 
-		auto* materialComponent = static_cast<MaterialComponent*>(street->GetComponent(ComponentType::MATERIAL));
+	if (metadata != nullptr) {
+		auto street = FileReader::GetGameObjectFromJsonFile(metadata->libraryPath);
 
-		street->SetPosition({ 0, 0, 0 });
-		if (materialComponent) {
-			if (!materialComponent->m_hasTexture) {
-				//App::GetInstance().textureLoader->LoadTexture(materialComponent->m_Texture, "Assets/Building_V01_C.png");
-				//App::GetInstance().textureLoader->LoadTexture(materialComponent->m_Texture, "Assets/Building_V02_C.png");
-				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
-			}
+		if (street) {
+			street->m_name = "Street";
+			street->SetPosition({ 0, 0, 0 });
+
+			AddGameObject(std::move(street));
 		}
-
-		AddGameObject(std::move(street));
 	}
 
 	auto cameraMain = CreateCamera({ 0,0,0 }, "Main Camera");

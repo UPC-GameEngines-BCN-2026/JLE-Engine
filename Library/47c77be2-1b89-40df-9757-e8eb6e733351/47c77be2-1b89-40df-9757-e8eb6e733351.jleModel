@@ -1,0 +1,31 @@
+{
+    "active": true,
+    "children": [
+        "Children/3081f574-898a-416d-b8f9-7f26fbbf6a1d.jleModel",
+        "Children/35c4fbc8-d206-4cb0-aa7d-d544bc3ada44.jleModel",
+        "Children/32992b28-73e3-4eb1-ad49-0a8aacf0a902.jleModel",
+        "Children/a1f8d536-ebff-4ecf-8ed8-35259e491da5.jleModel",
+        "Children/c4b408a4-b6fe-4910-80df-3b4ae7cc56ef.jleModel",
+        "Children/cbaa5dbb-b1d0-4cd7-9f25-184e239cbea5.jleModel"
+    ],
+    "id": "efe05120-e63d-4bd5-93e9-b913322e59cc",
+    "name": "Street environment_V01",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

@@ -24,6 +24,7 @@ bool Engine::ResourceManager::Awake() {
 	m_resourceDB.clear();
 	ScanMetaFiles();
 
+	App::GetInstance().editor->ScansAssets();
 	return SaveResourcesDBFile("Library/resource.db");
 }
 

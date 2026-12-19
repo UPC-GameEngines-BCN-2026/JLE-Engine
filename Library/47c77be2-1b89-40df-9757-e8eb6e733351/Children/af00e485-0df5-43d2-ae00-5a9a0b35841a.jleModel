@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "5ec1a485-000d-4824-b031-dc826181ee33.jleModel"
+    ],
+    "id": "af00e485-0df5-43d2-ae00-5a9a0b35841a",
+    "name": "Object010",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}
