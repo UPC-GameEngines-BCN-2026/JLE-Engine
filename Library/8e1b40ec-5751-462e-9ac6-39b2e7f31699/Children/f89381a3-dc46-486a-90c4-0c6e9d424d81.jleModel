@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "f89381a3-dc46-486a-90c4-0c6e9d424d81",
+    "mesh": "b6c5d293-b951-46a9-81f6-1ac899d6b47a",
+    "name": "hair",
+    "texture": "28ee1c27-1aa9-4d61-8148-cb50ab64f72e",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

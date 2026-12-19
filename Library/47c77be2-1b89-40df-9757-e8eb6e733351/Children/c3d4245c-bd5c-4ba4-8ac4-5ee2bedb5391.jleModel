@@ -1,0 +1,24 @@
+{
+    "active": true,
+    "children": [],
+    "id": "c3d4245c-bd5c-4ba4-8ac4-5ee2bedb5391",
+    "name": "Camera001",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "fcb40359-0599-42f9-bc0b-765f102313bf.jleModel"
+    ],
+    "id": "e422b513-8df1-4ae7-909f-b48912bdde45",
+    "name": "Sparkle 2",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.00000762939453,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            100.0,
+            100.0,
+            100.0
+        ]
+    },
+    "version": 1
+}

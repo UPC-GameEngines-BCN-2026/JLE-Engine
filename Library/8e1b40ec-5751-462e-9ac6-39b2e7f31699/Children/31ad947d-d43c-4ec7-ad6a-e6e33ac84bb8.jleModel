@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "31ad947d-d43c-4ec7-ad6a-e6e33ac84bb8",
+    "mesh": "969a5b2b-db87-476a-a327-befb7247e9aa",
+    "name": "Sparkle 3",
+    "texture": "28ee1c27-1aa9-4d61-8148-cb50ab64f72e",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

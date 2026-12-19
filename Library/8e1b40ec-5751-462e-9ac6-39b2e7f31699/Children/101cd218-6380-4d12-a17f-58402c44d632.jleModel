@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "aed01b89-a2ef-49cb-aed5-13d8e2b2e094.jleModel"
+    ],
+    "id": "101cd218-6380-4d12-a17f-58402c44d632",
+    "name": "eyes",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.00000762939453,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            100.0,
+            100.0,
+            100.0
+        ]
+    },
+    "version": 1
+}

@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "c3d4245c-bd5c-4ba4-8ac4-5ee2bedb5391.jleModel"
+    ],
+    "id": "4ee63bf7-15b4-4ced-a6b9-621f3106ac9e",
+    "name": "Camera001_$AssimpFbx$_Rotation",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            73.00000762939453,
+            -0.0,
+            -141.0
+        ],
+        "scale": [
+            1.0,
+            0.9999999403953552,
+            0.9999999403953552
+        ]
+    },
+    "version": 1
+}

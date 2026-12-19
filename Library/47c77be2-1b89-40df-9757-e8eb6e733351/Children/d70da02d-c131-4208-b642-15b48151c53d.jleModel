@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "d7328aaa-e876-4073-af9e-222afdcc87a6.jleModel"
+    ],
+    "id": "d70da02d-c131-4208-b642-15b48151c53d",
+    "name": "Camera001_$AssimpFbx$_Translation",
+    "transform": {
+        "position": [
+            -78.31243133544922,
+            45.251216888427734,
+            -97.03111267089844
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

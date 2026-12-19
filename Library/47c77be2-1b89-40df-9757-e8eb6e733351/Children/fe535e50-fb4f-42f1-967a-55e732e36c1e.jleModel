@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "77ddaac1-6e4c-4670-9826-dbb114cac700.jleModel"
+    ],
+    "id": "fe535e50-fb4f-42f1-967a-55e732e36c1e",
+    "name": "Sky001_$AssimpFbx$_PreRotation",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

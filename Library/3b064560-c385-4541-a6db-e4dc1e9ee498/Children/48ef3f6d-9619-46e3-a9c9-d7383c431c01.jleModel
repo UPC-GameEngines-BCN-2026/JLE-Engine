@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "48ef3f6d-9619-46e3-a9c9-d7383c431c01",
+    "mesh": "7cf51cce-8594-4b59-b90e-9a5684bbd15e",
+    "name": "Untitled.001",
+    "texture": "4adb8757-0691-43e7-9999-7348eda0495e",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "199bd620-3d2d-4614-b917-b748712a7f8f.jleModel"
+    ],
+    "id": "c6c45e4f-a751-44b1-b2dd-6f3d704f1e09",
+    "name": "tongue",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.00000762939453,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            100.0,
+            100.0,
+            100.0
+        ]
+    },
+    "version": 1
+}
