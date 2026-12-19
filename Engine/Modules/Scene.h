@@ -46,6 +46,8 @@ namespace Engine {
 		Engine::Octree* const GetOctree() { return m_octree; }
 		void RegisterInOctree(GameObject* go);
 		void ResetOctree();
+
+		bool m_setOctree = false;
 	private:
 		friend void TransformAABB(const AABB& local, const glm::mat4& model, glm::vec3& outMin, glm::vec3& outMax);
 
