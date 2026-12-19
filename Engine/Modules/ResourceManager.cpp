@@ -97,7 +97,12 @@ Resource* Engine::ResourceManager::RequestResource(std::string uuid)
 	}
 	// If it isn't loaded, request loading it using ResourceDB file
 	Resource* resource = LoadResourceFromDB(uuid);
-	m_loadedResources.emplace(uuid, resource);
+	if (resource != nullptr) {
+		m_loadedResources.emplace(uuid, resource);
+	}
+	else {
+		LOG("Failed to load resource: " + uuid);
+	}
 	return resource;
 }
 
@@ -194,7 +199,7 @@ bool Engine::ResourceManager::RemoveDeletedResources() {
 
 	for (auto it = m_resourceDB.begin(); it != m_resourceDB.end();) {
 
-		if (!std::filesystem::exists(it->second.assetPath)) {
+		if (!it->second.assetPath.empty() && !std::filesystem::exists(it->second.assetPath)) {
 			if (it->second.resourceType == ResourceType::MODEL) {
 				std::filesystem::path modelPath = it->second.libraryPath;
 				std::filesystem::remove_all(modelPath.parent_path());
