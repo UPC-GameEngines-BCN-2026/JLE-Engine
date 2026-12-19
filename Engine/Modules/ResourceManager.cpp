@@ -100,9 +100,6 @@ Resource* Engine::ResourceManager::RequestResource(std::string uuid)
 	if (resource != nullptr) {
 		m_loadedResources.emplace(uuid, resource);
 	}
-	else {
-		LOG("Failed to load resource: " + uuid);
-	}
 	return resource;
 }
 

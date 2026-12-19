@@ -18,6 +18,7 @@
 #include "../Engine/Modules/Camera.h"
 #include "../Engine/Modules/ShaderManager.h"
 #include "../Engine/Modules/ResourceManager.h"
+#include "../Engine/Modules/TimeManager.h"
 
 App::App() {
 	std::cout << "adding modules-----------" << std::endl;
@@ -36,6 +37,7 @@ App::App() {
 	camera = std::make_shared<Engine::Camera>();
 	shaderManager = std::make_shared<Engine::ShaderManager>();
 	resourceManager = std::make_shared<Engine::ResourceManager>();
+	timeManager = std::make_shared<Engine::TimeManager>();
 
 	//add the modules in the list
 	//App Modules
@@ -55,7 +57,7 @@ App::App() {
 	AddModule(std::static_pointer_cast<Engine::Module>(textureLoader));
 	AddModule(std::static_pointer_cast<Engine::Module>(importer));
 	AddModule(std::static_pointer_cast<Engine::Module>(resourceManager));
-
+	AddModule(std::static_pointer_cast<Engine::Module>(timeManager));
 }
 
 App& App::GetInstance() {
@@ -114,8 +116,12 @@ bool App::Update() {
 bool App::CleanUp() {
 	LOG("ENGINE CLEAN UP----------");
 	bool result = true;
+	result = scene->CleanUp();
 	moduleList.reverse();
 	for (const auto& module : moduleList) {
+		if (module == scene) {
+			continue;
+		}
 		result = module->CleanUp();
 		if (!result) {
 			break;
@@ -157,6 +163,9 @@ void App::FinishUpdate() {
 	SDL_GetCurrentTime(&currentTime);
 	dt = (currentTime - prevTime) / 1000000000.0f;
 	prevTime = currentTime;
+
+	timeSinceStartup += dt;
+	frameCount += 1;
 }
 
 bool App::PreUpdate() {

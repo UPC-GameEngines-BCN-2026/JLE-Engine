@@ -12,7 +12,7 @@ public:
 	MeshComponent() { m_type = ComponentType::MESH; }
 	MeshComponent(GameObject* owner);
 
-	~MeshComponent() { }
+	~MeshComponent() override;
 
 	void Enable() { m_active = true; }
 	void Update();
@@ -35,6 +35,7 @@ public:
 	std::string m_meshUUID;
 	Mesh* m_mesh = nullptr;
 	int m_importMeshIndex = -1;
+	bool m_ownsMesh = false;
 private:
 	Engine::ResourceManager* m_resourceManager = nullptr;
 };

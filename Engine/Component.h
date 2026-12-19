@@ -15,7 +15,7 @@ class Component {
 public:
 	Component() {  }
 	Component(GameObject* owner) { this->m_owner = owner; }
-	~Component() {}
+	virtual ~Component() {}
 
 	virtual void Enable() = 0;
 	virtual void Update() = 0;

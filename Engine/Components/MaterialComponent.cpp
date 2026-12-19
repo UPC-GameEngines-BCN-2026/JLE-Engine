@@ -8,7 +8,9 @@ MaterialComponent::MaterialComponent()
 	m_type = ComponentType::MATERIAL;
 	m_shaderProgram = App::GetInstance().shaderManager->GetDefaultShaderProgram();
 }
-
+MaterialComponent::~MaterialComponent() {
+	CleanUp();
+}
 MaterialComponent::MaterialComponent(GameObject* owner)
 {
 	this->m_owner = owner;
@@ -20,11 +22,14 @@ void MaterialComponent::CleanUp() {
 	if (m_resourceManager && !m_textureUUID.empty()) {
 		m_resourceManager->ReleaseResource(m_textureUUID);
 	}
-
+	else if (m_ownsTexture && m_Texture) {
+		delete m_Texture;
+	}
 	m_textureUUID.clear();
 	m_resourceManager = nullptr;
 	m_hasTexture = false;
 	m_Texture = nullptr;
+	m_ownsTexture = false;
 
 	if (m_id != 0) {
 		glDeleteTextures(1, &m_id);
@@ -37,11 +42,6 @@ void MaterialComponent::SetTextureResource(Engine::ResourceManager* resourceMana
 		return;
 	}
 	CleanUp();
-
-	// Release the previous resource, if there is one.
-	if (m_resourceManager && !m_textureUUID.empty()) {
-		m_resourceManager->ReleaseResource(m_textureUUID);
-	}
 
 	m_resourceManager = resourceManager;
 	m_textureUUID = uuid;

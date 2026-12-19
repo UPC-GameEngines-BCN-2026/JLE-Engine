@@ -179,27 +179,6 @@ void GameObject::SetPosition(const glm::vec3& pos)
 	ApplyTransformation(model);
 }
 
-void GameObject::Render() {
-
-	/*auto* meshComponent = static_cast<MeshComponent*>(GetComponent(ComponentType::MESH));
-	if (!meshComponent) return;
-	auto* materialComponent = static_cast<MaterialComponent*>(GetComponent(ComponentType::MATERIAL));
-	if (!materialComponent) return;
-
-	glBindVertexArray(meshComponent->mesh.m_VAO);
-
-	if (materialComponent && materialComponent->m_Texture) {
-		materialComponent->m_Texture->Bind(COLOR_TEXTURE_UNIT);
-	}
-
-	glDrawElements(GL_TRIANGLES,
-		meshComponent->mesh.m_Indices.size(),
-		GL_UNSIGNED_INT,
-		nullptr
-	);
-	glBindVertexArray(0);*/
-}
-
 void GameObject::RenderWireframe() { //TOO: Make it work when also rendering the mesh
 	auto* meshComponent = static_cast<MeshComponent*>(GetComponent(ComponentType::MESH));
 	if (!meshComponent) return;
@@ -209,22 +188,6 @@ void GameObject::RenderWireframe() { //TOO: Make it work when also rendering the
 	glBindVertexArray(meshComponent->m_mesh->m_VAO);
 
 	glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-
-	/*for (unsigned int i = 0; i < meshComponent->mesh.m_Meshes.size(); i++) {
-		unsigned int materialIndex = meshComponent->mesh.m_Meshes[i].materialIndex;
-
-		if (materialIndex < materialComponent->m_Textures.size() && materialComponent->m_Textures[materialIndex]) {
-			materialComponent->m_Textures[materialIndex]->Bind(COLOR_TEXTURE_UNIT);
-		}
-
-
-		glDrawElementsBaseVertex(GL_TRIANGLES,
-			meshComponent->mesh.m_Meshes[i].numIndices,
-			GL_UNSIGNED_INT,
-			(void*)(sizeof(unsigned int) * meshComponent->mesh.m_Meshes[i].baseIndex),
-			meshComponent->mesh.m_Meshes[i].baseVertex
-		);
-	}*/
 
 	glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 

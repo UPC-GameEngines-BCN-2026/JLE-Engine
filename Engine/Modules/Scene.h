@@ -24,6 +24,8 @@ namespace Engine {
 		bool Start();
 		bool Update();
 
+		bool CleanUp() override;
+
 		std::vector<GameObject*> GetGameObjects();
 		GameObject* GetRootGameObject() { return m_rootGameObject.get(); }
 
