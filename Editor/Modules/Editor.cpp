@@ -108,6 +108,11 @@ bool Editor::EditorModule::PreUpdate() {
     if (!m_fileTextureToChange.empty() && m_textureToChange != nullptr) {
         ChangeSavedTexture();
     }
+    //Scene
+    if (!m_sceneToLoad.empty()) {
+        App::GetInstance().scene->LoadScene(std::filesystem::path(m_sceneToLoad));
+        m_sceneToLoad.clear();
+    }
 
     const bool* keyboard = SDL_GetKeyboardState(nullptr);
     if (keyboard[SDL_SCANCODE_X]) {
@@ -211,7 +216,7 @@ bool Editor::EditorModule::PostUpdate() {
                 App::GetInstance().importer->ImportSceneToJsonFile(*App::GetInstance().scene, "CurrentJLEScene");
             }
             if (ImGui::MenuItem("Load Scene")) {
-                //TBA
+                FileExplorerForScene();
             }
             ImGui::EndMenu();
         }
@@ -983,6 +988,28 @@ void Editor::EditorModule::FileExplorerFor3D() {
         std::string path = filelist[0];
         LOG("Loaded file path: " + path);
         App::GetInstance().editor->Set3DFileToLoad(path);
+        },
+        nullptr, nullptr, filters, 1, nullptr, false
+    );
+}
+
+void Editor::EditorModule::FileExplorerForScene() {
+    std::string selectedPath;
+    const SDL_DialogFileFilter filters[] = {
+        { "Scenes", "jleScene" }
+    };
+
+    SDL_ShowOpenFileDialog([](void* userdata, const char* const* filelist, int filter) {
+        if (!filelist) {
+            LOG("An error occured: %s", SDL_GetError());
+            return;
+        }
+        if (filelist[0] == NULL) {
+            return;
+        }
+        std::string path = filelist[0];
+        LOG("Loaded file path: " + path);
+        App::GetInstance().editor->SetSceneToLoad(path);
         },
         nullptr, nullptr, filters, 1, nullptr, false
     );

@@ -2205,8 +2205,9 @@
             },
             {
                 "active": true,
+                "camera": {},
                 "children": [],
-                "id": "6a8b8952-dd90-43f8-b0fe-7bfb593759ef",
+                "id": "ccf32fd0-76df-492a-84c2-65c062753c18",
                 "name": "Main Camera",
                 "transform": {
                     "position": [
@@ -2228,7 +2229,7 @@
                 "version": 1
             }
         ],
-        "id": "98f27b10-1e95-4588-a4f0-60d673389b39",
+        "id": "9b94ec2e-c789-4d0a-b8df-3b9ed22ff4ef",
         "name": "GameObject",
         "transform": {
             "position": [

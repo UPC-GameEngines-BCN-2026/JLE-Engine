@@ -170,9 +170,9 @@
         },
         {
             "assetPath": "",
-            "libraryPath": "Library/955244f9-44d6-4807-b653-ace61775fd3a/Assets/Meshes/aa2f63eb-dc7d-46e2-ba6d-34e05b2423b3.jleMesh",
+            "libraryPath": "Library/e977607e-deb7-4e2a-8235-1a45ce2de9ff/Assets/Meshes/75819306-ba50-4be0-a542-e825dc9ad3b7.jleMesh",
             "resourceType": 1,
-            "uuid": "aa2f63eb-dc7d-46e2-ba6d-34e05b2423b3"
+            "uuid": "75819306-ba50-4be0-a542-e825dc9ad3b7"
         },
         {
             "assetPath": "",
@@ -182,9 +182,9 @@
         },
         {
             "assetPath": "",
-            "libraryPath": "Library/e977607e-deb7-4e2a-8235-1a45ce2de9ff/Assets/Meshes/75819306-ba50-4be0-a542-e825dc9ad3b7.jleMesh",
+            "libraryPath": "Library/955244f9-44d6-4807-b653-ace61775fd3a/Assets/Meshes/aa2f63eb-dc7d-46e2-ba6d-34e05b2423b3.jleMesh",
             "resourceType": 1,
-            "uuid": "75819306-ba50-4be0-a542-e825dc9ad3b7"
+            "uuid": "aa2f63eb-dc7d-46e2-ba6d-34e05b2423b3"
         },
         {
             "assetPath": "",
@@ -224,6 +224,12 @@
         },
         {
             "assetPath": "",
+            "libraryPath": "Library/e977607e-deb7-4e2a-8235-1a45ce2de9ff/Assets/Meshes/64f8a02a-6aa0-462b-9c2e-6f29b1be0713.jleMesh",
+            "resourceType": 1,
+            "uuid": "64f8a02a-6aa0-462b-9c2e-6f29b1be0713"
+        },
+        {
+            "assetPath": "",
             "libraryPath": "Library/955244f9-44d6-4807-b653-ace61775fd3a/Assets/Meshes/c1a64af9-3121-43d3-ac73-232858d5ffaa.jleMesh",
             "resourceType": 1,
             "uuid": "c1a64af9-3121-43d3-ac73-232858d5ffaa"
@@ -233,12 +239,6 @@
             "libraryPath": "Library/955244f9-44d6-4807-b653-ace61775fd3a/Assets/Meshes/0c1d2762-f379-41ce-8666-409a2e56649c.jleMesh",
             "resourceType": 1,
             "uuid": "0c1d2762-f379-41ce-8666-409a2e56649c"
-        },
-        {
-            "assetPath": "",
-            "libraryPath": "Library/e977607e-deb7-4e2a-8235-1a45ce2de9ff/Assets/Meshes/64f8a02a-6aa0-462b-9c2e-6f29b1be0713.jleMesh",
-            "resourceType": 1,
-            "uuid": "64f8a02a-6aa0-462b-9c2e-6f29b1be0713"
         },
         {
             "assetPath": "",
@@ -272,15 +272,15 @@
         },
         {
             "assetPath": "",
-            "libraryPath": "Library/955244f9-44d6-4807-b653-ace61775fd3a/Assets/Meshes/987ea41c-5cc6-4077-af5d-c8f8baf66b18.jleMesh",
-            "resourceType": 1,
-            "uuid": "987ea41c-5cc6-4077-af5d-c8f8baf66b18"
-        },
-        {
-            "assetPath": "",
             "libraryPath": "Library/955244f9-44d6-4807-b653-ace61775fd3a/Assets/Meshes/5991e05e-6ed0-415f-a0d4-cae56bb55d1b.jleMesh",
             "resourceType": 1,
             "uuid": "5991e05e-6ed0-415f-a0d4-cae56bb55d1b"
+        },
+        {
+            "assetPath": "",
+            "libraryPath": "Library/955244f9-44d6-4807-b653-ace61775fd3a/Assets/Meshes/987ea41c-5cc6-4077-af5d-c8f8baf66b18.jleMesh",
+            "resourceType": 1,
+            "uuid": "987ea41c-5cc6-4077-af5d-c8f8baf66b18"
         },
         {
             "assetPath": "Assets/Street environment_V01.FBX",
@@ -383,6 +383,12 @@
             "libraryPath": "Library/8c9b9440-d17e-4903-b552-efb50a80af47.jleTexture",
             "resourceType": 0,
             "uuid": "8c9b9440-d17e-4903-b552-efb50a80af47"
+        },
+        {
+            "assetPath": "Assets/rem.png",
+            "libraryPath": "Library/2955dd27-7588-4a22-a932-b88a6285c194.jleTexture",
+            "resourceType": 0,
+            "uuid": "2955dd27-7588-4a22-a932-b88a6285c194"
         }
     ]
 }
