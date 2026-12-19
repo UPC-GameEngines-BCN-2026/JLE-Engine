@@ -52,6 +52,7 @@ void Engine::Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 
 	GameObject* raw = gameObject.get();
 	m_rootGameObject->AddChild(std::move(gameObject));
+	m_setOctree = true;
 	/*RegisterInOctree(raw);*/
 }
 bool Engine::Scene::DeleteGameObject(GameObject* gameObject) {
@@ -77,7 +78,7 @@ bool Engine::Scene::DeleteGameObject(GameObject* gameObject) {
 
 	m_selectedGameObject = nullptr;
 
-	ResetOctree();
+	m_setOctree = true;
 
 	return true;
 }
@@ -156,13 +157,17 @@ bool Engine::Scene::Start() {
 	App::GetInstance().render->SetCullingCamera(static_cast<CameraComponent*>(cameraMain->GetComponent(ComponentType::CAMERA)));
 	AddGameObject(std::move(cameraMain));
 
-	RegisterInOctree(m_rootGameObject.get());
-
 	return true;
 }
 
 bool Engine::Scene::Update() {
 	if (m_rootGameObject) m_rootGameObject->Update();
+
+	if (m_setOctree) {
+		ResetOctree();
+		m_setOctree = false;
+	}
+
 	m_octree->RenderDebug();
 	return true;
 }
