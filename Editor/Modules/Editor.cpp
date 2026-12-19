@@ -5,6 +5,7 @@
 #include "../../Engine/Modules/Render.h"
 #include "../../Engine/Modules/Windows.h"
 #include "../../Engine/Modules/Input.h"
+#include "../../Engine/Modules/TimeManager.h"
 #include "../../Engine/FileReader.h"
 #include "../Engine/GameObject.h"
 #include "ModelLoader.h"
@@ -33,7 +34,6 @@
 #include "ImGuizmo.h"
 
 //GameObject
-#include "../Engine/GameObject.h"
 #include "../Engine/Components/MaterialComponent.h"
 #include "../Engine/Components/MeshComponent.h"
 #include "../Engine/Components/TransformComponent.h"
@@ -247,6 +247,27 @@ bool Editor::EditorModule::PostUpdate() {
         ImGui::EndMainMenuBar();
     }
 
+    ImGui::Begin("Time control");
+    ImGui::BeginGroup();
+    ImGui::SameLine();
+    if (ImGui::Button("Play", { 40,40 })) {
+        App::GetInstance().timeManager->Continue();
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Pause", { 40,40 })) {
+        App::GetInstance().timeManager->Pause();
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Stop ", { 40,40 })) {
+        App::GetInstance().timeManager->Reset();
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Play one frame", { 120,40 })) {
+        App::GetInstance().timeManager->PlayOneFrame();
+    }
+    ImGui::EndGroup();
+    ImGui::End();
+
     //about us window with license and credits
     if (m_editorSettings.showAbout)
     {
@@ -425,6 +446,14 @@ bool Editor::EditorModule::PostUpdate() {
             if (ImGui::Button("Scan Assets")) {
                 ScansAssets();
             }
+        }
+        if (ImGui::CollapsingHeader("Game time")) {
+            float gameTimeScale = App::GetInstance().timeManager->GetGameTimeScale();
+            ImGui::SliderFloat("Game Time Speed", &gameTimeScale, 0.1, 15.0, ImGuiSliderFlags(ImGuiSliderFlags_None));
+            App::GetInstance().timeManager->SetGameTimeScale(gameTimeScale);
+
+            ImGui::Text("Game run time: %f", App::GetInstance().timeManager->GetGameTime());
+            ImGui::Text("Game dt: %f", App::GetInstance().timeManager->GetGameDeltaTime());
         }
         if (ImGui::CollapsingHeader("Libraries Used")) {
             ImGui::TextUnformatted(R"(3rd Party Libraries Used:

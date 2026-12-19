@@ -23,6 +23,7 @@ namespace Engine {
 	class Camera;
 	class ShaderManager;
 	class ResourceManager;
+	class TimeManager;
 }
 
 class App
@@ -103,6 +104,7 @@ public:
 	std::shared_ptr<Engine::Camera> camera;
 	std::shared_ptr<Engine::ShaderManager> shaderManager;
 	std::shared_ptr<Engine::ResourceManager> resourceManager;
+	std::shared_ptr<Engine::TimeManager> timeManager;
 
 	//Time
 	SDL_Time prevTime;
@@ -110,6 +112,8 @@ public:
 
 	//FPS
 	float dt = 1.0f;
+	unsigned int frameCount = 0;
+	float timeSinceStartup = 0.0f;
 	float fps = 60.0f;
 	float max_fps = 60.0f;
 	std::vector<float> fps_log;
