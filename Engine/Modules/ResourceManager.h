@@ -37,6 +37,7 @@ namespace Engine {
         bool RemoveDeletedResources();
         void ScanMetaFiles();
         void RegisterResourceFromMetaFile(const std::filesystem::path& metaPath);
+        const std::unordered_map<std::string, Resource*>& GetLoadedResources() const { return m_loadedResources;   }
     private:
         Resource* LoadResourceFromDB(std::string uuid);
         Resource* CreateResource(const char* libraryFile, std::string uuid, ResourceType resourceType);

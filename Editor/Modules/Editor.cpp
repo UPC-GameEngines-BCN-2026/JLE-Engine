@@ -446,6 +446,9 @@ bool Editor::EditorModule::PostUpdate() {
             if (ImGui::Button("Scan Assets")) {
                 ScansAssets();
             }
+            if (ImGui::Button("Delete GameObject")) {
+                App::GetInstance().scene->DeleteGameObject(App::GetInstance().scene->GetSelectedGameObject());
+            }
         }
         if (ImGui::CollapsingHeader("Game time")) {
             float gameTimeScale = App::GetInstance().timeManager->GetGameTimeScale();
@@ -652,6 +655,32 @@ bool Editor::EditorModule::PostUpdate() {
         }
         ImGui::End();
     }
+    if (ImGui::Begin("Loaded Resources (beta)")) {
+        const auto& loadedResources = App::GetInstance().resourceManager->GetLoadedResources();
+        for (auto const& resource : loadedResources) {
+            if (resource.second->GetType() == ResourceType::TEXTURE) {
+                ImGui::Text("Type: Texture");
+                ImGui::Text("ID: %s", resource.first.c_str());
+                ImGui::Text("Reference count: %d", resource.second->GetReferenceCount());
+                ImGui::Separator();
+            }
+            else if (resource.second->GetType() == ResourceType::MESH) {
+                ImGui::Text("Type: Mesh");
+                ImGui::Text("ID: %s", resource.first.c_str());
+                ImGui::Text("Reference count: %d", resource.second->GetReferenceCount());
+                ImGui::Separator();
+            }
+            else {
+                ImGui::Text("Type: Unknown");
+                ImGui::Text("ID: %s", resource.first.c_str());
+                ImGui::Text("Reference count: %d", resource.second->GetReferenceCount());
+                ImGui::Separator();
+            }
+
+        }
+
+    }
+    ImGui::End();
     // Dark block for brightness
     float opacity = 1.0f - m_brightness;
     ImGuiViewport* viewport = ImGui::GetMainViewport();
