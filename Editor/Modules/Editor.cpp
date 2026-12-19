@@ -113,6 +113,7 @@ bool Editor::EditorModule::PreUpdate() {
         App::GetInstance().scene->LoadScene(std::filesystem::path(m_sceneToLoad), m_conserveCamera);
         m_sceneToLoad.clear();
         m_conserveCamera = false;
+        App::GetInstance().scene->m_setOctree = true;
     }
 
     const bool* keyboard = SDL_GetKeyboardState(nullptr);
