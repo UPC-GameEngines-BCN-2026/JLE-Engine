@@ -200,6 +200,9 @@ bool Editor::EditorModule::PostUpdate() {
             if (ImGui::MenuItem("Save Scene")) {
                 App::GetInstance().importer->ImportSceneToJsonFile(*App::GetInstance().scene, "CurrentJLEScene");
             }
+            if (ImGui::MenuItem("Load Scene")) {
+                //TBA
+            }
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("View")) {

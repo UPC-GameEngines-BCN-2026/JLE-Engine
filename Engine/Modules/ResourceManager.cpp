@@ -97,7 +97,9 @@ Resource* Engine::ResourceManager::RequestResource(std::string uuid)
 	}
 	// If it isn't loaded, request loading it using ResourceDB file
 	Resource* resource = LoadResourceFromDB(uuid);
-	m_loadedResources.emplace(uuid, resource);
+	if (resource != nullptr) {
+		m_loadedResources.emplace(uuid, resource);
+	}
 	return resource;
 }
 
