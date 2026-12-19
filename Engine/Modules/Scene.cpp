@@ -111,7 +111,7 @@ bool Engine::Scene::Start() {
 	AddGameObject(root);
 
 	// load street fbx
-	const auto* metadata = App::GetInstance().resourceManager->GetResourceMetadata("Assets/Street.FBX");
+	const auto* metadata = App::GetInstance().resourceManager->GetResourceMetadata("Assets/Street environment_V01.FBX");
 
 	if (metadata != nullptr) {
 		auto street = FileReader::GetGameObjectFromJsonFile(metadata->libraryPath);

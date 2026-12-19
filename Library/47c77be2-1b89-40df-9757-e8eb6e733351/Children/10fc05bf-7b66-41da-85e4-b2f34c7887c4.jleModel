@@ -1,0 +1,24 @@
+{
+    "active": true,
+    "children": [],
+    "id": "10fc05bf-7b66-41da-85e4-b2f34c7887c4",
+    "name": "Spot001.Target",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

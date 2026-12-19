@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [],
+    "id": "3723c578-e7f3-42ca-810e-ef6fc2f70e63",
+    "mesh": "46de0314-7b3b-4b1f-9178-7e3c2676a540",
+    "name": "Line002",
+    "texture": "1e5335c7-49a8-4ce6-905b-8ce99b2c7f45",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

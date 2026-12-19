@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "e816a76b-e2f6-4071-97b8-651bf4a9c4d9.jleModel"
+    ],
+    "id": "67050628-b021-4b3e-af33-0bc5b5a04015",
+    "name": "moustache",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.00000762939453,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            100.0,
+            100.0,
+            100.0
+        ]
+    },
+    "version": 1
+}

@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "3785b71e-4a35-43d9-b4a6-8d5099cd1ea6.jleModel"
+    ],
+    "id": "ecf269db-5f21-4cfe-866d-8de1efac0874",
+    "name": "Spot001_$AssimpFbx$_PreRotation",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "6596aa27-06b8-48c6-bfa0-c3478dd5f533.jleModel"
+    ],
+    "id": "0b069382-599b-43bf-a42b-df354e0ae715",
+    "name": "Sky001_$AssimpFbx$_Translation",
+    "transform": {
+        "position": [
+            18.153732299804688,
+            0.0,
+            58.96091079711914
+        ],
+        "rotation": [
+            0.0,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "version": 1
+}

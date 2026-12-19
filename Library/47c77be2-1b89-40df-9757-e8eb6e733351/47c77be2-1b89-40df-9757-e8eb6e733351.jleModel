@@ -1,14 +1,14 @@
 {
     "active": true,
     "children": [
-        "Children/3081f574-898a-416d-b8f9-7f26fbbf6a1d.jleModel",
-        "Children/35c4fbc8-d206-4cb0-aa7d-d544bc3ada44.jleModel",
-        "Children/32992b28-73e3-4eb1-ad49-0a8aacf0a902.jleModel",
-        "Children/a1f8d536-ebff-4ecf-8ed8-35259e491da5.jleModel",
-        "Children/c4b408a4-b6fe-4910-80df-3b4ae7cc56ef.jleModel",
-        "Children/cbaa5dbb-b1d0-4cd7-9f25-184e239cbea5.jleModel"
+        "Children/0b069382-599b-43bf-a42b-df354e0ae715.jleModel",
+        "Children/c460a4ea-bb3e-45c9-9296-a445c458acaf.jleModel",
+        "Children/b9049014-8f7c-4a33-83db-e3b98f589752.jleModel",
+        "Children/1e9089dc-cc2f-42fe-95ad-139b4b6f77da.jleModel",
+        "Children/6786ba11-15f1-4bac-8dfb-fe0ef99ca2aa.jleModel",
+        "Children/eea828df-7aab-4400-bef1-47f0e9f82ca4.jleModel"
     ],
-    "id": "efe05120-e63d-4bd5-93e9-b913322e59cc",
+    "id": "10ab485a-21ed-49ef-9212-d1578c71d92d",
     "name": "Street environment_V01",
     "transform": {
         "position": [

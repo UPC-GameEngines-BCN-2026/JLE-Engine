@@ -1,0 +1,26 @@
+{
+    "active": true,
+    "children": [
+        "82c36022-784d-418e-ac71-64e3a58be199.jleModel"
+    ],
+    "id": "56b02443-a414-4190-bdfb-7bf1e2fe0c16",
+    "name": "lash_body_lash_body_LOD0",
+    "transform": {
+        "position": [
+            0.0,
+            0.0,
+            0.0
+        ],
+        "rotation": [
+            -90.00000762939453,
+            -0.0,
+            0.0
+        ],
+        "scale": [
+            100.0,
+            100.0,
+            100.0
+        ]
+    },
+    "version": 1
+}
