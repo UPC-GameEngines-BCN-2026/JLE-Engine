@@ -48,6 +48,6 @@ namespace Engine {
 		std::vector<std::unique_ptr<GameObject>> m_gameObjects;
 		GameObject* m_selectedGameObject = nullptr;
 
-		Engine::Octree* m_octree;
+		Engine::Octree* m_octree = nullptr;
 	};
 }

@@ -12,8 +12,13 @@ Engine::Octree::Octree(const AABB& sceneAABB, uint8_t maxDepth, uint32_t maxObje
 	m_maxObjectsPerNode = maxObjectsPerNode;
 }
 
+Engine::Octree::~Octree() {
+	Clear();
+}
+
 void Engine::Octree::Clear() {
 	ClearInternal(m_root);
+	m_root = nullptr;
 }
 
 void Engine::Octree::Reset() 

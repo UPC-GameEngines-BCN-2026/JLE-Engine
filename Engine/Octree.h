@@ -62,7 +62,7 @@ namespace Engine
 
 	public:
 		Octree(const AABB& sceneAABB, uint8_t maxDepth, uint32_t maxObjectsPerNode);
-
+		~Octree();
 		void Clear();
 
 		void RenderDebug();

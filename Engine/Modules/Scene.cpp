@@ -141,6 +141,12 @@ bool Engine::Scene::Update() {
 }
 
 bool Engine::Scene::CleanUp() {
+	m_selectedGameObject = nullptr;
+
+	delete m_octree;
+	m_octree = nullptr;
+
+	m_gameObjects.clear();
 	m_rootGameObject.reset();
 
 	return true;
