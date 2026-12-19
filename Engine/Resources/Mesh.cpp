@@ -51,7 +51,7 @@ Mesh::Mesh() {
 }
 
 Mesh::~Mesh() {
-	//Clear();
+	Clear();
 }
 
 void Mesh::Render(MaterialComponent* materialComponent) {

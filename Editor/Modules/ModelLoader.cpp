@@ -194,6 +194,7 @@ std::unique_ptr<GameObject> Editor::ModelLoader::ProcessNode(const aiNode* node,
 			auto* meshChildmeshComponent = static_cast<MeshComponent*>(meshChild->GetComponent(ComponentType::MESH));
 
 			meshChildmeshComponent->m_mesh = new Mesh();
+			meshChildmeshComponent->m_ownsMesh = true;
 			meshChildmeshComponent->m_importMeshIndex =	node->mMeshes[a];
 
 			if (pScene->mMeshes[node->mMeshes[a]]->HasNormals() && pScene->mMeshes[node->mMeshes[a]]->HasTextureCoords(0)) {
@@ -216,10 +217,13 @@ std::unique_ptr<GameObject> Editor::ModelLoader::ProcessNode(const aiNode* node,
 
 			materialComponent->m_Texture = App::GetInstance().textureLoader->InitMaterial(pScene, filename, materialIndex, materialComponent->m_hasTexture);
 
-			if(!materialComponent->m_hasTexture){
+			if (!materialComponent->m_hasTexture) {
+				delete materialComponent->m_Texture;
 				materialComponent->m_Texture = new Texture(App::GetInstance().textureLoader->GetCheckersPath());
 				App::GetInstance().textureLoader->LoadFromFile(materialComponent->m_Texture, App::GetInstance().textureLoader->GetCheckersPath(), materialComponent->m_hasTexture);
 			}
+			materialComponent->m_ownsTexture = (materialComponent->m_Texture != nullptr);
+
 			meshChild->SetParent(gameObject.get());
 
 			/*ApplyNodeTransform(meshChild.get(), node->mTransformation);*/

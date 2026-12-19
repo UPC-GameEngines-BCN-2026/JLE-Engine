@@ -14,7 +14,7 @@ class MaterialComponent : public Component {
 public:
 	MaterialComponent();
 	MaterialComponent(GameObject* owner);
-	~MaterialComponent() {}
+	~MaterialComponent() override;
 
 	void Enable() { m_active = true; }
 	void Update() {}
@@ -37,6 +37,7 @@ public:
 
 	std::string m_textureUUID;
 	Texture* m_Texture = nullptr;
+	bool m_ownsTexture = false;
 
 private:
 	void CreateDefaultTexture();

@@ -114,8 +114,12 @@ bool App::Update() {
 bool App::CleanUp() {
 	LOG("ENGINE CLEAN UP----------");
 	bool result = true;
+	result = scene->CleanUp();
 	moduleList.reverse();
 	for (const auto& module : moduleList) {
+		if (module == scene) {
+			continue;
+		}
 		result = module->CleanUp();
 		if (!result) {
 			break;

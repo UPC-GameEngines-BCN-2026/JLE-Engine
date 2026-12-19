@@ -140,6 +140,12 @@ bool Engine::Scene::Update() {
 	return true;
 }
 
+bool Engine::Scene::CleanUp() {
+	m_rootGameObject.reset();
+
+	return true;
+}
+
 void Engine::TransformAABB(const AABB& local, const glm::mat4& model, glm::vec3& outMin, glm::vec3& outMax)
 {
 	outMin = glm::vec3(1e10);

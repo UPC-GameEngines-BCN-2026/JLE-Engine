@@ -2,10 +2,14 @@
 #include <iostream>
 #include "../Modules/ResourceManager.h"
 
- MeshComponent::MeshComponent(GameObject* owner) {
-	 this->m_owner = owner;
-	 m_type = ComponentType::MESH;
- }
+MeshComponent::MeshComponent(GameObject* owner) {
+	this->m_owner = owner;
+	m_type = ComponentType::MESH;
+}
+
+MeshComponent::~MeshComponent() {
+	CleanUp();
+}
 
 void MeshComponent::Update() {
 
@@ -15,18 +19,20 @@ void MeshComponent::CleanUp() {
 	if (m_resourceManager && !m_meshUUID.empty()) {
 		m_resourceManager->ReleaseResource(m_meshUUID);
 	}
+	else if (m_ownsMesh && m_mesh) {
+		delete m_mesh;
+	}
 	m_mesh = nullptr;
 	m_meshUUID.clear();
 	m_resourceManager = nullptr;
 	m_index = 0;
+	m_ownsMesh = false;
 }
 
 void MeshComponent::SetData(const MeshComponent& meshComponent) {
 	if (meshComponent.m_resourceManager && !meshComponent.m_meshUUID.empty()) {
 		SetMeshResource(meshComponent.m_resourceManager, meshComponent.m_meshUUID);
 	}
-
-	m_index = meshComponent.m_index;
 }
 
 glm::vec3 MeshComponent::GetCenter()
@@ -47,10 +53,6 @@ void MeshComponent::SetMeshResource(Engine::ResourceManager* resourceManager, co
 		return;
 	}
 	CleanUp();
-    // Release the previous resource, if there is one.
-    if (m_resourceManager && !m_meshUUID.empty()) {
-        m_resourceManager->ReleaseResource(m_meshUUID);
-    }
 
     m_resourceManager = resourceManager;
     m_meshUUID = uuid;
