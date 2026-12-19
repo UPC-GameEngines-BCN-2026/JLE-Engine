@@ -203,7 +203,7 @@ bool Engine::Render::Update() {
         auto* materialComponent = static_cast<MaterialComponent*>(selected->GetComponent(ComponentType::MATERIAL));
         auto* meshComponent = static_cast<MeshComponent*>(selected->GetComponent(ComponentType::MESH));
 
-        if (transformComponent && materialComponent && meshComponent) {
+        if (transformComponent && materialComponent && meshComponent && meshComponent->m_mesh) {
             glm::mat4 model = selected->GetWorldMatrix();
             model = glm::translate(model, meshComponent->GetCenter());
             model = glm::scale(model, glm::vec3(1.1f));

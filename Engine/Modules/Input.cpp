@@ -37,7 +37,7 @@ bool Engine::Input::PreUpdate() {
         ImGui_ImplSDL3_ProcessEvent(&m_event);
 
         //Camera look
-        if (m_event.type == SDL_EVENT_MOUSE_MOTION && m_isHoveringScene){
+        if (m_event.type == SDL_EVENT_MOUSE_MOTION && m_isHoveringScene) {
             if (SDL_GetModState() & SDL_KMOD_ALT && mouse & SDL_BUTTON_LMASK) {
                 if (!camera.m_isOrbiting) {
                     camera.m_isOrbiting = true;
@@ -50,7 +50,7 @@ bool Engine::Input::PreUpdate() {
                 //clamps orbit distance to prevent the user from going way past the object
                 camera.m_obitDistasnce = glm::clamp(camera.m_obitDistasnce, -150.0f, -1.0f);
             }
-            else{
+            else {
                 camera.m_isOrbiting = false;
             }
             if (mouse & SDL_BUTTON_RMASK) {
@@ -60,20 +60,24 @@ bool Engine::Input::PreUpdate() {
                 activeCamera->m_pitch = glm::clamp(activeCamera->m_pitch, -89.0f, 89.0f);
             }
             if (mouse & SDL_BUTTON_MMASK) {
-                transform->m_position += right*m_event.motion.xrel * camera.m_panningSensitivity;
-                transform->m_position -= up*m_event.motion.yrel * camera.m_panningSensitivity;
+                transform->m_position += right * m_event.motion.xrel * camera.m_panningSensitivity;
+                transform->m_position -= up * m_event.motion.yrel * camera.m_panningSensitivity;
             }
         }
 
         //Camera scroll zoom
-        if (m_event.type == SDL_EVENT_MOUSE_WHEEL && m_isHoveringScene){
+        if (m_event.type == SDL_EVENT_MOUSE_WHEEL && m_isHoveringScene) {
             if (camera.m_isOrbiting) {
                 camera.m_obitDistasnce += m_event.wheel.y * 2.0f;
             }
-            else{
+            else {
                 transform->m_position += camera.m_direction * m_event.wheel.y * 2.0f;
             }
         }
+    }
+
+    if (m_isHoveringScene && !(SDL_GetModState() & SDL_KMOD_ALT) && !(mouse & SDL_BUTTON_MMASK) && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
+        camera.GetActiveCamera()->SelectPickedGameObject();
     }
     
     const bool* keyboard = SDL_GetKeyboardState(nullptr);

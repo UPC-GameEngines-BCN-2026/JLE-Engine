@@ -30,10 +30,6 @@ void CameraComponent::Update() {
     /*if renderDebug*/m_frustrum->RenderDebug();
     if (!m_active) return;
 
-    if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
-        SelectPickedGameObject();
-    }
-
     if (m_transform == nullptr) return;
 
     glm::vec3 position = m_transform->m_position;

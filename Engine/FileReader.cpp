@@ -53,9 +53,8 @@ EditorSettings FileReader::GetEditorSettings()
 	bool showInspector = file["showInspector"];
 	bool showConsole = file["showConsole"];
 	bool showHierarchy = file["showHierarchy"];
-	bool showAssets = file["showAssets"];
 
-	return EditorSettings(showAbout, showConfig, showScene, showInspector, showConsole, showHierarchy, showAssets);
+	return EditorSettings(showAbout, showConfig, showScene, showInspector, showConsole, showHierarchy);
 }
 
 void FileReader::SetEditorSettings(const EditorSettings& editorSettings)
@@ -69,7 +68,6 @@ void FileReader::SetEditorSettings(const EditorSettings& editorSettings)
 	editorSettingsFile["showInspector"] = editorSettings.showInspector;
 	editorSettingsFile["showConsole"] = editorSettings.showConsole;
 	editorSettingsFile["showHierarchy"] = editorSettings.showHierarchy;
-	editorSettingsFile["showAssets"] = editorSettings.showAssets;
 
 	std::ofstream out(path);
 	out << std::setw(4) << editorSettingsFile << std::endl;
@@ -233,7 +231,7 @@ std::unique_ptr<GameObject> FileReader::DeserializeGameObject(const json& data, 
 			const auto& scale = transformData["scale"];
 
 			transform->m_position = glm::vec3(position[0], position[1], position[2]);
-			transform->m_rotation = glm::vec3(rotation[0], rotation[1], rotation[2]);
+			transform->SetRotationEuler({ rotation[0], rotation[1], rotation[2]});
 			transform->m_scale = glm::vec3(scale[0], scale[1], scale[2]);
 		}
 	}

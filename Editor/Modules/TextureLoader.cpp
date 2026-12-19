@@ -111,9 +111,6 @@ bool Editor::TextureLoader::LoadTexture(Texture* tex, const std::string& fileNam
 	ilBindImage(imageID);
 
 	if (!ilLoadImage(fileName.c_str())) {
-		LOG("cwd: " + std::filesystem::current_path().string());
-		LOG("exists: " + std::to_string(std::filesystem::exists(fileName)));
-		LOG("DevIL error: " + std::to_string(ilGetError()));
 		LOG("Failed to load Texture:" + fileName);
 		ilDeleteImages(1, &imageID);
 		return false;

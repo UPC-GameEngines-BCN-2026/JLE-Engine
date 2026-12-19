@@ -446,8 +446,10 @@ bool Editor::EditorModule::PostUpdate() {
             }
 
             ShowGameObjectHierarchy(App::GetInstance().scene->GetRootGameObject());
+            
+            ImGui::End();
         }
-        ImGui::End();
+
         if (m_pendingReparentChild && m_pendingReparentParent) {
             ReparentGameObject(m_pendingReparentChild, m_pendingReparentParent);
             m_pendingReparentChild = nullptr;
@@ -495,6 +497,7 @@ bool Editor::EditorModule::PostUpdate() {
 
                     ImGui::Text("Rotation");
                     if (ImGui::DragFloat3("R", &transform->m_rotation.x, m_transformIncrements)) {
+                        transform->SetRotationEuler(transform->m_rotation);
                         transformChanged = true;
                     }
 
@@ -508,7 +511,7 @@ bool Editor::EditorModule::PostUpdate() {
                     if (ImGui::Button("RESET TO DEFAULT"))
                     {
                         transform->m_position = glm::vec3(0.0f);
-                        transform->m_rotation = glm::vec3(0.0f);
+                        transform->SetRotationEuler(glm::vec3(0.0f));
                         transform->m_scale = glm::vec3(1.0f);
 
                         transformChanged = true;
@@ -522,7 +525,7 @@ bool Editor::EditorModule::PostUpdate() {
                 // Mesh information
                 if (ImGui::CollapsingHeader("MESH", ImGuiTreeNodeFlags_DefaultOpen)) {
                     auto* meshComponent = static_cast<MeshComponent*>(selectedObject->GetComponent(ComponentType::MESH));
-                    if (meshComponent) {
+                    if (meshComponent && meshComponent->m_mesh) {
                         Mesh& mesh = *meshComponent->m_mesh;
 
                         ImGui::Text("Vertices: %i", mesh.m_Positions.size());
@@ -605,13 +608,7 @@ bool Editor::EditorModule::PostUpdate() {
             }
             else {
                 ImGui::Text("No object selected.");
-            }
-        }
-        ImGui::End();
-        if (m_editorSettings.showAssets) {
-            if (ImGui::Begin("Assets")) {
-                ShowAssetFolderTree(m_root);
-            }
+                }
         }
         ImGui::End();
     }
@@ -998,7 +995,7 @@ void Editor::EditorModule::ScansAssets() {
             continue;
         }
 
-        if (extension == ".png" || extension == ".dds" || extension == ".tga") {
+        if (extension == ".png" || extension == ".dds") {
 
             Engine::ResourceMetadata metadata;
 
@@ -1019,7 +1016,7 @@ void Editor::EditorModule::ScansAssets() {
                 LOG("Failed to register Texture Asset: " + assetPath);
             }
         }
-        else if (extension == ".fbx" || extension == ".obj" || extension == ".FBX") {
+        else if (extension == ".fbx" || extension == ".obj") {
             LOG("Found model asset: " + assetPath);
             auto model = App::GetInstance().modelLoader->LoadMesh(assetPath);
 
@@ -1054,29 +1051,4 @@ void Editor::EditorModule::ScansAssets() {
         resourceManager.SaveResourcesDBFile("Library/resource.db");
     }
     
-}
-
-void Editor::EditorModule::ShowAssetFolderTree(const std::filesystem::path& path)
-{
-    for (const auto& entry : std::filesystem::directory_iterator(path))
-    {
-        const bool isDir = entry.is_directory();
-        const std::string name = entry.path().filename().string();
-
-        if (isDir)
-        {
-            ImGuiTreeNodeFlags flags = ImGuiTreeNodeFlags_OpenOnArrow;
-
-            bool open = ImGui::TreeNodeEx(name.c_str(), flags);
-            if (open)
-            {
-                ShowAssetFolderTree(entry.path());
-                ImGui::TreePop();
-            }
-        }
-        else
-        {
-            ImGui::TreeNodeEx(name.c_str(), ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen);
-        }
-    }
 }

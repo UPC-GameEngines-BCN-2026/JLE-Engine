@@ -157,18 +157,16 @@ void GameObject::ApplyTransformation(const glm::mat4& local)
 	if (!transform) return;
 
 	glm::vec3 scale(glm::length(glm::vec3(local[0])), glm::length(glm::vec3(local[1])), glm::length(glm::vec3(local[2])));
+	if (glm::determinant(glm::mat3(local)) < 0.0f) scale.x = -scale.x;
 
-	glm::mat4 rot(1.0f);
-	if (scale.x != 0.0f) rot[0] = glm::vec4(glm::vec3(local[0]) / scale.x, 0.0f);
-	if (scale.y != 0.0f) rot[1] = glm::vec4(glm::vec3(local[1]) / scale.y, 0.0f);
-	if (scale.z != 0.0f) rot[2] = glm::vec4(glm::vec3(local[2]) / scale.z, 0.0f);
-
-	float x, y, z;
-	glm::extractEulerAngleZYX(rot, z, y, x);
+	glm::mat3 rot(1.0f);
+	if (scale.x != 0.0f) rot[0] = glm::vec3(local[0]) / scale.x;
+	if (scale.y != 0.0f) rot[1] = glm::vec3(local[1]) / scale.y;
+	if (scale.z != 0.0f) rot[2] = glm::vec3(local[2]) / scale.z;
 
 	transform->m_position = glm::vec3(local[3]);
-	transform->m_rotation = glm::degrees(glm::vec3(x, y, z));
 	transform->m_scale = scale;
+	transform->SetRotationQuat(glm::quat_cast(rot));
 	transform->Update();
 }
 
