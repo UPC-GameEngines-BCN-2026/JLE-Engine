@@ -53,8 +53,9 @@ EditorSettings FileReader::GetEditorSettings()
 	bool showInspector = file["showInspector"];
 	bool showConsole = file["showConsole"];
 	bool showHierarchy = file["showHierarchy"];
+	bool showAssets = file["showAssets"];
 
-	return EditorSettings(showAbout, showConfig, showScene, showInspector, showConsole, showHierarchy);
+	return EditorSettings(showAbout, showConfig, showScene, showInspector, showConsole, showHierarchy, showAssets);
 }
 
 void FileReader::SetEditorSettings(const EditorSettings& editorSettings)
