@@ -197,6 +197,9 @@ bool Editor::EditorModule::PostUpdate() {
             if (ImGui::MenuItem("Import 3D")) {
                 FileExplorerFor3D();
             }
+            if (ImGui::MenuItem("Save Scene")) {
+                App::GetInstance().importer->ImportSceneToJsonFile(*App::GetInstance().scene, "CurrentJLEScene");
+            }
             ImGui::EndMenu();
         }
         if (ImGui::BeginMenu("View")) {

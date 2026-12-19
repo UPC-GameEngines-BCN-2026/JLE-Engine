@@ -272,10 +272,15 @@ std::unique_ptr<GameObject> FileReader::DeserializeGameObject(const json& data, 
 
 	if (data.contains("children") && data["children"].is_array()) {
 		for (const auto& childPathData : data["children"]) {
-			std::filesystem::path childPath = jsonDirectory / childPathData.get<std::string>();
-
-			auto child = GetGameObjectFromJsonFile(childPath);
-
+			std::unique_ptr<GameObject> child;
+			if (childPathData.is_string()) {
+				std::filesystem::path childPath = jsonDirectory / childPathData.get<std::string>();
+				child = GetGameObjectFromJsonFile(childPath);
+			}
+			else if (childPathData.is_object()) {
+				child = DeserializeGameObject(childPathData, jsonDirectory);
+			}
+			//ONLY IF the gameobject is serilzed, return it
 			if (child) {
 				gameObject->AddChild(std::move(child));
 			}
@@ -302,14 +307,21 @@ std::unique_ptr<Engine::Scene> FileReader::GetSceneFromJsonFile(const std::files
 
 std::unique_ptr<Engine::Scene> FileReader::DeserializeScene(const json& data, const std::filesystem::path& jsonDirectory) {
 	auto scene = std::make_unique<Engine::Scene>();
-
-	std::filesystem::path rootPath = jsonDirectory / data["root"].get<std::string>();
-
-	auto root = GetGameObjectFromJsonFile(rootPath);
-
+	std::unique_ptr<GameObject> root;
+	if (data["root"].is_string()) {
+		std::filesystem::path rootPath = jsonDirectory / data["root"].get<std::string>();
+		root = GetGameObjectFromJsonFile(rootPath);
+	}
+	else if (data["root"].is_object()) {
+		root = DeserializeGameObject(data["root"], jsonDirectory);
+	}
+	//ONLY IF the gameobject is serilzed, return it
 	if (root) {
 		scene->AddGameObject(root);
 	}
-
+	else {
+		LOG_ERROR("Failed to deserialize scene root");
+		return nullptr;
+	}
 	return scene;
 }
