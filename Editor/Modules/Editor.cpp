@@ -673,6 +673,18 @@ bool Editor::EditorModule::PostUpdate() {
             ShowAssetFolderTree(m_root);
         }
         ImGui::End();
+
+        if (!m_pendingAssetToDelete.empty()) {
+            std::error_code error;
+            if (std::filesystem::remove(m_pendingAssetToDelete, error)) {
+                LOG("Asset deleted: " + m_pendingAssetToDelete.string());
+                ScansAssets();
+            }
+            else {
+                LOG("Cannot delete asset: " + m_pendingAssetToDelete.string());
+            }
+            m_pendingAssetToDelete.clear();
+        }
     }
     if (ImGui::Begin("Loaded Resources (beta)")) {
         const auto& loadedResources = App::GetInstance().resourceManager->GetLoadedResources();
@@ -1195,7 +1207,19 @@ void Editor::EditorModule::ShowAssetFolderTree(const std::filesystem::path& path
         }
         else
         {
+            if (entry.path().extension() == ".meta") {
+                continue;
+            }
+
             ImGui::TreeNodeEx(name.c_str(), ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen);
+            if (ImGui::BeginPopupContextItem()) {
+
+                if (ImGui::MenuItem("Delete")) {
+                    m_pendingAssetToDelete = entry.path();
+                }
+
+                ImGui::EndPopup();
+            }
         }
     }
 }

@@ -141,5 +141,6 @@ namespace Editor {
         GameObject* m_pendingToAddChildTo;
 
         std::filesystem::path m_root = "./Assets/";
+        std::filesystem::path m_pendingAssetToDelete;
     };
 }
