@@ -262,6 +262,7 @@ bool Editor::EditorModule::PostUpdate() {
     ImGui::SameLine();
     if (ImGui::Button("Play", { 40,40 })) {
         App::GetInstance().timeManager->Continue();
+        App::GetInstance().importer->ImportSceneToJsonFile(*App::GetInstance().scene.get(), "SceneSave");
     }
     ImGui::SameLine();
     if (ImGui::Button("Pause", { 40,40 })) {
@@ -270,6 +271,7 @@ bool Editor::EditorModule::PostUpdate() {
     ImGui::SameLine();
     if (ImGui::Button("Stop ", { 40,40 })) {
         App::GetInstance().timeManager->Reset();
+        //App::GetInstance().scene->LoadScene("Assets/SceneSave.jleScene");
     }
     ImGui::SameLine();
     if (ImGui::Button("Play one frame", { 120,40 })) {
