@@ -8,24 +8,6 @@
         },
         {
             "assetPath": "",
-            "libraryPath": "Library/1c3102e4-8a03-4924-9ff6-0651bd79090c/Assets/Meshes/edeb88f3-6b13-434b-8b93-da3403a2d99c.jleMesh",
-            "resourceType": 1,
-            "uuid": "edeb88f3-6b13-434b-8b93-da3403a2d99c"
-        },
-        {
-            "assetPath": "Assets/BakerHouse.fbx",
-            "libraryPath": "Library/1c3102e4-8a03-4924-9ff6-0651bd79090c/1c3102e4-8a03-4924-9ff6-0651bd79090c.jleModel",
-            "resourceType": 2,
-            "uuid": "1c3102e4-8a03-4924-9ff6-0651bd79090c"
-        },
-        {
-            "assetPath": "",
-            "libraryPath": "Library/1c3102e4-8a03-4924-9ff6-0651bd79090c/Assets/Meshes/3dc16edb-c322-46b4-84f7-df627ac7ce6e.jleMesh",
-            "resourceType": 1,
-            "uuid": "3dc16edb-c322-46b4-84f7-df627ac7ce6e"
-        },
-        {
-            "assetPath": "",
             "libraryPath": "Library/2c8ce19d-a6c1-4325-91e8-585cf2529c09/Assets/Textures/a5266444-f69a-4b67-851d-eeb46a18f37f.jleTexture",
             "resourceType": 0,
             "uuid": "a5266444-f69a-4b67-851d-eeb46a18f37f"
@@ -55,12 +37,6 @@
             "uuid": "e477c068-776f-4377-9498-bb7269e94895"
         },
         {
-            "assetPath": "",
-            "libraryPath": "Library/1c3102e4-8a03-4924-9ff6-0651bd79090c/Assets/Textures/ca109100-ad52-4025-b7f0-eccac3e14747.jleTexture",
-            "resourceType": 0,
-            "uuid": "ca109100-ad52-4025-b7f0-eccac3e14747"
-        },
-        {
             "assetPath": "Assets/textures/Building_V01_C.png",
             "libraryPath": "Library/b2185bbd-fd8d-49f5-bc08-3d480f164420.jleTexture",
             "resourceType": 0,
@@ -71,12 +47,6 @@
             "libraryPath": "Library/b3ef7c12-c213-4b8c-8b2c-b943c0fd6086/Assets/Meshes/a92f23f5-ef53-47ce-b2dc-299893803173.jleMesh",
             "resourceType": 1,
             "uuid": "a92f23f5-ef53-47ce-b2dc-299893803173"
-        },
-        {
-            "assetPath": "Assets/BigBelly.png",
-            "libraryPath": "Library/a3fd0663-dcd1-4996-bb9f-45b25e8f60f2.jleTexture",
-            "resourceType": 0,
-            "uuid": "a3fd0663-dcd1-4996-bb9f-45b25e8f60f2"
         },
         {
             "assetPath": "",

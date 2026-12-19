@@ -207,7 +207,19 @@ bool Engine::ResourceManager::RemoveDeletedResources() {
 			else {
 				std::filesystem::remove(it->second.libraryPath);
 			}
+			std::filesystem::remove(it->second.assetPath + ".meta");
 			LOG("Resource deleted: " + it->second.assetPath);
+			it = m_resourceDB.erase(it);
+			Change = true;
+		}
+		else {
+			++it;
+		}
+	}
+	for (auto it = m_resourceDB.begin(); it != m_resourceDB.end();) {
+
+		if (it->second.assetPath.empty() && !std::filesystem::exists(it->second.libraryPath)) {
+			LOG("Subresource deleted: " + it->second.uuid);
 			it = m_resourceDB.erase(it);
 			Change = true;
 		}
