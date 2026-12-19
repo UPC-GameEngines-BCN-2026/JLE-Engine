@@ -54,6 +54,33 @@ void Engine::Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 	m_rootGameObject->AddChild(std::move(gameObject));
 	/*RegisterInOctree(raw);*/
 }
+bool Engine::Scene::DeleteGameObject(GameObject* gameObject) {
+	//dont delete the root
+	if (!gameObject || gameObject == m_rootGameObject.get()) {
+		return false;
+	}
+
+	GameObject* parent = gameObject->m_parent;
+
+	std::vector<GameObject*> objects;
+	objects.push_back(gameObject);
+	gameObject->GetAllGameObjects(objects);
+
+	for (GameObject* object : objects) {
+		//prevent deleting the camera
+		if (object->GetComponent(ComponentType::CAMERA)) {
+			return false;
+		}
+	}
+
+	parent->RemoveChild(gameObject);
+
+	m_selectedGameObject = nullptr;
+
+	ResetOctree();
+
+	return true;
+}
 
 std::unique_ptr<GameObject> Engine::Scene::CreatePrimitive(Primitive& primitive, glm::vec3 position, std::string name) {
 	auto newGameObject = std::make_unique<GameObject>();

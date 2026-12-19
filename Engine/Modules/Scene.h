@@ -30,6 +30,7 @@ namespace Engine {
 		GameObject* GetRootGameObject() { return m_rootGameObject.get(); }
 
 		void AddGameObject(std::unique_ptr<GameObject>& gameObject);
+		bool DeleteGameObject(GameObject* gameObject);
 
 		GameObject* GetSelectedGameObject() { return m_selectedGameObject; }
 		void SetSelectedGameObject(GameObject* newSelectedGameObject) { m_selectedGameObject = newSelectedGameObject; }
