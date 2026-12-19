@@ -122,12 +122,22 @@ bool Editor::EditorModule::PreUpdate() {
             SDL_GetWindowSize(App::GetInstance().windows->m_window, &w, &h);
             ResizeWindows(ImVec2(w, h));
             break;
-        case SDL_EVENT_DROP_FILE:
+        case SDL_EVENT_DROP_FILE: {
             dropFileDir = event.drop.data;
             LOG("Recieved path: " + dropFileDir);
+            std::filesystem::path source = dropFileDir;
+            std::filesystem::path destination = "Assets" / source.filename();
+            if (!std::filesystem::exists(destination)) {
+                std::filesystem::copy_file(source, destination);
+                LOG("File copied to Assets: " + destination.string());
+            }
+            else {
+                LOG("File already exists in Assets: " + destination.string());
+            }
             ProcessDropFile(dropFileDir);
             dropFileDir.clear();
             break;
+        }
         default:
             break;
         }
@@ -1124,9 +1134,9 @@ void Editor::EditorModule::ScansAssets() {
         }
     }
 
-    /*if (resourceManager.RemoveDeletedResources()) {
+    if (resourceManager.RemoveDeletedResources()) {
         changedAssets = true;
-    }*/
+    }
 
     if (changedAssets) {
         resourceManager.SaveResourcesDBFile("Library/resource.db");

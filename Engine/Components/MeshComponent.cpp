@@ -59,7 +59,12 @@ void MeshComponent::SetMeshResource(Engine::ResourceManager* resourceManager, co
     m_mesh = nullptr;
 
     if (m_resourceManager && !m_meshUUID.empty()) {
-        m_mesh = static_cast<Mesh*>(m_resourceManager->RequestResource(m_meshUUID));
-		m_index = m_mesh->m_Indices.size();
+		m_mesh = static_cast<Mesh*>(m_resourceManager->RequestResource(m_meshUUID));
+		if (m_mesh != nullptr) {
+			m_index = m_mesh->m_Indices.size();
+		}
+		else {
+			m_index = 0;
+		}
     }
 }
