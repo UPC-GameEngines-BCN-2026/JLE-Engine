@@ -2,6 +2,8 @@
 #include "../Module.h"
 #include "../GameObject.h"
 #include <iostream>
+#include <fstream>
+#include <filesystem>
 #include <vector>
 #include "glm/glm.hpp"
 
@@ -24,10 +26,13 @@ namespace Engine {
 		bool Start();
 		bool Update();
 
+		bool LoadScene(const std::filesystem::path& path);
+
 		bool CleanUp() override;
 
 		std::vector<GameObject*> GetGameObjects();
 		GameObject* GetRootGameObject() { return m_rootGameObject.get(); }
+		std::unique_ptr<GameObject> ExtractRootGameObject();
 
 		void AddGameObject(std::unique_ptr<GameObject>& gameObject);
 		bool DeleteGameObject(GameObject* gameObject);

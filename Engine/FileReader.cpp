@@ -269,7 +269,9 @@ std::unique_ptr<GameObject> FileReader::DeserializeGameObject(const json& data, 
 			}
 		}
 	}
-
+	if (data.contains("camera")) {
+		gameObject->CreateComponents({ ComponentType::CAMERA });
+	}
 	if (data.contains("children") && data["children"].is_array()) {
 		for (const auto& childPathData : data["children"]) {
 			std::unique_ptr<GameObject> child;

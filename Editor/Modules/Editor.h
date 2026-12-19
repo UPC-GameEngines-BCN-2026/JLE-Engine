@@ -47,6 +47,7 @@ namespace Editor {
         //For Loading
         void Set3DFileToLoad(std::string name) { m_fileToLoad3D = name; }
         void SetTextureToLoad(std::string name) { m_fileTextureToChange = name; }
+        void SetSceneToLoad(std::string name) { m_sceneToLoad = name; }
 
         //scans over the assests folder for the resource.db file
         void ScansAssets();
@@ -72,6 +73,7 @@ namespace Editor {
 
         //Open File Explorer to import models
         void FileExplorerFor3D();
+        void FileExplorerForScene();
 
         //OpenFile Explorer to Import/Change Textures
         void FileExplorerTextures();
@@ -92,6 +94,7 @@ namespace Editor {
         
     private:
         std::string m_fileToLoad3D;
+        std::filesystem::path m_sceneToLoad;
 
         //Changing texture by button variables
         Texture* m_textureToChange = nullptr;

@@ -238,7 +238,12 @@ json Editor::Importer::SerializeGameObject(GameObject& gameObject, const std::fi
             LOG_ERROR("Cannot serialize texture without a resource identity");
         }
     }
-    //Camera component
+
+    auto* cameraComponent = static_cast<CameraComponent*>(gameObject.GetComponent(ComponentType::CAMERA));
+
+    if (cameraComponent) {
+        data["camera"] = json::object();
+    }
 
     data["active"] = gameObject.m_active;
     data["children"] = json::array();

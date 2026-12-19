@@ -55,6 +55,11 @@ void Engine::Scene::AddGameObject(std::unique_ptr<GameObject>& gameObject)
 	m_setOctree = true;
 	/*RegisterInOctree(raw);*/
 }
+
+std::unique_ptr<GameObject> Engine::Scene::ExtractRootGameObject() {
+	return std::move(m_rootGameObject);
+}
+
 bool Engine::Scene::DeleteGameObject(GameObject* gameObject) {
 	//dont delete the root
 	if (!gameObject || gameObject == m_rootGameObject.get()) {
@@ -181,6 +186,53 @@ bool Engine::Scene::CleanUp() {
 	m_gameObjects.clear();
 	m_rootGameObject.reset();
 
+	return true;
+}
+
+bool Engine::Scene::LoadScene(const std::filesystem::path& path) {
+	auto loadedScene = FileReader::GetSceneFromJsonFile(path);
+	if (!loadedScene) {
+		LOG_ERROR("Failed to load scene: " + path.string());
+		return false;
+	}
+
+	auto newRoot = loadedScene->ExtractRootGameObject();
+	if (!newRoot) {
+		LOG_ERROR("Loaded scene has no root GameObject");
+		return false;
+	}
+
+	std::vector<GameObject*> gameObjects;
+	gameObjects.push_back(newRoot.get());
+	newRoot->GetAllGameObjects(gameObjects);
+
+	CameraComponent* mainCamera = nullptr;
+	for (GameObject* gameObject : gameObjects) {
+		auto* cameraComponent = static_cast<CameraComponent*>(gameObject->GetComponent(ComponentType::CAMERA));
+
+		if (cameraComponent) {
+			mainCamera = cameraComponent;
+			break;
+		}
+	}
+
+	if (!mainCamera) {
+		auto camera = CreateCamera({ 0, 0, 0 }, "Main Camera");
+		mainCamera = static_cast<CameraComponent*>(camera->GetComponent(ComponentType::CAMERA));
+		newRoot->AddChild(std::move(camera));
+	}
+
+	m_selectedGameObject = nullptr;
+	m_octree->Clear();
+
+	App::GetInstance().camera->SetActiveCamera(mainCamera);
+	App::GetInstance().render->SetCullingCamera(mainCamera);
+
+	m_gameObjects.clear();
+	m_rootGameObject = std::move(newRoot);
+	ResetOctree();
+
+	LOG("Scene loaded: " + path.string());
 	return true;
 }
 
