@@ -20,13 +20,13 @@ public:
 
 	CameraComponent(GameObject* owner);
 
-	~CameraComponent() {}
+	~CameraComponent();
 
 	void Enable() { m_active = true; }
 	void Update();
 	void Disable() { m_active = false; }
 
-	void CleanUp() override {}
+	void CleanUp() override;
 
 	TransformComponent* GetTransform() const;
 	Engine::FrustrumCulling* GetFrustrum() const { return m_frustrum; }

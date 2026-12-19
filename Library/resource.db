@@ -265,6 +265,12 @@
             "uuid": "5a7e746d-2468-4113-86cc-11ff7187c75f"
         },
         {
+            "assetPath": "Assets/rem.png",
+            "libraryPath": "Library/2955dd27-7588-4a22-a932-b88a6285c194.jleTexture",
+            "resourceType": 0,
+            "uuid": "2955dd27-7588-4a22-a932-b88a6285c194"
+        },
+        {
             "assetPath": "",
             "libraryPath": "Library/955244f9-44d6-4807-b653-ace61775fd3a/Assets/Meshes/47c0a46d-07f9-47ff-ba87-a3e4a1f70068.jleMesh",
             "resourceType": 1,
@@ -383,12 +389,6 @@
             "libraryPath": "Library/8c9b9440-d17e-4903-b552-efb50a80af47.jleTexture",
             "resourceType": 0,
             "uuid": "8c9b9440-d17e-4903-b552-efb50a80af47"
-        },
-        {
-            "assetPath": "Assets/rem.png",
-            "libraryPath": "Library/2955dd27-7588-4a22-a932-b88a6285c194.jleTexture",
-            "resourceType": 0,
-            "uuid": "2955dd27-7588-4a22-a932-b88a6285c194"
         }
     ]
 }

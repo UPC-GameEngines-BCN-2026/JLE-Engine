@@ -1,0 +1,2254 @@
+{
+    "name": "SceneSave",
+    "root": {
+        "active": true,
+        "children": [
+            {
+                "active": true,
+                "children": [
+                    {
+                        "active": true,
+                        "children": [
+                            {
+                                "active": true,
+                                "children": [
+                                    {
+                                        "active": true,
+                                        "children": [
+                                            {
+                                                "active": true,
+                                                "children": [],
+                                                "id": "c0932858-78c8-458a-9eef-dc985b3e33c7",
+                                                "name": "Sky001",
+                                                "transform": {
+                                                    "position": [
+                                                        0.0,
+                                                        0.0,
+                                                        0.0
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            }
+                                        ],
+                                        "id": "a98feb25-1f1c-4b82-9428-17a99e351264",
+                                        "name": "Sky001_$AssimpFbx$_PostRotation",
+                                        "transform": {
+                                            "position": [
+                                                -0.0,
+                                                0.0,
+                                                -0.0
+                                            ],
+                                            "rotation": [
+                                                90.0,
+                                                -0.0,
+                                                0.0
+                                            ],
+                                            "scale": [
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ]
+                                        },
+                                        "version": 1
+                                    }
+                                ],
+                                "id": "fa2eaaff-57a3-473f-84f9-3d0300966ea5",
+                                "name": "Sky001_$AssimpFbx$_PreRotation",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        -90.0,
+                                        -0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "version": 1
+                            }
+                        ],
+                        "id": "c34914e8-5ad5-4ec1-86d4-09e4cbbf9118",
+                        "name": "Sky001_$AssimpFbx$_Translation",
+                        "transform": {
+                            "position": [
+                                18.153732299804688,
+                                0.0,
+                                58.96091079711914
+                            ],
+                            "rotation": [
+                                0.0,
+                                -0.0,
+                                0.0
+                            ],
+                            "scale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "version": 1
+                    },
+                    {
+                        "active": true,
+                        "children": [
+                            {
+                                "active": true,
+                                "children": [
+                                    {
+                                        "active": true,
+                                        "children": [
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "cc869ce0-c660-4214-a554-b7e0419f0dd2",
+                                                        "mesh": "33ce4c5d-3694-4170-bdd0-a73486c59e53",
+                                                        "name": "City_building_004",
+                                                        "texture": "dbbe7aa1-b3b7-447d-b836-2f0769b8513c",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "dd0d8103-c16a-47d9-b399-ad11c93c8e55",
+                                                "name": "City_building_004",
+                                                "transform": {
+                                                    "position": [
+                                                        -41.47589111328125,
+                                                        21.01409912109375,
+                                                        0.0
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "3eb21791-23ad-4c9f-936c-eaddcf8507e8",
+                                                        "mesh": "6fa567a3-944b-4c81-bb3a-09fcd0582086",
+                                                        "name": "City_building_001",
+                                                        "texture": "8c9b9440-d17e-4903-b552-efb50a80af47",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "c4790856-62f5-4612-bff0-fcc821e752c9",
+                                                "name": "City_building_001",
+                                                "transform": {
+                                                    "position": [
+                                                        17.707164764404297,
+                                                        20.05327606201172,
+                                                        2.121072952832037e-07
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "ae5412c8-43d2-4511-875a-ebfa4cb0d4b6",
+                                                        "mesh": "cdbaaa4b-8d85-41f3-8d65-b9b678d1480e",
+                                                        "name": "City_building_007",
+                                                        "texture": "8d1e4801-fa82-48d0-9226-ce961c1e76a7",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "1f91c823-8d74-421d-8e1c-4c7f4e356c6a",
+                                                "name": "City_building_007",
+                                                "transform": {
+                                                    "position": [
+                                                        16.0104923248291,
+                                                        37.4932861328125,
+                                                        -1.5106878663573298e-06
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "e9e8828c-a290-4c54-aad0-d108a4c3a722",
+                                                        "mesh": "c1a64af9-3121-43d3-ac73-232858d5ffaa",
+                                                        "name": "City_building_008",
+                                                        "texture": "09d26d29-427a-4681-bce7-54b344852296",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "6134f736-1d00-4ffe-bf00-8c9b597fd533",
+                                                "name": "City_building_008",
+                                                "transform": {
+                                                    "position": [
+                                                        40.97999572753906,
+                                                        18.270824432373047,
+                                                        -2.0522466002148576e-06
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        90.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "8faf58fe-b884-48a5-8f7d-c123f2c0c305",
+                                                        "mesh": "c0e94d1b-f722-4da9-b4b5-2be3b250101b",
+                                                        "name": "Line002",
+                                                        "texture": "1b6a2f02-ff4e-41ad-94d9-4124cab9d8e0",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "60c51dae-a90f-44a1-bcec-28c4e86bf533",
+                                                "name": "Line002",
+                                                "transform": {
+                                                    "position": [
+                                                        -2.1597719192504883,
+                                                        1.8538382053375244,
+                                                        0.0
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        -90.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "d60d3c8e-0793-4217-b176-2c687da88142",
+                                                        "mesh": "9e369c25-906c-454c-99cf-9818c21ea331",
+                                                        "name": "Plane001",
+                                                        "texture": "1b6a2f02-ff4e-41ad-94d9-4124cab9d8e0",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "af2f04fc-8c4a-41fe-a1bf-e9abe0c6e023",
+                                                "name": "Plane001",
+                                                "transform": {
+                                                    "position": [
+                                                        -0.02860260009765625,
+                                                        0.026032090187072754,
+                                                        0.0
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        0.9966352581977844,
+                                                        0.9706164598464966,
+                                                        0.9966352581977844
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "23f2cc69-b5b9-42f4-8a95-8af8814e73e5",
+                                                        "mesh": "57b128f5-6a77-4dc2-b0e3-fec88d70fb9d",
+                                                        "name": "City_building_010",
+                                                        "texture": "37194019-270e-4bf5-9d8c-f568aa4975d9",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "85734287-d080-4da4-8a2d-52a3b9d8ba7f",
+                                                "name": "City_building_010",
+                                                "transform": {
+                                                    "position": [
+                                                        25.154010772705078,
+                                                        -39.15372085571289,
+                                                        8.553864176974457e-07
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        90.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "a3080380-e19c-4edd-834d-138729a51f98",
+                                                        "mesh": "c34fc617-e468-458e-b3e5-30b08f2bf4ad",
+                                                        "name": "City_building_011",
+                                                        "texture": "8d1e4801-fa82-48d0-9226-ce961c1e76a7",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "88d491e4-5c59-4d4a-8585-326bc27c246f",
+                                                "name": "City_building_011",
+                                                "transform": {
+                                                    "position": [
+                                                        30.134540557861328,
+                                                        37.4932861328125,
+                                                        -1.5106878663573298e-06
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "05fd6004-730d-4d5d-a5d8-5e9b63c6cdbd",
+                                                        "mesh": "4e65c6d1-7f2a-4fc7-b01f-70ee217237d3",
+                                                        "name": "City_building_013",
+                                                        "texture": "d10b835d-8014-42df-afc3-1f876ca335f3",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "4a317fb0-45b8-4956-8370-effab4474d9d",
+                                                "name": "City_building_013",
+                                                "transform": {
+                                                    "position": [
+                                                        -42.288055419921875,
+                                                        33.201576232910156,
+                                                        5.014607040720875e-07
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        90.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "de886507-6ae5-49fc-a297-98fe22739f4c",
+                                                        "mesh": "def0a62b-e9af-40c2-ac39-88d997d478ea",
+                                                        "name": "City_building_014",
+                                                        "texture": "dbbe7aa1-b3b7-447d-b836-2f0769b8513c",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "dd7aba97-1281-4d64-8e0c-f4bb5df6ed92",
+                                                "name": "City_building_014",
+                                                "transform": {
+                                                    "position": [
+                                                        -19.439706802368164,
+                                                        32.061729431152344,
+                                                        0.0
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        -180.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "1293ddbc-f826-4e89-9c83-f70599181a6a",
+                                                        "mesh": "0a0eca7c-d721-4fea-bf6d-2332c6601206",
+                                                        "name": "City_building_016",
+                                                        "texture": "37194019-270e-4bf5-9d8c-f568aa4975d9",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "179c71fc-97bc-4852-8184-973d8168dc1c",
+                                                "name": "City_building_016",
+                                                "transform": {
+                                                    "position": [
+                                                        34.270423889160156,
+                                                        -41.972747802734375,
+                                                        8.553864176974457e-07
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        -180.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "f61eb049-1f8d-4a2e-984a-a11016ab0d3c",
+                                                        "mesh": "5991e05e-6ed0-415f-a0d4-cae56bb55d1b",
+                                                        "name": "City_building_017",
+                                                        "texture": "37194019-270e-4bf5-9d8c-f568aa4975d9",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "0959a2bc-b3e9-4409-93fb-3cc1f6ae9d11",
+                                                "name": "City_building_017",
+                                                "transform": {
+                                                    "position": [
+                                                        44.26008224487305,
+                                                        -39.15372085571289,
+                                                        8.553864176974457e-07
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        90.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "5d78f1b0-5719-4802-bef9-ce48809371f8",
+                                                        "mesh": "efcbec1f-286b-46df-86c6-43c750f3b02e",
+                                                        "name": "City_building_022",
+                                                        "texture": "14a9dd9f-a345-490a-bfa6-27a178fc7751",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0001430511474609375,
+                                                                -0.0001430511474609375,
+                                                                -0.05115156248211861
+                                                            ],
+                                                            "rotation": [
+                                                                1.5063174665930212e-11,
+                                                                3.688386357255068e-18,
+                                                                7.002324414751016e-11
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                0.9999955296516418,
+                                                                0.9999955296516418
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "a4bbde93-f6db-4931-a12c-ae700d315793",
+                                                "name": "City_building_022",
+                                                "transform": {
+                                                    "position": [
+                                                        -20.831323623657227,
+                                                        -27.426488876342773,
+                                                        0.0
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        179.99998474121094
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "36845095-37bb-4a8d-a21e-0605eeb175fb",
+                                                        "mesh": "46f5664a-954f-47c4-a933-05ed54a8d709",
+                                                        "name": "City_building_023",
+                                                        "texture": "8d1e4801-fa82-48d0-9226-ce961c1e76a7",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "30c21889-ca06-484d-a44c-bf003d1a82a7",
+                                                "name": "City_building_023",
+                                                "transform": {
+                                                    "position": [
+                                                        42.13064193725586,
+                                                        37.4932861328125,
+                                                        -1.5106878663573298e-06
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "f77f08ac-b3d5-462f-a1b2-c8670f4d8c4d",
+                                                        "mesh": "f228cb6f-49e2-47c5-b6da-76eda6bf69d4",
+                                                        "name": "City_building_024",
+                                                        "texture": "09d26d29-427a-4681-bce7-54b344852296",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "9d05f9c6-2871-4488-9ae6-1012a5c265c3",
+                                                "name": "City_building_024",
+                                                "transform": {
+                                                    "position": [
+                                                        -20.572771072387695,
+                                                        43.060829162597656,
+                                                        -0.06919445842504501
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        180.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "25a4ebd5-f63e-4e3d-a44f-afaee4f78e20",
+                                                        "mesh": "6012d149-0c49-466d-bf8c-9ed778602d2c",
+                                                        "name": "City_building_026",
+                                                        "texture": "14a9dd9f-a345-490a-bfa6-27a178fc7751",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "abfe2ec2-b4ff-4b47-bd64-b16bb976570d",
+                                                "name": "City_building_026",
+                                                "transform": {
+                                                    "position": [
+                                                        31.51188850402832,
+                                                        -16.446016311645508,
+                                                        0.0
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        180.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "cd81ae55-edbc-4fea-b012-07e1f211bc7d",
+                                                        "mesh": "987ea41c-5cc6-4077-af5d-c8f8baf66b18",
+                                                        "name": "City_building_028",
+                                                        "texture": "fd7044b2-10e3-4970-a681-62e5dd352421",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "4c2608a7-2593-4bd4-b949-d6caff59b90e",
+                                                "name": "City_building_028",
+                                                "transform": {
+                                                    "position": [
+                                                        13.38798999786377,
+                                                        -33.75503921508789,
+                                                        -9.383451811117993e-07
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [
+                                                            {
+                                                                "active": true,
+                                                                "children": [
+                                                                    {
+                                                                        "active": true,
+                                                                        "children": [],
+                                                                        "id": "337cee64-8c75-4cd8-9fed-a806bf0ea60d",
+                                                                        "mesh": "ffd8f116-8a97-4132-a0c8-687ab6565d80",
+                                                                        "name": "Object010",
+                                                                        "texture": "1b6a2f02-ff4e-41ad-94d9-4124cab9d8e0",
+                                                                        "transform": {
+                                                                            "position": [
+                                                                                0.0,
+                                                                                0.0,
+                                                                                0.0
+                                                                            ],
+                                                                            "rotation": [
+                                                                                0.0,
+                                                                                0.0,
+                                                                                0.0
+                                                                            ],
+                                                                            "scale": [
+                                                                                1.0,
+                                                                                1.0,
+                                                                                1.0
+                                                                            ]
+                                                                        },
+                                                                        "version": 1
+                                                                    }
+                                                                ],
+                                                                "id": "3c488ddf-ce51-4b62-b8ff-e9c4a4237355",
+                                                                "name": "Object010",
+                                                                "transform": {
+                                                                    "position": [
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0
+                                                                    ],
+                                                                    "rotation": [
+                                                                        0.0,
+                                                                        -0.0,
+                                                                        0.0
+                                                                    ],
+                                                                    "scale": [
+                                                                        1.0,
+                                                                        1.0,
+                                                                        1.0
+                                                                    ]
+                                                                },
+                                                                "version": 1
+                                                            }
+                                                        ],
+                                                        "id": "87484493-6010-4109-a76f-a04d38b0a0e0",
+                                                        "name": "Object010_$AssimpFbx$_GeometricTranslation",
+                                                        "transform": {
+                                                            "position": [
+                                                                18.101520538330078,
+                                                                11.734103202819824,
+                                                                0.475959837436676
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                -0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "94f6ceb9-58c7-4926-ae27-fddd193ba7b8",
+                                                "name": "Object010_$AssimpFbx$_Translation",
+                                                "transform": {
+                                                    "position": [
+                                                        -20.604873657226563,
+                                                        4.066742420196533,
+                                                        -0.475959837436676
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "f310dc8a-7d4a-4156-8bbe-5aae854d5503",
+                                                        "mesh": "1bbd456f-46df-4627-abba-02ce26f23db3",
+                                                        "name": "City_building_030",
+                                                        "texture": "fd7044b2-10e3-4970-a681-62e5dd352421",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "955efeba-40d5-44d0-8b6c-db509348395b",
+                                                "name": "City_building_030",
+                                                "transform": {
+                                                    "position": [
+                                                        -42.8072395324707,
+                                                        -41.83556365966797,
+                                                        -9.383451811117993e-07
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        -90.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "64e284a9-59ee-496b-90c0-1815d9126c96",
+                                                        "mesh": "f8f13e4c-cf2a-40af-a0cf-e3015ad7936f",
+                                                        "name": "City_building_031",
+                                                        "texture": "fd7044b2-10e3-4970-a681-62e5dd352421",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "221e1bbc-9f3c-4560-a095-18b1b553388b",
+                                                "name": "City_building_031",
+                                                "transform": {
+                                                    "position": [
+                                                        -34.679481506347656,
+                                                        -41.83556365966797,
+                                                        -9.383451811117993e-07
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        -90.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "a25bca96-bcc2-44a2-8087-ce23a74eb4ea",
+                                                        "mesh": "0b3ec133-35cc-4f90-be48-ba62dfd5507f",
+                                                        "name": "City_building_032",
+                                                        "texture": "dbbe7aa1-b3b7-447d-b836-2f0769b8513c",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "f1bb9090-d56c-40b1-8841-e373580d91b7",
+                                                "name": "City_building_032",
+                                                "transform": {
+                                                    "position": [
+                                                        -29.478403091430664,
+                                                        21.01409912109375,
+                                                        0.0
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "5e9e5cdc-8b4f-4aad-9071-9db84972fa32",
+                                                        "mesh": "c959f0c0-2579-4293-bf37-bbced084abe7",
+                                                        "name": "City_building_033",
+                                                        "texture": "d10b835d-8014-42df-afc3-1f876ca335f3",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "7fe8e970-9125-43c6-b569-2c572c162a3b",
+                                                "name": "City_building_033",
+                                                "transform": {
+                                                    "position": [
+                                                        -32.36149597167969,
+                                                        42.37042236328125,
+                                                        5.014607040720875e-07
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "1ba3507d-f685-49f5-9e47-f25e4d8bec8a",
+                                                        "mesh": "b8b6fa1d-86b9-4f96-b4c5-87edab6ce918",
+                                                        "name": "City_building_034",
+                                                        "texture": "14a9dd9f-a345-490a-bfa6-27a178fc7751",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "c57f9827-472a-4e74-8dc6-d3b74b96b0a0",
+                                                "name": "City_building_034",
+                                                "transform": {
+                                                    "position": [
+                                                        16.049516677856445,
+                                                        -16.696884155273438,
+                                                        0.0
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        -90.0000228881836
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "392495e9-e214-4795-9512-dbac0fd17298",
+                                                        "mesh": "c0184f64-a02d-4ca3-a176-4f535f693350",
+                                                        "name": "City_building_035",
+                                                        "texture": "fd7044b2-10e3-4970-a681-62e5dd352421",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "8f02aad8-e3c2-49f5-85f3-7f5df0e189ac",
+                                                "name": "City_building_035",
+                                                "transform": {
+                                                    "position": [
+                                                        13.38798999786377,
+                                                        -40.80251693725586,
+                                                        -9.383451811117993e-07
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "f4b69d5f-1d9e-4460-b5c7-4ba7957e3721",
+                                                        "mesh": "66b92744-5c5f-40a9-a515-4893c52fca0c",
+                                                        "name": "City_building_036",
+                                                        "texture": "d10b835d-8014-42df-afc3-1f876ca335f3",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "410d9e69-aa7a-420f-b870-86cab742773a",
+                                                "name": "City_building_036",
+                                                "transform": {
+                                                    "position": [
+                                                        -31.216331481933594,
+                                                        33.201576232910156,
+                                                        5.014607040720875e-07
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        -90.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "9660cfd0-4108-44fa-8c13-3f201448b5fa",
+                                                        "mesh": "aa2f63eb-dc7d-46e2-ba6d-34e05b2423b3",
+                                                        "name": "City_building_037",
+                                                        "texture": "14a9dd9f-a345-490a-bfa6-27a178fc7751",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "d716d582-da3e-4754-b8e0-a8979fd99e60",
+                                                "name": "City_building_037",
+                                                "transform": {
+                                                    "position": [
+                                                        -20.31769371032715,
+                                                        -16.16360855102539,
+                                                        0.0
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        179.99998474121094
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "e49569fd-39cd-44e7-ae0f-c56498942408",
+                                                        "mesh": "0c1d2762-f379-41ce-8666-409a2e56649c",
+                                                        "name": "City_building_038",
+                                                        "texture": "14a9dd9f-a345-490a-bfa6-27a178fc7751",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "c08d5506-edaf-44c5-a303-5f5896ebecfb",
+                                                "name": "City_building_038",
+                                                "transform": {
+                                                    "position": [
+                                                        -41.64900207519531,
+                                                        -16.495393753051758,
+                                                        0.0
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        -90.0000228881836
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "34bb8dbe-7fc3-4af2-8f2f-699529a09f9d",
+                                                        "mesh": "47c0a46d-07f9-47ff-ba87-a3e4a1f70068",
+                                                        "name": "City_building_039",
+                                                        "texture": "fd7044b2-10e3-4970-a681-62e5dd352421",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "6eb188a2-0b8e-4f24-890f-1fbf776291c6",
+                                                "name": "City_building_039",
+                                                "transform": {
+                                                    "position": [
+                                                        -42.8072395324707,
+                                                        -30.643888473510742,
+                                                        -9.383451811117993e-07
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        -90.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "b2d8cdf4-d0ab-4e38-b934-9d868fad2bbb",
+                                                        "mesh": "da66a79a-751e-43bb-9d1b-ec793b435ac7",
+                                                        "name": "City_building_040",
+                                                        "texture": "fd7044b2-10e3-4970-a681-62e5dd352421",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "615df886-8f8f-4607-aea8-e9b1489ee101",
+                                                "name": "City_building_040",
+                                                "transform": {
+                                                    "position": [
+                                                        -34.679481506347656,
+                                                        -30.643888473510742,
+                                                        -9.383451811117993e-07
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        -90.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            },
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "98277c88-7b11-46ce-98da-29f104ea4026",
+                                                        "mesh": "af64d0ed-96d2-4645-820a-1881fc7f56ff",
+                                                        "name": "City_building_041",
+                                                        "texture": "8c9b9440-d17e-4903-b552-efb50a80af47",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "173102bf-d214-4998-95ca-32d4e9cb5353",
+                                                "name": "City_building_041",
+                                                "transform": {
+                                                    "position": [
+                                                        30.69527816772461,
+                                                        21.612646102905273,
+                                                        2.121072952832037e-07
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        90.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            }
+                                        ],
+                                        "id": "9db3b26c-af6a-4be6-b143-2bb7acfab767",
+                                        "name": "Dummy001",
+                                        "transform": {
+                                            "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "rotation": [
+                                                0.0,
+                                                -0.0,
+                                                0.0
+                                            ],
+                                            "scale": [
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ]
+                                        },
+                                        "version": 1
+                                    }
+                                ],
+                                "id": "bc4ab9d8-7cbf-4ec8-a2d4-64ba12495b8d",
+                                "name": "Dummy001_$AssimpFbx$_Rotation",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        0.0,
+                                        -0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "version": 1
+                            }
+                        ],
+                        "id": "17a3d5c8-ad04-437e-a20b-669b93ca03c5",
+                        "name": "Dummy001_$AssimpFbx$_PreRotation",
+                        "transform": {
+                            "position": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ],
+                            "rotation": [
+                                -90.0,
+                                -0.0,
+                                0.0
+                            ],
+                            "scale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "version": 1
+                    },
+                    {
+                        "active": true,
+                        "children": [
+                            {
+                                "active": true,
+                                "children": [
+                                    {
+                                        "active": true,
+                                        "children": [
+                                            {
+                                                "active": true,
+                                                "children": [],
+                                                "id": "e7379776-02c7-4e27-987f-4ce48b7c36c6",
+                                                "name": "Camera001",
+                                                "transform": {
+                                                    "position": [
+                                                        0.0,
+                                                        0.0,
+                                                        0.0
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            }
+                                        ],
+                                        "id": "c289d341-9fab-4c86-adcb-c52b06e40bd2",
+                                        "name": "Camera001_$AssimpFbx$_Rotation",
+                                        "transform": {
+                                            "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "rotation": [
+                                                73.00000762939453,
+                                                -0.0,
+                                                -141.0
+                                            ],
+                                            "scale": [
+                                                1.0,
+                                                0.9999999403953552,
+                                                0.9999999403953552
+                                            ]
+                                        },
+                                        "version": 1
+                                    }
+                                ],
+                                "id": "f1eb3a06-7e17-42fd-8448-dccc1a985999",
+                                "name": "Camera001_$AssimpFbx$_PreRotation",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        -90.0,
+                                        -0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "version": 1
+                            }
+                        ],
+                        "id": "5e294a43-8dc2-4d0e-a943-e69fb5fc59eb",
+                        "name": "Camera001_$AssimpFbx$_Translation",
+                        "transform": {
+                            "position": [
+                                -78.31243133544922,
+                                45.251216888427734,
+                                -97.03111267089844
+                            ],
+                            "rotation": [
+                                0.0,
+                                -0.0,
+                                0.0
+                            ],
+                            "scale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "version": 1
+                    },
+                    {
+                        "active": true,
+                        "children": [
+                            {
+                                "active": true,
+                                "children": [
+                                    {
+                                        "active": true,
+                                        "children": [
+                                            {
+                                                "active": true,
+                                                "children": [],
+                                                "id": "837b64e5-c335-4f4c-aad6-6beee7632745",
+                                                "name": "Camera001.Target",
+                                                "transform": {
+                                                    "position": [
+                                                        0.0,
+                                                        0.0,
+                                                        0.0
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            }
+                                        ],
+                                        "id": "07047dd7-9ed4-42fd-8836-89844d8c1311",
+                                        "name": "Camera001.Target_$AssimpFbx$_Rotation",
+                                        "transform": {
+                                            "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "rotation": [
+                                                73.00001525878906,
+                                                -3.4150946248701075e-06,
+                                                -140.99998474121094
+                                            ],
+                                            "scale": [
+                                                1.0,
+                                                0.9999999403953552,
+                                                1.0
+                                            ]
+                                        },
+                                        "version": 1
+                                    }
+                                ],
+                                "id": "1d5e8e57-a923-48d8-8b22-6057aba83fff",
+                                "name": "Camera001.Target_$AssimpFbx$_PreRotation",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        -90.0,
+                                        -0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "version": 1
+                            }
+                        ],
+                        "id": "6cf19034-30a2-4892-ab5d-02db48865cd6",
+                        "name": "Camera001.Target_$AssimpFbx$_Translation",
+                        "transform": {
+                            "position": [
+                                -28.13262176513672,
+                                20.873329162597656,
+                                -35.064212799072266
+                            ],
+                            "rotation": [
+                                0.0,
+                                -0.0,
+                                0.0
+                            ],
+                            "scale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "version": 1
+                    },
+                    {
+                        "active": true,
+                        "children": [
+                            {
+                                "active": true,
+                                "children": [
+                                    {
+                                        "active": true,
+                                        "children": [
+                                            {
+                                                "active": true,
+                                                "children": [
+                                                    {
+                                                        "active": true,
+                                                        "children": [],
+                                                        "id": "b5c5b00c-c1f3-4904-9080-0417275d2400",
+                                                        "name": "Spot001",
+                                                        "transform": {
+                                                            "position": [
+                                                                0.0,
+                                                                0.0,
+                                                                0.0
+                                                            ],
+                                                            "rotation": [
+                                                                0.0,
+                                                                -0.0,
+                                                                0.0
+                                                            ],
+                                                            "scale": [
+                                                                1.0,
+                                                                1.0,
+                                                                1.0
+                                                            ]
+                                                        },
+                                                        "version": 1
+                                                    }
+                                                ],
+                                                "id": "4d77d38f-d712-41c6-8d65-9411afc66168",
+                                                "name": "Spot001_$AssimpFbx$_PostRotation",
+                                                "transform": {
+                                                    "position": [
+                                                        -0.0,
+                                                        0.0,
+                                                        -0.0
+                                                    ],
+                                                    "rotation": [
+                                                        90.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            }
+                                        ],
+                                        "id": "834cb434-9998-4078-a1a4-bfb0e46f7223",
+                                        "name": "Spot001_$AssimpFbx$_Rotation",
+                                        "transform": {
+                                            "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "rotation": [
+                                                25.231355667114258,
+                                                2.5613210254959995e-06,
+                                                -90.0
+                                            ],
+                                            "scale": [
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ]
+                                        },
+                                        "version": 1
+                                    }
+                                ],
+                                "id": "18147266-c244-46b2-8768-1478fe471445",
+                                "name": "Spot001_$AssimpFbx$_PreRotation",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        -90.0,
+                                        -0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "version": 1
+                            }
+                        ],
+                        "id": "836de6a1-b689-4752-8109-e0d8f8b20b8e",
+                        "name": "Spot001_$AssimpFbx$_Translation",
+                        "transform": {
+                            "position": [
+                                -66.72126770019531,
+                                141.9341278076172,
+                                6.204137662280118e-06
+                            ],
+                            "rotation": [
+                                0.0,
+                                -0.0,
+                                0.0
+                            ],
+                            "scale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "version": 1
+                    },
+                    {
+                        "active": true,
+                        "children": [
+                            {
+                                "active": true,
+                                "children": [
+                                    {
+                                        "active": true,
+                                        "children": [
+                                            {
+                                                "active": true,
+                                                "children": [],
+                                                "id": "1f60cf2e-6a90-4326-86c9-bfc2fe649594",
+                                                "name": "Spot001.Target",
+                                                "transform": {
+                                                    "position": [
+                                                        0.0,
+                                                        0.0,
+                                                        0.0
+                                                    ],
+                                                    "rotation": [
+                                                        0.0,
+                                                        -0.0,
+                                                        0.0
+                                                    ],
+                                                    "scale": [
+                                                        1.0,
+                                                        1.0,
+                                                        1.0
+                                                    ]
+                                                },
+                                                "version": 1
+                                            }
+                                        ],
+                                        "id": "614b04db-36b2-4553-8b22-d2cec7ced3ff",
+                                        "name": "Spot001.Target_$AssimpFbx$_Rotation",
+                                        "transform": {
+                                            "position": [
+                                                0.0,
+                                                0.0,
+                                                0.0
+                                            ],
+                                            "rotation": [
+                                                90.00000762939453,
+                                                -0.0,
+                                                0.0
+                                            ],
+                                            "scale": [
+                                                1.0,
+                                                1.0,
+                                                1.0
+                                            ]
+                                        },
+                                        "version": 1
+                                    }
+                                ],
+                                "id": "23314b63-b4bb-4b21-9a04-258976c1f221",
+                                "name": "Spot001.Target_$AssimpFbx$_PreRotation",
+                                "transform": {
+                                    "position": [
+                                        0.0,
+                                        0.0,
+                                        0.0
+                                    ],
+                                    "rotation": [
+                                        -90.0,
+                                        -0.0,
+                                        0.0
+                                    ],
+                                    "scale": [
+                                        1.0,
+                                        1.0,
+                                        1.0
+                                    ]
+                                },
+                                "version": 1
+                            }
+                        ],
+                        "id": "44e87f2f-1d3d-4b8c-ab89-f1cc06549a71",
+                        "name": "Spot001.Target_$AssimpFbx$_Translation",
+                        "transform": {
+                            "position": [
+                                28.890945434570313,
+                                -60.96388244628906,
+                                -2.6648158382158726e-06
+                            ],
+                            "rotation": [
+                                0.0,
+                                -0.0,
+                                0.0
+                            ],
+                            "scale": [
+                                1.0,
+                                1.0,
+                                1.0
+                            ]
+                        },
+                        "version": 1
+                    }
+                ],
+                "id": "455f8c11-4dbf-4da3-b0ea-44ff100b5658",
+                "name": "Street",
+                "transform": {
+                    "position": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "rotation": [
+                        0.0,
+                        -0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "version": 1
+            },
+            {
+                "active": true,
+                "camera": {},
+                "children": [],
+                "id": "4269f9b6-e74d-4bf7-be83-5968299369d7",
+                "name": "Main Camera",
+                "transform": {
+                    "position": [
+                        9.752632141113281,
+                        34.11941146850586,
+                        38.74944305419922
+                    ],
+                    "rotation": [
+                        0.0,
+                        0.0,
+                        0.0
+                    ],
+                    "scale": [
+                        1.0,
+                        1.0,
+                        1.0
+                    ]
+                },
+                "version": 1
+            }
+        ],
+        "id": "16e98a01-00ff-4801-8454-048b04e097b8",
+        "name": "GameObject",
+        "transform": {
+            "position": [
+                0.0,
+                0.0,
+                0.0
+            ],
+            "rotation": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        "version": 1
+    },
+    "version": 2
+}

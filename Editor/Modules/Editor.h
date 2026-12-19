@@ -95,6 +95,7 @@ namespace Editor {
     private:
         std::string m_fileToLoad3D;
         std::filesystem::path m_sceneToLoad;
+        bool m_conserveCamera = false;
 
         //Changing texture by button variables
         Texture* m_textureToChange = nullptr;

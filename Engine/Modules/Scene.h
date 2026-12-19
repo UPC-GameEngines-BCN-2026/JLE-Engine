@@ -26,7 +26,7 @@ namespace Engine {
 		bool Start();
 		bool Update();
 
-		bool LoadScene(const std::filesystem::path& path);
+		bool LoadScene(const std::filesystem::path& path, bool preserveCamera = false);
 
 		bool CleanUp() override;
 

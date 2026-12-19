@@ -110,8 +110,9 @@ bool Editor::EditorModule::PreUpdate() {
     }
     //Scene
     if (!m_sceneToLoad.empty()) {
-        App::GetInstance().scene->LoadScene(std::filesystem::path(m_sceneToLoad));
+        App::GetInstance().scene->LoadScene(std::filesystem::path(m_sceneToLoad), m_conserveCamera);
         m_sceneToLoad.clear();
+        m_conserveCamera = false;
     }
 
     const bool* keyboard = SDL_GetKeyboardState(nullptr);
@@ -276,7 +277,8 @@ bool Editor::EditorModule::PostUpdate() {
     ImGui::SameLine();
     if (ImGui::Button("Stop ", { 40,40 })) {
         App::GetInstance().timeManager->Reset();
-        //App::GetInstance().scene->LoadScene("Assets/SceneSave.jleScene");
+        SetSceneToLoad("Assets/Scenes/SceneSave.jleScene");
+        m_conserveCamera = true;
     }
     ImGui::SameLine();
     if (ImGui::Button("Play one frame", { 120,40 })) {

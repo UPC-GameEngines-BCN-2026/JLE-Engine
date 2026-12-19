@@ -184,7 +184,7 @@ bool Engine::Scene::CleanUp() {
 	return true;
 }
 
-bool Engine::Scene::LoadScene(const std::filesystem::path& path) {
+bool Engine::Scene::LoadScene(const std::filesystem::path& path, bool preserveCamera) {
 	auto loadedScene = FileReader::GetSceneFromJsonFile(path);
 	if (!loadedScene) {
 		LOG_ERROR("Failed to load scene: " + path.string());
@@ -217,6 +217,25 @@ bool Engine::Scene::LoadScene(const std::filesystem::path& path) {
 		newRoot->AddChild(std::move(camera));
 	}
 
+	if (preserveCamera) {
+		auto* previousCamera = App::GetInstance().camera->GetActiveCamera();
+
+		if (previousCamera) {
+			auto* previousTransform = previousCamera->GetTransform();
+			auto* newTransform = mainCamera->GetTransform();
+
+			if (previousTransform && newTransform) {
+				newTransform->m_position = previousTransform->m_position;
+			}
+
+			mainCamera->m_yaw = previousCamera->m_yaw;
+			mainCamera->m_pitch = previousCamera->m_pitch;
+
+			mainCamera->m_fov = previousCamera->m_fov;
+			mainCamera->m_nearPlane = previousCamera->m_nearPlane;
+			mainCamera->m_farPlane = previousCamera->m_farPlane;
+		}
+	}
 	m_selectedGameObject = nullptr;
 	m_octree->Clear();
 

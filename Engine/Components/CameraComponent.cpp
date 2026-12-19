@@ -25,6 +25,10 @@ CameraComponent::CameraComponent(GameObject* owner) {
     m_frustrum->SetCamera(this);
 }
 
+CameraComponent::~CameraComponent() {
+    CleanUp();
+}
+
 void CameraComponent::Update() {
     m_transform = static_cast<TransformComponent*>(m_owner->GetComponent(ComponentType::TRANSFORM));
     /*if renderDebug*/m_frustrum->RenderDebug();
@@ -38,7 +42,12 @@ void CameraComponent::Update() {
 }
 
 TransformComponent* CameraComponent::GetTransform() const {
-    return m_transform;
+    return static_cast<TransformComponent*>(m_owner->GetComponent(ComponentType::TRANSFORM));
+}
+
+void CameraComponent::CleanUp() {
+    delete m_frustrum;
+    m_frustrum = nullptr;
 }
 
 void CameraComponent::SelectPickedGameObject()
